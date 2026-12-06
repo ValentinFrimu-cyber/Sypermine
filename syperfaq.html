@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyperFaq — Информация, гайды по iOS, IPA и JIT</title>
+    <style>
+        :root {
+            --bg: #08070d;
+            --card: rgba(18, 15, 28, 0.9);
+            --card-inner: rgba(28, 22, 44, 0.75);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --purple: #a855f7;
+            --pink: #ec4899;
+            --red: #ef4444;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            background-image: 
+                linear-gradient(rgba(168, 85, 247, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        header {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #e9d5ff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            background: rgba(168, 85, 247, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            padding: 8px 16px;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+        .back-btn:hover { background: rgba(236, 72, 153, 0.25); border-color: #ec4899; }
+        .logo-badge {
+            font-weight: 900;
+            font-size: 18px;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #c084fc, #f472b6, #f87171);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
+
+        .hero-box { text-align: center; margin-bottom: 32px; }
+        .hero-box h1 {
+            font-size: clamp(32px, 6vw, 48px);
+            font-weight: 900;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg, #e9d5ff, #fbcfe8, #fecaca);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-box p { color: var(--muted); max-width: 650px; margin: 0 auto; font-size: 16px; }
+
+        /* Вкладки категорий */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 32px;
+        }
+        .tab-btn {
+            background: var(--card);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            color: #cbd5e1;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab-btn:hover { border-color: #ec4899; color: #fff; }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 4px 18px rgba(236, 72, 153, 0.35);
+        }
+
+        /* Карточки статей */
+        .guide-card {
+            background: var(--card);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 24px;
+            transition: 0.2s;
+        }
+        .guide-card:hover { border-color: rgba(236, 72, 153, 0.45); }
+        .guide-card.hidden { display: none; }
+
+        .cat-pill {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .pill-ios { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
+        .pill-ipa { background: rgba(236, 72, 153, 0.18); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.35); }
+        .pill-jit { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+
+        .guide-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+        .guide-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            object-fit: cover;
+            background: #1e1b2e;
+            border: 1px solid rgba(255,255,255,0.1);
+            flex-shrink: 0;
+        }
+        .guide-title { font-size: 24px; font-weight: 800; line-height: 1.25; }
+
+        /* Визуальная иллюстрация / баннер */
+        .visual-banner {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 18px 0;
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            background: #110e1b;
+            position: relative;
+        }
+        .visual-banner img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+        .visual-caption {
+            padding: 10px 16px;
+            font-size: 13px;
+            color: #cbd5e1;
+            background: rgba(15, 12, 26, 0.95);
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .text-block { color: #cbd5e1; font-size: 15px; margin-bottom: 16px; }
+        .text-block strong { color: #fff; }
+
+        /* Пошаговые блоки */
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .step-item {
+            background: var(--card-inner);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 14px;
+            padding: 16px 18px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .step-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            color: #fff;
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-content h4 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+        .step-content p { font-size: 14px; color: var(--muted); }
+
+        .warn-box {
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fecaca;
+            font-size: 14px;
+        }
+
+        .links-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .ext-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(168, 85, 247, 0.18);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            color: #f3e8ff;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+        .ext-link:hover { background: #9333ea; color: #fff; }
+
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            color: #64748b;
+            font-size: 13px;
+            border-top: 1px solid rgba(168, 85, 247, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="back-btn">← На портал</a>
+    <div class="logo-badge">SYPERFAQ</div>
+</header>
+
+<div class="container">
+    <div class="hero-box">
+        <h1>База знаний SyperFaq</h1>
+        <p>Подробные и понятные инструкции для игроков: как устроены iOS, файлы IPA, активация JIT и установка лаунчеров через SideStore и StikDebug.</p>
+    </div>
+
+    <!-- Фильтр категорий -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterGuides('all', this)">Все разделы</button>
+        <button class="tab-btn" onclick="filterGuides('ios', this)">📱 iOS и Sideload</button>
+        <button class="tab-btn" onclick="filterGuides('ipa', this)">📦 IPA и SideStore</button>
+        <button class="tab-btn" onclick="filterGuides('jit', this)">⚡ JIT и StikDebug</button>
+    </div>
+
+    <!-- КАРТОЧКА 1: Что такое iOS и Sideloading -->
+    <article class="guide-card" data-cat="ios">
+        <span class="cat-pill pill-ios">Категория: iOS</span>
+        <div class="guide-header">
+            <img class="guide-icon" src="https://raw.githubusercontent.com/SideStore/assets/main/icon.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/0/747.png'" alt="iOS Icon">
+            <h2 class="guide-title">Что такое iOS и как ставить игры вне App Store?</h2>
+        </div>
+
+        <div class="visual-banner">
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=80" alt="iPhone iOS">
+            <div class="visual-caption">📱 Закрытая система iOS требует цифровой подписи для каждого стороннего приложения</div>
+        </div>
+
+        <p class="text-block">
+            <strong>iOS</strong> — это операционная система на iPhone и iPad. В отличие от Android, Apple по умолчанию разрешает ставить приложения только из официального магазина <strong>App Store</strong>.
+        </p>
+        <p class="text-block">
+            Чтобы установить Java-лаунчер Minecraft (например, <strong>Amethyst Launcher</strong> или <strong>PojavLauncher</strong>), используется метод <strong>Sideloading</strong> — установка приложений в обход App Store с помощью бесплатного сертификата разработчика (твоего обычного Apple ID).
+        </p>
+
+        <div class="steps-list">
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Бесплатный Apple ID живет 7 дней</h4>
+                    <p>Приложения, установленные через обычный Apple ID, работают ровно 7 дней. После этого их нужно «обновить» одной кнопкой — данные и миры при этом не удаляются.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Лимит на 3 приложения</h4>
+                    <p>Бесплатный аккаунт Apple позволяет держать одновременно до 3 активных сторонних приложений (одно из них — сам установщик SideStore или AltStore).</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Режим разработчика (Developer Mode)</h4>
+                    <p>Начиная с iOS 16, в настройках iPhone нужно включить «Режим разработчика» (Настройки → Конфиденциальность и безопасность → Режим разработчика).</p>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- КАРТОЧКА 2: Что такое IPA и как подключить SideStore -->
+    <article class="guide-card" data-cat="ipa">
+        <span class="cat-pill pill-ipa">Категория: IPA</span>
+        <div class="guide-header">
+            <img class="guide-icon" src="https://raw.githubusercontent.com/SideStore/assets/main/icon.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/888/888841.png'" alt="SideStore Logo">
+            <h2 class="guide-title">Что такое IPA и как установить SideStore?</h2>
+        </div>
+
+        <div class="visual-banner">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80" alt="IPA Sideloading">
+            <div class="visual-caption">📦 IPA — это установочный архив приложения для iOS (аналог APK на Android)</div>
+        </div>
+
+        <p class="text-block">
+            <strong>IPA (iOS App Store Package)</strong> — это файл-установщик программы для iPhone. Скачать просто так и нажать «Установить» в браузере Safari нельзя — файл сначала нужно подписать твоим Apple ID.
+        </p>
+        <p class="text-block">
+            <strong>SideStore</strong> — лучший бесплатный установщик IPA. Компьютер нужен <strong>только один раз</strong> для первой установки, а дальше ты ставишь любые IPA и продлеваешь их на 7 дней прямо с телефона по Wi-Fi!
+        </p>
+
+        <div class="steps-list">
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Первая установка с ПК (AltServer / SideServer)</h4>
+                    <p>Подключи iPhone кабелем к Windows или Mac, установи программу AltServer (или SideServer) и закинь файл SideStore.ipa на телефон. Также создай файл сопряжения (Pairing File) через программу JitterbugPair.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Настройка локального VPN (LocalDevVPN / WireGuard)</h4>
+                    <p>SideStore работает через специальный локальный VPN-туннель на самом телефоне (он не тратит трафик и не меняет страну, а просто обманывает проверку подписи iOS).</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Установка Amethyst / PojavLauncher.ipa</h4>
+                    <p>Скачай файл <strong>Amethyst.ipa</strong> в «Файлы» на iPhone, включи локальный VPN и Wi-Fi, зайди в SideStore → вкладка «My Apps» → нажми «+» и выбери скачанный IPA.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="links-row">
+            <a href="https://sidestore.io/" target="_blank" class="ext-link">🌐 Официальный сайт SideStore</a>
+            <a href="https://github.com/SideStore/SideStore/releases" target="_blank" class="ext-link">📥 Скачать SideStore IPA (GitHub)</a>
+        </div>
+    </article>
+
+    <!-- КАРТОЧКА 3: Что такое JIT и как подключить StikDebug -->
+    <article class="guide-card" data-cat="jit">
+        <span class="cat-pill pill-jit">Категория: JIT</span>
+        <div class="guide-header">
+            <img class="guide-icon" src="https://cdn-icons-png.flaticon.com/512/3103/3103446.png" alt="JIT Bolt">
+            <h2 class="guide-title">Что такое JIT и как включить его через StikDebug?</h2>
+        </div>
+
+        <div class="visual-banner">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80" alt="JIT Performance">
+            <div class="visual-caption">⚡ Без включенного JIT-компилятора Java Edition на iPhone вылетает при запуске или выдает 1–5 FPS</div>
+        </div>
+
+        <p class="text-block">
+            <strong>JIT (Just-In-Time компиляция)</strong> — это технология, которая позволяет игре переводить код Java прямо в быстрые команды процессора iPhone на лету.
+        </p>
+        <p class="text-block">
+            Apple блокирует JIT для обычных приложений из соображений безопасности. Поэтому без активации JIT лаунчеры <strong>Amethyst</strong> и <strong>PojavLauncher</strong> либо сразу вылетают на загрузке, либо жутко лагают.
+        </p>
+
+        <h3 style="font-size: 18px; margin: 18px 0 10px; color: #f9a8d4;">Как включить JIT без ПК через StikDebug (iOS 17.4 — iOS 26+):</h3>
+
+        <div class="steps-list">
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h4>Установи StikDebug через SideStore</h4>
+                    <p>Скачай <strong>StikDebug.ipa</strong> (бывший StikJIT) с официального GitHub и установи его через SideStore точно так же, как сам лаунчер Minecraft.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h4>Импортируй Pairing File</h4>
+                    <p>При первом запуске StikDebug попросит файл сопряжения (<code>.mobiledevicepairing</code>), который создается один раз на ПК через утилиту JitterbugPair или iLoader. Выбери его из папки «Файлы».</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h4>Включи LocalDevVPN и запусти игру с JIT</h4>
+                    <p>Включи <strong>LocalDevVPN</strong>, открой приложение <strong>StikDebug</strong>, нажми кнопку выбора приложения и выбери <strong>Amethyst Launcher</strong> — приложение запустится с надписью «JIT Enabled», и можно заходить на <strong>sypermine.exaroton.me:56005</strong>!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="warn-box">
+            <strong>Важно знать:</strong> JIT сбрасывается каждый раз, когда ты полностью закрываешь лаунчер из меню многозадачности или перезагружаешь iPhone. Перед новым входом в игру просто запускай лаунчер через StikDebug за 3 секунды!
+        </div>
+
+        <div class="links-row">
+            <a href="https://github.com/StikDebug/StikDebug" target="_blank" class="ext-link">⚡ GitHub StikDebug</a>
+            <a href="https://docs.sidestore.io/docs/advanced/jit" target="_blank" class="ext-link">📖 Официальный гайд по JIT</a>
+        </div>
+    </article>
+</div>
+
+<footer>
+    © 2026 SYPERMINE NETWORK — Раздел SyperFaq. Все гайды проверены для версии 1.21.1+.
+</footer>
+
+<script>
+    function filterGuides(category, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('.guide-card').forEach(card => {
+            if (category === 'all' || card.dataset.cat === category) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
