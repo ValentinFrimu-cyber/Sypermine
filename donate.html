@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYPERMINE — Магазин привилегий и доната</title>
+    <style>
+        :root {
+            --bg: #08070d;
+            --card: rgba(18, 15, 28, 0.85);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: rgba(168, 85, 247, 0.25);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .shader-wallpaper {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background: 
+                radial-gradient(circle at 50% 10%, rgba(236, 72, 153, 0.28) 0%, transparent 50%),
+                radial-gradient(circle at 20% 45%, rgba(147, 51, 234, 0.25) 0%, transparent 55%),
+                radial-gradient(circle at 80% 75%, rgba(239, 68, 68, 0.2) 0%, transparent 50%),
+                linear-gradient(180deg, #0d0818 0%, #140b24 45%, #08070d 100%);
+        }
+
+        .god-rays {
+            position: fixed;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            height: 550px;
+            background: conic-gradient(from 150deg at 50% 0%, transparent 0deg, rgba(236, 72, 153, 0.14) 15deg, transparent 30deg, rgba(168, 85, 247, 0.16) 45deg, transparent 60deg);
+            filter: blur(28px);
+            z-index: -2;
+            pointer-events: none;
+            animation: raySway 9s ease-in-out infinite alternate;
+        }
+
+        .minecraft-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image: 
+                linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+        }
+
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes raySway {
+            0% { transform: translateX(-52%) rotate(-3deg); opacity: 0.7; }
+            100% { transform: translateX(-48%) rotate(3deg); opacity: 1; }
+        }
+
+        @keyframes neonText {
+            0% {
+                text-shadow: 0 0 12px rgba(168, 85, 247, 0.9), 0 0 32px rgba(147, 51, 234, 0.7), 0 0 60px rgba(147, 51, 234, 0.4);
+                color: #f3e8ff;
+            }
+            50% {
+                text-shadow: 0 0 12px rgba(236, 72, 153, 0.95), 0 0 34px rgba(219, 39, 119, 0.75), 0 0 65px rgba(219, 39, 119, 0.45);
+                color: #fce7f3;
+            }
+            100% {
+                text-shadow: 0 0 12px rgba(239, 68, 68, 0.95), 0 0 34px rgba(220, 38, 38, 0.75), 0 0 65px rgba(220, 38, 38, 0.45);
+                color: #fee2e2;
+            }
+        }
+
+        @keyframes borderShift {
+            0% { border-color: rgba(168, 85, 247, 0.35); box-shadow: 0 0 18px rgba(168, 85, 247, 0.14); }
+            50% { border-color: rgba(236, 72, 153, 0.45); box-shadow: 0 0 18px rgba(236, 72, 153, 0.18); }
+            100% { border-color: rgba(239, 68, 68, 0.35); box-shadow: 0 0 18px rgba(239, 68, 68, 0.14); }
+        }
+
+        @keyframes btnShift {
+            0% { background: linear-gradient(135deg, #9333ea, #a855f7); }
+            50% { background: linear-gradient(135deg, #db2777, #ec4899); }
+            100% { background: linear-gradient(135deg, #dc2626, #ef4444); }
+        }
+
+        header {
+            width: 100%;
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 20;
+        }
+
+        .brand-tag {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(20, 16, 32, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            padding: 8px 14px;
+            border-radius: 99px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #e9d5ff;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .back-pill:hover {
+            border-color: #ec4899;
+            color: #fff;
+        }
+
+        .menu-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(24, 18, 40, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(236, 72, 153, 0.45);
+            color: #f8fafc;
+            padding: 8px 14px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 18px rgba(168, 85, 247, 0.2);
+        }
+
+        .menu-trigger:hover {
+            border-color: #ec4899;
+            transform: translateY(-1px);
+            box-shadow: 0 0 24px rgba(236, 72, 153, 0.4);
+        }
+
+        .hamburger-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 3.5px;
+            width: 16px;
+        }
+
+        .hamburger-bars span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background: linear-gradient(90deg, #c084fc, #f472b6);
+            border-radius: 2px;
+            transition: transform 0.25s, opacity 0.25s;
+        }
+
+        .menu-trigger.active .hamburger-bars span:nth-child(1) {
+            transform: translateY(5.5px) rotate(45deg);
+        }
+        .menu-trigger.active .hamburger-bars span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-trigger.active .hamburger-bars span:nth-child(3) {
+            transform: translateY(-5.5px) rotate(-45deg);
+        }
+
+        .top-drawer {
+            position: fixed;
+            top: 72px;
+            right: max(20px, calc((100vw - 1020px) / 2 + 20px));
+            width: 310px;
+            max-width: calc(100vw - 40px);
+            background: rgba(15, 11, 26, 0.96);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(236, 72, 153, 0.45);
+            border-radius: 22px;
+            padding: 16px;
+            z-index: 50;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(168, 85, 247, 0.25);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-12px) scale(0.96);
+            transform-origin: top right;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .top-drawer.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 8px 12px;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+            margin-bottom: 10px;
+        }
+
+        .drawer-title {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #d8b4fe;
+        }
+
+        .drawer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .drawer-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 13px;
+            text-decoration: none;
+            color: #f8fafc;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .drawer-item:hover {
+            background: rgba(168, 85, 247, 0.16);
+            border-color: rgba(236, 72, 153, 0.4);
+            transform: translateX(3px);
+        }
+
+        .drawer-item-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .drawer-tag {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            background: rgba(168, 85, 247, 0.2);
+            color: #e9d5ff;
+        }
+
+        .drawer-footer {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(168, 85, 247, 0.2);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .drawer-btn {
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            background: rgba(168, 85, 247, 0.12);
+            color: #f3e8ff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 9px 10px;
+            border-radius: 11px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .drawer-btn:hover {
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            border-color: transparent;
+            color: #fff;
+        }
+
+        main {
+            width: 100%;
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 16px 20px 36px;
+            text-align: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        .subtitle-top {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: #d8b4fe;
+            margin-bottom: 10px;
+        }
+
+        .neon-title {
+            font-size: clamp(36px, 7.5vw, 68px);
+            font-weight: 900;
+            letter-spacing: 3px;
+            line-height: 1.08;
+            margin-bottom: 14px;
+            animation: neonText 8s ease-in-out infinite alternate;
+            user-select: none;
+        }
+
+        .hero-desc {
+            max-width: 580px;
+            margin: 0 auto 28px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Форма ввода ника */
+        .nick-box {
+            max-width: 480px;
+            margin: 0 auto 32px;
+            background: var(--card);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: 18px;
+            padding: 18px;
+            animation: borderShift 8s ease-in-out infinite alternate;
+        }
+
+        .nick-label {
+            display: block;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #d8b4fe;
+            margin-bottom: 8px;
+        }
+
+        .nick-input-wrap {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nick-input {
+            flex: 1;
+            background: rgba(8, 7, 13, 0.85);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .nick-input:focus {
+            border-color: #ec4899;
+        }
+
+        /* Вкладки категорий */
+        .tabs {
+            display: inline-flex;
+            gap: 8px;
+            background: rgba(18, 15, 28, 0.9);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            padding: 6px;
+            border-radius: 14px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.35);
+        }
+
+        /* Сетка товаров */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 18px;
+            text-align: left;
+        }
+
+        .shop-card {
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(168, 85, 247, 0.28);
+            border-radius: 20px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-4px);
+            border-color: #ec4899;
+            box-shadow: 0 12px 30px rgba(236, 72, 153, 0.22);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 9px;
+            border-radius: 8px;
+            background: rgba(236, 72, 153, 0.2);
+            color: #f9a8d4;
+            border: 1px solid rgba(236, 72, 153, 0.4);
+        }
+
+        .item-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(168, 85, 247, 0.16);
+            border: 1px solid rgba(236, 72, 153, 0.35);
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            margin-bottom: 14px;
+        }
+
+        .item-name {
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 6px;
+            color: #fff;
+        }
+
+        .item-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: #f472b6;
+            margin-bottom: 14px;
+        }
+
+        .item-price span {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .perks-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .perks-list li::before {
+            content: "✦ ";
+            color: #ec4899;
+            font-weight: 900;
+        }
+
+        .buy-btn {
+            width: 100%;
+            border: none;
+            color: #fff;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            animation: btnShift 8s ease-in-out infinite alternate;
+            transition: transform 0.15s, opacity 0.2s;
+        }
+
+        .buy-btn:hover { opacity: 0.92; }
+        .buy-btn:active { transform: scale(0.97); }
+
+        /* Модальное окно оплаты */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 4, 10, 0.82);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 90;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.25s;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(18, 14, 32, 0.98);
+            border: 1px solid rgba(236, 72, 153, 0.45);
+            border-radius: 22px;
+            padding: 24px;
+            text-align: left;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(168, 85, 247, 0.25);
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--muted);
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.18);
+            font-size: 14px;
+        }
+
+        .summary-row strong { color: #f472b6; }
+
+        .promo-wrap {
+            display: flex;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        .promo-input {
+            flex: 1;
+            background: rgba(8, 7, 13, 0.9);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .promo-apply {
+            background: rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            color: #e9d5ff;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 0 14px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            color: #64748b;
+            font-size: 13px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            color: #fff;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(147, 51, 234, 0.45);
+            z-index: 100;
+            white-space: nowrap;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 560px) {
+            .brand-tag span { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="shader-wallpaper"></div>
+    <div class="god-rays"></div>
+    <div class="minecraft-grid"></div>
+    <canvas id="fx-canvas"></canvas>
+
+    <header>
+        <a href="index.html" class="brand-tag">⚡ <span>SYPERMINE NETWORK</span></a>
+        
+        <div class="header-right">
+            <a href="index.html" class="back-pill">← На главную</a>
+
+            <button class="menu-trigger" id="menu-btn" onclick="toggleDrawer()" aria-label="Открыть меню">
+                <div class="hamburger-bars">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span>Меню</span>
+            </button>
+        </div>
+    </header>
+
+    <aside class="top-drawer" id="top-drawer">
+        <div class="drawer-header">
+            <span class="drawer-title">Навигация SYPERMINE</span>
+            <span style="font-size: 12px; color: #f472b6;">v1.21.1+</span>
+        </div>
+        <div class="drawer-list">
+            <a href="index.html" class="drawer-item">
+                <div class="drawer-item-left"><span>🏠</span> Главная</div>
+                <span class="drawer-tag">Портал</span>
+            </a>
+            <a href="mods.html" class="drawer-item">
+                <div class="drawer-item-left"><span>🧱</span> SyperMods</div>
+                <span class="drawer-tag">42+ мода</span>
+            </a>
+            <a href="donate.html" class="drawer-item">
+                <div class="drawer-item-left"><span>⚔️</span> Sypermine</div>
+                <span class="drawer-tag">Донат</span>
+            </a>
+            <a href="syperutilities.html" class="drawer-item">
+                <div class="drawer-item-left"><span>⛏️</span> SyperUtilities</div>
+                <span class="drawer-tag">iOS / Android</span>
+            </a>
+            <a href="syperfaq.html" class="drawer-item">
+                <div class="drawer-item-left"><span>📖</span> SyperFaq</div>
+                <span class="drawer-tag" style="background: rgba(236,72,153,0.25); color:#f9a8d4;">New</span>
+            </a>
+            <a href="hub.html" class="drawer-item">
+                <div class="drawer-item-left"><span>👑</span> SyperHub</div>
+                <span class="drawer-tag">Топ</span>
+            </a>
+            <a href="privacy.html" class="drawer-item">
+                <div class="drawer-item-left"><span>🛡️</span> Политика</div>
+                <span class="drawer-tag">Инфо</span>
+            </a>
+            <a href="offer.html" class="drawer-item">
+                <div class="drawer-item-left"><span>📜</span> Оферта</div>
+                <span class="drawer-tag">Правила</span>
+            </a>
+        </div>
+        <div class="drawer-footer">
+            <button class="drawer-btn" onclick="copyIP()">📋 Скопировать IP</button>
+            <button class="drawer-btn" id="fx-toggle-btn" onclick="toggleEffects()">✨ Эффекты: ВКЛ</button>
+        </div>
+    </aside>
+
+    <main>
+        <div class="subtitle-top">Официальный магазин сервера</div>
+        <h1 class="neon-title">SYPERMINE SHOP</h1>
+        <p class="hero-desc">
+            Выдача привилегий, кейсов и рубинов происходит автоматически в течение 15 секунд после оплаты. Укажи свой игровой ник перед покупкой.
+        </p>
+
+        <div class="nick-box">
+            <label class="nick-label" for="player-nick">Твой никнейм на сервере (1.21.1+)</label>
+            <div class="nick-input-wrap">
+                <input type="text" id="player-nick" class="nick-input" placeholder="Например: Steve_Pro" maxlength="20">
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="filterCategory('ranks', this)">👑 Привилегии</button>
+            <button class="tab-btn" onclick="filterCategory('cases', this)">🎁 Кейсы</button>
+            <button class="tab-btn" onclick="filterCategory('currency', this)">💎 Рубины</button>
+        </div>
+
+        <div class="shop-grid" id="shop-grid"></div>
+    </main>
+
+    <footer>
+        © 2026 SYPERMINE NETWORK. Покупая товары, вы соглашаетесь с <a href="offer.html" style="color:#c084fc;">Офертой</a>.
+    </footer>
+
+    <!-- Модалка оформления заказа -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div class="modal-title">Оформление заказа</div>
+                <button class="close-modal" onclick="closeModal()">×</button>
+            </div>
+            <div class="summary-row">
+                <span>Игрок:</span>
+                <strong id="modal-nick">—</strong>
+            </div>
+            <div class="summary-row">
+                <span>Товар:</span>
+                <strong id="modal-item">—</strong>
+            </div>
+            <div class="summary-row">
+                <span>К оплате:</span>
+                <strong id="modal-price">0 ₽</strong>
+            </div>
+            <div class="promo-wrap">
+                <input type="text" id="promo-code" class="promo-input" placeholder="Промокод (напр. SYPER10)">
+                <button class="promo-apply" onclick="applyPromo()">Применить</button>
+            </div>
+            <button class="buy-btn" onclick="confirmPayment()">Перейти к оплате</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Уведомление</div>
+
+    <script>
+        const serverIP = "mc.sypermine.qd.je";
+
+        const products = [
+            {
+                id: "vip",
+                category: "ranks",
+                icon: "⚡",
+                name: "VIP",
+                price: 79,
+                period: "навсегда",
+                badge: "",
+                perks: ["Префикс [VIP] в чате и табе", "3 точки дома (/sethome)", "Кит VIP раз в 24 часа", "Сохранение опыта при смерти"]
+            },
+            {
+                id: "premium",
+                category: "ranks",
+                icon: "🔥",
+                name: "PREMIUM",
+                price: 169,
+                period: "навсегда",
+                badge: "Популярно",
+                perks: ["Префикс [PREMIUM] в чате", "5 точек дома и /fly в хабе", "Доступ к /feed и /heal", "Увеличенный лимит приватов"]
+            },
+            {
+                id: "legend",
+                category: "ranks",
+                icon: "👑",
+                name: "LEGEND",
+                price: 349,
+                period: "навсегда",
+                badge: "Выгодно",
+                perks: ["Уникальный градиент [LEGEND]", "10 точек дома и /ec, /workbench", "Кит LEGEND с незеритовой броней", "Приоритетный вход на сервер"]
+            },
+            {
+                id: "syper",
+                category: "ranks",
+                icon: "🔮",
+                name: "SYPER",
+                price: 699,
+                period: "навсегда",
+                badge: "Топ статус",
+                perks: ["Все права предыдущих привилегий", "Доступ к /god и /repair all", "Свой цветной ник в чате", "Эксклюзивный кит SYPER"]
+            },
+            {
+                id: "case_donate",
+                category: "cases",
+                icon: "🎁",
+                name: "Донат-кейс (3 шт.)",
+                price: 119,
+                period: "набор",
+                badge: "Хит",
+                perks: ["Гарантированный выпад привилегии", "Шанс выбить статус SYPER", "Открытие на спавне сервера"]
+            },
+            {
+                id: "case_items",
+                category: "cases",
+                icon: "⚔️",
+                name: "Гриферский кейс (5 шт.)",
+                price: 99,
+                period: "набор",
+                badge: "",
+                perks: ["Тотемы, зачарованные яблоки", "Талисманы и сферы с эффектами", "Редкие кирки и мечи 1.21.1+"]
+            },
+            {
+                id: "rubies_100",
+                category: "currency",
+                icon: "💎",
+                name: "100 Рубинов",
+                price: 50,
+                period: "валюта",
+                badge: "",
+                perks: ["Покупка уникальных предметов в /shop", "Обмен на игровую валюту", "Мгновенное зачисление на баланс"]
+            },
+            {
+                id: "rubies_500",
+                category: "currency",
+                icon: "💠",
+                name: "550 Рубинов",
+                price: 220,
+                period: "+50 бонус",
+                badge: "Бонус +10%",
+                perks: ["500 рубинов + 50 в подарок", "Доступ к закрытому аукциону", "Мгновенное зачисление на баланс"]
+            }
+        ];
+
+        let currentCategory = "ranks";
+        let selectedProduct = null;
+        let discount = 0;
+
+        function renderProducts() {
+            const grid = document.getElementById("shop-grid");
+            const filtered = products.filter(p => p.category === currentCategory);
+            grid.innerHTML = filtered.map(item => `
+                <div class="shop-card">
+                    ${item.badge ? `<span class="card-badge">${item.badge}</span>` : ""}
+                    <div>
+                        <div class="item-icon">${item.icon}</div>
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-price">${item.price} ₽ <span>/ ${item.period}</span></div>
+                        <ul class="perks-list">
+                            ${item.perks.map(perk => `<li>${perk}</li>`).join("")}
+                        </ul>
+                    </div>
+                    <button class="buy-btn" onclick="openCheckout('${item.id}')">Купить за ${item.price} ₽</button>
+                </div>
+            `).join("");
+        }
+
+        function filterCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderProducts();
+        }
+
+        function openCheckout(id) {
+            const nick = document.getElementById("player-nick").value.trim();
+            if (!nick) {
+                showToast("Сначала введи свой игровой никнейм!");
+                document.getElementById("player-nick").focus();
+                return;
+            }
+            selectedProduct = products.find(p => p.id === id);
+            discount = 0;
+            document.getElementById("promo-code").value = "";
+            document.getElementById("modal-nick").textContent = nick;
+            document.getElementById("modal-item").textContent = selectedProduct.name;
+            document.getElementById("modal-price").textContent = `${selectedProduct.price} ₽`;
+            document.getElementById("checkout-modal").classList.add("open");
+        }
+
+        function closeModal() {
+            document.getElementById("checkout-modal").classList.remove("open");
+        }
+
+        function applyPromo() {
+            if (!selectedProduct) return;
+            const code = document.getElementById("promo-code").value.trim().toUpperCase();
+            if (code === "SYPER10") {
+                discount = 0.10;
+                const finalPrice = Math.round(selectedProduct.price * (1 - discount));
+                document.getElementById("modal-price").textContent = `${finalPrice} ₽ (-10%)`;
+                showToast("Промокод SYPER10 применен! Скидка 10%");
+            } else {
+                showToast("Промокод не найден или истек");
+            }
+        }
+
+        function confirmPayment() {
+            const nick = document.getElementById("modal-nick").textContent;
+            const finalPrice = Math.round(selectedProduct.price * (1 - discount));
+            closeModal();
+            showToast(`Переход к оплате: ${selectedProduct.name} (${finalPrice} ₽) для ${nick}`);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2800);
+        }
+
+        function copyIP() {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(serverIP);
+            } else {
+                const inp = document.createElement("input");
+                inp.value = serverIP;
+                document.body.appendChild(inp);
+                inp.select();
+                document.execCommand("copy");
+                document.body.removeChild(inp);
+            }
+            showToast("IP mc.sypermine.qd.je скопирован!");
+        }
+
+        const menuBtn = document.getElementById("menu-btn");
+        const topDrawer = document.getElementById("top-drawer");
+
+        function toggleDrawer() {
+            menuBtn.classList.toggle("active");
+            topDrawer.classList.toggle("open");
+        }
+
+        document.addEventListener("click", (e) => {
+            if (!topDrawer.contains(e.target) && !menuBtn.contains(e.target)) {
+                menuBtn.classList.remove("active");
+                topDrawer.classList.remove("open");
+            }
+        });
+
+        /* Частицы фона */
+        const canvas = document.getElementById("fx-canvas");
+        const ctx = canvas.getContext("2d");
+        let w, h, fxEnabled = true;
+        let snow = [];
+
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resize);
+        resize();
+
+        for (let i = 0; i < 55; i++) {
+            snow.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                size: Math.floor(Math.random() * 4) + 3,
+                vy: Math.random() * 1.1 + 0.4,
+                vx: (Math.random() - 0.5) * 0.4,
+                color: Math.random() > 0.35 ? "rgba(248, 250, 252, 0.65)" : "rgba(236, 72, 153, 0.7)"
+            });
+        }
+
+        function toggleEffects() {
+            fxEnabled = !fxEnabled;
+            document.getElementById("fx-toggle-btn").textContent = fxEnabled ? "✨ Эффекты: ВКЛ" : "✨ Эффекты: ВЫКЛ";
+            if (!fxEnabled) ctx.clearRect(0, 0, w, h);
+        }
+
+        function loop() {
+            if (fxEnabled) {
+                ctx.clearRect(0, 0, w, h);
+                for (let s of snow) {
+                    s.y += s.vy;
+                    s.x += s.vx;
+                    if (s.y > h) { s.y = -6; s.x = Math.random() * w; }
+                    if (s.x > w) s.x = 0;
+                    if (s.x < 0) s.x = w;
+                    ctx.fillStyle = s.color;
+                    ctx.fillRect(s.x, s.y, s.size, s.size);
+                }
+            }
+            requestAnimationFrame(loop);
+        }
+
+        renderProducts();
+        loop();
+    </script>
+</body>
+</html>
