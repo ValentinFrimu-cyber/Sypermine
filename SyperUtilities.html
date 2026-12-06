@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyperUtilities — Мобильные лаунчеры и утилиты для iOS и Android</title>
+    <style>
+        :root {
+            --bg: #08070d;
+            --card: #12101c;
+            --card-hover: #191626;
+            --border: rgba(168, 85, 247, 0.25);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #a855f7;
+            --pink: #ec4899;
+            --red: #ef4444;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.14), transparent 55%),
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1100px; margin: 0 auto; padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .brand {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: var(--text); font-weight: 900; letter-spacing: 1px; font-size: 18px;
+        }
+        .brand span {
+            background: linear-gradient(90deg, var(--accent), var(--pink), var(--red));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .back-btn {
+            color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600;
+            padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03); transition: 0.2s;
+        }
+        .back-btn:hover { color: #fff; border-color: var(--accent); }
+
+        .hero {
+            text-align: center; padding: 56px 20px 36px; max-width: 820px; margin: 0 auto;
+        }
+        .badge-top {
+            display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.5px;
+            text-transform: uppercase; color: var(--pink);
+            background: rgba(236, 72, 153, 0.12); border: 1px solid rgba(236, 72, 153, 0.3);
+            padding: 5px 14px; border-radius: 99px; margin-bottom: 16px;
+        }
+        h1 {
+            font-size: clamp(32px, 6vw, 48px); font-weight: 900; margin-bottom: 14px; line-height: 1.15;
+            background: linear-gradient(90deg, #fff, #e9d5ff, #fbcfe8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { color: var(--muted); font-size: 16px; }
+
+        /* Фильтры */
+        .filters {
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+            max-width: 1100px; margin: 0 auto 32px; padding: 0 20px;
+        }
+        .filter-btn {
+            background: var(--card); color: var(--muted); border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 700;
+            cursor: pointer; transition: 0.2s;
+        }
+        .filter-btn:hover { color: #fff; border-color: var(--accent); }
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--pink));
+            color: #fff; border-color: transparent;
+            box-shadow: 0 4px 18px rgba(168, 85, 247, 0.35);
+        }
+
+        /* Секции и сетка */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px 60px; }
+        .section-heading {
+            font-size: 22px; font-weight: 800; margin: 36px 0 18px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .section-heading::before {
+            content: ""; display: inline-block; width: 4px; height: 22px; border-radius: 4px;
+            background: linear-gradient(180deg, var(--accent), var(--red));
+        }
+
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px;
+        }
+        .card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+            padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+            transition: 0.25s; position: relative;
+        }
+        .card:hover {
+            background: var(--card-hover); border-color: var(--pink);
+            transform: translateY(-3px); box-shadow: 0 10px 28px rgba(168, 85, 247, 0.16);
+        }
+        .card.deprecated {
+            border-color: rgba(239, 68, 68, 0.35);
+            background: linear-gradient(180deg, rgba(239, 68, 68, 0.05), var(--card));
+        }
+
+        .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+        .card-title { font-size: 20px; font-weight: 800; color: #fff; }
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+        .tag {
+            font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .tag-android { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+        .tag-ios { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .tag-old { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+        .tag-new { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4); }
+        .tag-sign { background: rgba(236, 72, 153, 0.18); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.4); }
+
+        .card-desc { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+        .card-note {
+            font-size: 13px; color: #cbd5e1; background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 0 10px 10px 0;
+            margin-bottom: 18px;
+        }
+        .card.deprecated .card-note { border-left-color: var(--red); }
+
+        .card-btn {
+            display: block; text-align: center; text-decoration: none;
+            background: rgba(168, 85, 247, 0.16); color: #fff;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            padding: 12px; border-radius: 12px; font-weight: 700; font-size: 14px; transition: 0.2s;
+        }
+        .card-btn:hover {
+            background: linear-gradient(135deg, var(--accent), var(--pink));
+            border-color: transparent;
+        }
+
+        .guide-box {
+            margin-top: 44px; background: var(--card); border: 1px solid var(--border);
+            border-radius: 20px; padding: 28px;
+        }
+        .guide-box h3 { font-size: 20px; margin-bottom: 14px; color: #fff; }
+        .guide-list { padding-left: 20px; color: var(--muted); font-size: 14px; }
+        .guide-list li { margin-bottom: 10px; }
+        .guide-list strong { color: #fff; }
+
+        /* Кнопка проверки железа */
+        .hw-check-wrap {
+            margin-top: 32px;
+            text-align: center;
+        }
+        .hw-check-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--pink));
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 24px rgba(168, 85, 247, 0.35);
+            transition: 0.25s;
+        }
+        .hw-check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.45);
+        }
+
+        /* Модальное окно проверки железа */
+        .hw-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 7, 13, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .hw-modal-backdrop.open {
+            display: flex;
+        }
+        .hw-modal {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            padding: 26px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        .hw-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .hw-modal-header h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .hw-close {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .hw-close:hover {
+            color: #fff;
+            border-color: var(--pink);
+        }
+        .hw-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .hw-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+        .hw-row span:first-child {
+            color: var(--muted);
+        }
+        .hw-row span:last-child {
+            color: #fff;
+            font-weight: 700;
+            text-align: right;
+            word-break: break-word;
+        }
+        .hw-verdict {
+            background: rgba(168, 85, 247, 0.12);
+            border-left: 3px solid var(--accent);
+            padding: 12px 14px;
+            border-radius: 0 10px 10px 0;
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+
+        footer {
+            text-align: center; padding: 32px 20px; color: var(--muted); font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="brand">SYPERMINE <span>UTILITIES</span></a>
+    <a href="index.html" class="back-btn">← На главную</a>
+</header>
+
+<section class="hero">
+    <div class="badge-top">Мобильный гейминг</div>
+    <h1>SyperUtilities</h1>
+    <p>Актуальные Java-лаунчеры для игры на Sypermine с телефона (Android и iOS) и утилиты для установки IPA без ПК.</p>
+</section>
+
+<div class="filters">
+    <button class="filter-btn active" onclick="filterItems('all', this)">Все программы (8)</button>
+    <button class="filter-btn" onclick="filterItems('android', this)">Для Android</button>
+    <button class="filter-btn" onclick="filterItems('ios', this)">Для iOS (iPhone / iPad)</button>
+    <button class="filter-btn" onclick="filterItems('signer', this)">Установка IPA и JIT (iOS)</button>
+</div>
+
+<div class="container">
+
+    <h2 class="section-heading" data-group="launchers">Мобильные Java-лаунчеры Minecraft</h2>
+    <div class="grid">
+
+        <!-- Zalith Launcher -->
+        <div class="card" data-category="android">
+            <div>
+                <div class="card-top">
+                    <div class="card-title">Zalith Launcher</div>
+                </div>
+                <div class="tags">
+                    <span class="tag tag-android">Android</span>
+                    <span class="tag tag-new">Актуально</span>
+                </div>
+                <p class="card-desc">Современный и активно развивающийся форк PojavLauncher для Android с переработанным интерфейсом, удобным менеджером модов, сборок и профилей.</p>
+                <div class="card-note">Поддерживает Fabric, Forge, NeoForge, Sodium и высокие версии 1.21.1+. Рекомендуется как основная замена старому PojavLauncher.</div>
+            </div>
+            <a href="https://github.com/ZalithLauncher/ZalithLauncher/releases" target="_blank" class="card-btn">Скачать на GitHub</a>
+        </div>
+
+        <!-- Mono Launcher -->
+        <div class="card" data-category="android">
+            <div>
+                <div class="card-top">
+                    <div class="card-title">Mono Launcher</div>
+                </div>
+                <div class="tags">
+                    <span class="tag tag-android">Android</span>
+                    <span class="tag tag-new">Новый</span>
+                </div>
+                <p class="card-desc">Легкий и быстрый мобильный лаунчер Minecraft Java Edition для Android, заточенный под стабильный FPS, быстрый запуск и работу с современными рендерами.</p>
+                <div class="card-note">Отлично подходит для слабых и средних смартфонов, поддерживает установку модов из раздела SyperMods.</div>
+            </div>
+            <a href="https://github.com/search?q=Mono+Launcher+Minecraft" target="_blank" class="card-btn">Найти релизы</a>
+        </div>
+
+        <!-- Amethyst Launcher (iOS) -->
+        <div class="card" data-category="ios">
+            <div>
+                <div class="card-top">
+                    <div class="card-title">Amethyst Launcher</div>
+                </div>
+                <div class="tags">
+                    <span class="tag tag-ios">iOS / iPadOS</span>
+                    <span class="tag tag-new">Актуально</span>
+                </div>
+                <p class="card-desc">Современный лаунчер Minecraft Java Edition для iPhone и iPad (наследник iOS-ветки PojavLauncher) с поддержкой новых версий игры, Fabric и рендера Metal/ANGLE.</p>
+                <div class="card-note">Устанавливается в виде .IPA файла через SideStore или AltStore. Для высоких версий 1.21+ требуется активация JIT (через StikDebug).</div>
+            </div>
+            <a href="https://github.com/AngelAuraMC/Amethyst-iOS/releases" target="_blank" class="card-btn">Скачать IPA (GitHub)</a>
+        </div>
+
+        <!-- PojavLauncher (iOS) -->
+        <div class="card" data-category="ios">
+            <div>
+                <div class="card-top">
+                    <div class="card-title">PojavLauncher (iOS)</div>
+                </div>
+                <div class="tags">
+                    <span class="tag tag-ios">iOS / iPadOS</span>
+                    <span class="tag tag-old">Классика / Архив</span>
+                </div>
+                <p class="card-desc">Классическая версия PojavLauncher для iPhone и iPad, позволяющая запускать полноценный ПК-клиент Minecraft Java Edition на устройствах Apple.</p>
+                <div class="card-note">Проект на iOS перерос в Amethyst Launcher, но старые билды PojavLauncher всё ещё работают на многих прошивках iOS.</div>
+            </div>
+            <a href="https://github.com/PojavLauncherTeam/PojavLauncher_iOS/releases" target="_blank" class="card-btn">Релизы на GitHub</a>
+        </div>
+
+        <!-- PojavLauncher (Android - устаревший) -->
+        <div class="card deprecated" data-category="android">
+            <div>
+                <div class="card-top">
+                    <div class="card-title">PojavLauncher (Android)</div>
+                </div>
+                <div class="tags">
+                    <span class="tag tag-android">Android</span>
+                    <span class="tag tag-old">Устаревший лаунчер</span>
+                </div>
+                <p class="card-desc">Легендарный первый лаунчер Java Edition для Android. Официальная разработка прекращена, лаунчер больше не получает свежих обновлений и фиксов под новые версии.</p>
+                <div class="card-note">⚠️ Лаунчер устарел: на версиях 1.21.1+ и новых Android возможны вылеты и баги рендера. Вместо него лучше использовать Zalith Launcher или Mono Launcher.</div>
+            </div>
+            <a href="https://github.com/PojavLauncherTeam/PojavLauncher/releases" target="_blank" class="card-btn">Архив версий</a>
+        </div>
+
+    </div>
+
+    <h2 class="section-heading" data-group="signers">Утилиты для установки IPA и запуска JIT на iOS</h2>
+    <div class="grid">
+
+        <!-- SideStore -->
+        <div class="card" data-category="ios signer">
+            <div>
+                <div class="card-top">
+                    <div class="card-title">SideStore</div>
+                </div>
+                <div class="tags">
+                    <span class="tag tag-ios">iOS</span>
+                    <span class="tag tag-sign">Без ПК</span>
+                </div>
+                <p class="card-desc">Улучшенный форк AltStore, который позволяет устанавливать и переподписывать .IPA файлы (Amethyst / PojavLauncher) прямо на iPhone по Wi-Fi без компьютера.</p>
+                <div class="card-note">Компьютер нужен только один раз при первой установке. Дальше обновление 7-дневной подписи работает прямо с телефона.</div>
+            </div>
+            <a href="https://sidestore.io/" target="_blank" class="card-btn">Официальный сайт SideStore</a>
+        </div>
+
+        <!-- StikDebug -->
+        <div class="card" data-category="ios signer">
+            <div>
+                <div class="card-top">
+                    <div class="card-title">StikDebug</div>
+                </div>
+                <div class="tags">
+                    <span class="tag tag-ios">iOS 17 / 18+</span>
+                    <span class="tag tag-sign">JIT Активатор</span>
+                </div>
+                <p class="card-desc">Современная утилита для быстрой активации JIT-компиляции на iOS 17, 18 и новее прямо на устройстве без подключения к ПК.</p>
+                <div class="card-note">Необходима для запуска Amethyst и PojavLauncher на новых версиях iOS, чтобы Java работала на максимальной скорости без вылетов.</div>
+            </div>
+            <a href="https://github.com/StephenDev0/StikDebug/releases" target="_blank" class="card-btn">Скачать StikDebug</a>
+        </div>
+
+        <!-- AltStore -->
+        <div class="card" data-category="ios signer">
+            <div>
+                <div class="card-top">
+                    <div class="card-title">AltStore</div>
+                </div>
+                <div class="tags">
+                    <span class="tag tag-ios">iOS</span>
+                    <span class="tag tag-sign">Установка IPA</span>
+                </div>
+                <p class="card-desc">Классический установщик сторонних .IPA приложений на iPhone и iPad с помощью бесплатного Apple ID через программу AltServer на Windows или macOS.</p>
+                <div class="card-note">Требует подключения к ПК (или общей Wi-Fi сети с запущенным AltServer) раз в 7 дней для продления подписи лаунчера.</div>
+            </div>
+            <a href="https://altstore.io/" target="_blank" class="card-btn">Официальный сайт AltStore</a>
+        </div>
+
+    </div>
+
+    <div class="guide-box">
+        <h3>Как зайти на Sypermine с телефона через эти лаунчеры</h3>
+        <ol class="guide-list">
+            <li><strong>Для Android:</strong> скачай <strong>Zalith Launcher</strong> или <strong>Mono Launcher</strong>, выбери версию Minecraft <strong>1.21.1</strong> (или выше с ядром Fabric) и закинь моды из раздела <strong>SyperMods</strong>.</li>
+            <li><strong>Для iOS (iPhone / iPad):</strong> установи <strong>SideStore</strong> или <strong>AltStore</strong>, подпиши файл <strong>Amethyst Launcher (.ipa)</strong>, включи JIT через <strong>StikDebug</strong> и запусти версию 1.21.1.</li>
+            <li><strong>Подключение:</strong> зайди в «Сетевая игра» → «Добавить сервер» и введи адрес <strong>sypermine.exaroton.me:56005</strong>.</li>
+        </ol>
+    </div>
+
+    <div class="hw-check-wrap">
+        <button class="hw-check-btn" onclick="checkHardware()">⚙️ Проверить железо</button>
+    </div>
+
+</div>
+
+<div class="hw-modal-backdrop" id="hwModal" onclick="if(event.target === this) closeHwModal()">
+    <div class="hw-modal">
+        <div class="hw-modal-header">
+            <h3>Диагностика устройства</h3>
+            <button class="hw-close" onclick="closeHwModal()">×</button>
+        </div>
+        <div class="hw-specs" id="hwSpecs"></div>
+        <div class="hw-verdict" id="hwVerdict"></div>
+    </div>
+</div>
+
+<footer>
+    © 2026 SYPERMINE NETWORK — Раздел SyperUtilities
+</footer>
+
+<script>
+    function filterItems(category, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('.card').forEach(card => {
+            const cats = card.getAttribute('data-category');
+            if (category === 'all' || cats.includes(category)) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function getGPU() {
+        try {
+            const canvas = document.createElement('canvas');
+            const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+            if (!gl) return 'Не поддерживается WebGL';
+            const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+            return debugInfo ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+        } catch (e) {
+            return 'Не удалось определить';
+        }
+    }
+
+    function checkHardware() {
+        const ua = navigator.userAgent;
+        let os = 'ПК / Другая ОС';
+        if (/Android/i.test(ua)) os = 'Android';
+        else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS / iPadOS';
+        else if (/Windows/i.test(ua)) os = 'Windows';
+        else if (/Mac/i.test(ua)) os = 'macOS';
+        else if (/Linux/i.test(ua)) os = 'Linux';
+
+        const cores = navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' потоков' : 'Неизвестно';
+        const ram = navigator.deviceMemory ? '~' + navigator.deviceMemory + ' ГБ (оценка браузера)' : 'Скрыто системой';
+        const gpu = getGPU();
+        const screenRes = `${window.screen.width}×${window.screen.height} (DPR ${window.devicePixelRatio || 1})`;
+
+        document.getElementById('hwSpecs').innerHTML = `
+            <div class="hw-row"><span>Платформа:</span><span>${os}</span></div>
+            <div class="hw-row"><span>Процессор (CPU):</span><span>${cores}</span></div>
+            <div class="hw-row"><span>Оперативная память:</span><span>${ram}</span></div>
+            <div class="hw-row"><span>Графика (GPU):</span><span>${gpu}</span></div>
+            <div class="hw-row"><span>Экран:</span><span>${screenRes}</span></div>
+        `;
+
+        let verdict = '';
+        if (os === 'Android') {
+            if (navigator.deviceMemory && navigator.deviceMemory <= 4) {
+                verdict = '💡 У тебя бюджетный объем ОЗУ. Рекомендуем легкий <strong>Mono Launcher</strong> и обязательную установку модов на оптимизацию (Sodium / Lithium).';
+            } else {
+                verdict = '✅ Железо отлично подходит для <strong>Zalith Launcher</strong>. Ставь версию 1.21.1 на Fabric и заходи на Sypermine!';
+            }
+        } else if (os === 'iOS / iPadOS') {
+            verdict = '🍏 Для твоего устройства подойдет <strong>Amethyst Launcher</strong>. Установи его через <strong>SideStore</strong> и не забудь активировать JIT в <strong>StikDebug</strong>.';
+        } else {
+            verdict = '💻 Ты зашел с компьютера. На ПК мобильные лаунчеры не нужны — запускай обычный Java-клиент Minecraft 1.21.1+!';
+        }
+
+        document.getElementById('hwVerdict').innerHTML = verdict;
+        document.getElementById('hwModal').classList.add('open');
+    }
+
+    function closeHwModal() {
+        document.getElementById('hwModal').classList.remove('open');
+    }
+</script>
+
+</body>
+</html>
