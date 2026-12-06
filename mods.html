@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сборки модов — Sypermine</title>
+    <style>
+        :root {
+            --bg: #0b0d12;
+            --surface: #131720;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --green: #10b981;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #232a38;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+
+        header {
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(11, 13, 18, 0.85); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 14px 20px;
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 20px; }
+        .brand-icon {
+            width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #f59e0b, #ea580c);
+            display: flex; align-items: center; justify-content: center; font-weight: 900; color: #000;
+        }
+        .nav-links { display: flex; gap: 20px; align-items: center; font-size: 14px; font-weight: 600; color: var(--muted); }
+        .nav-links a:hover, .nav-links a.active { color: var(--text); }
+        .nav-links a.mods-pill {
+            background: rgba(245, 158, 11, 0.15); color: var(--accent);
+            border: 1px solid rgba(245, 158, 11, 0.4); padding: 6px 14px; border-radius: 99px;
+        }
+
+        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        .page-title { font-size: 38px; font-weight: 900; margin-bottom: 12px; }
+        .page-sub { color: var(--muted); font-size: 16px; max-width: 720px; margin-bottom: 28px; }
+
+        .notice-box {
+            background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 16px; padding: 18px 22px; margin-bottom: 36px; font-size: 14px; color: #d1fae5;
+        }
+
+        .mods-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .mod-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+            padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+            transition: 0.25s;
+        }
+        .mod-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+        .mod-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .tag {
+            background: rgba(245, 158, 11, 0.12); color: var(--accent);
+            font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px;
+        }
+        .tag.green { background: rgba(16, 185, 129, 0.12); color: var(--green); }
+        .mod-title { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+        .mod-desc { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+        .mod-list { list-style: none; font-size: 14px; color: var(--text); display: flex; flex-direction: column; gap: 8px; }
+        .mod-list li::before { content: "• "; color: var(--accent); font-weight: 900; }
+
+        .download-btn {
+            display: block; text-align: center; background: var(--accent); color: #000;
+            font-weight: 800; font-size: 15px; padding: 14px; border-radius: 14px; transition: 0.2s;
+        }
+        .download-btn:hover { background: var(--accent-hover); }
+
+        .guide-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+            padding: 28px; margin-top: 48px;
+        }
+        .guide-card h2 { font-size: 24px; font-weight: 800; margin-bottom: 16px; }
+        .guide-steps { padding-left: 20px; color: var(--muted); display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+        .guide-steps strong { color: var(--text); }
+
+        footer {
+            border-top: 1px solid var(--border); margin-top: 64px; padding: 36px 20px;
+            color: var(--muted); font-size: 14px; text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">S</div>
+            <span>Sypermine</span>
+        </a>
+        <nav class="nav-links">
+            <a href="index.html">Товары</a>
+            <a href="mods.html" class="mods-pill active">Сборки модов</a>
+            <a href="index.html#servers">О сервере</a>
+            <a href="index.html#faq">FAQ</a>
+        </nav>
+        <a href="index.html" style="font-size: 13px; font-weight: 700; color: var(--accent);">← В магазин</a>
+    </div>
+</header>
+
+<div class="container">
+    <h1 class="page-title">Официальные сборки модов Sypermine</h1>
+    <p class="page-sub">Мы подготовили три оптимизированные сборки на ядре Fabric под наш сервер. Выбирай подходящую под мощность твоего ПК и заходи в игру в пару кликов.</p>
+
+    <div class="notice-box">
+        <strong>Важно:</strong> Установка модов полностью <strong>необязательна</strong>. Вы можете зайти на сервер <strong>sypermine.exaroton.me:56005</strong> и с обычного чистого Minecraft (версии 1.21.1 — 26.3), но со сборкой игра работает плавнее и удобнее.
+    </div>
+
+    <div class="mods-grid">
+        <!-- Сборка 1 -->
+        <div class="mod-card">
+            <div>
+                <div class="mod-tags">
+                    <span class="tag green">Для слабых ПК</span>
+                    <span class="tag">Fabric 1.21.1</span>
+                </div>
+                <div class="mod-title">FPS Boost & PvP</div>
+                <p class="mod-desc">Максимальный прирост кадров без лишних эффектов. Идеально подходит для активного грифа и PvP-сражений.</p>
+                <ul class="mod-list">
+                    <li>Sodium + Lithium (ускорение рендера в 2–3 раза)</li>
+                    <li>ArmorHUD (отображение прочности брони)</li>
+                    <li>NoFog (отключение мешающего тумана)</li>
+                    <li>Zoomify (приближение камеры как в OptiFine)</li>
+                </ul>
+            </div>
+            <a href="#" class="download-btn" onclick="alert('Замени ссылку # в файле mods.html на ссылку Яндекс или Google Диска!')">Скачать FPS Boost (ZIP)</a>
+        </div>
+
+        <!-- Сборка 2 -->
+        <div class="mod-card">
+            <div>
+                <div class="mod-tags">
+                    <span class="tag">Рекомендуем</span>
+                    <span class="tag">Fabric 1.21.1</span>
+                </div>
+                <div class="mod-title">Voice & Comfort</div>
+                <p class="mod-desc">Оптимальная сборка со всеми полезными модами для комфортного выживания и общения с игроками.</p>
+                <ul class="mod-list">
+                    <li>Все моды из сборки FPS Boost</li>
+                    <li>Simple Voice Chat (голосовой чат в игре)</li>
+                    <li>Xaero's Minimap (удобная мини-карта и метки)</li>
+                    <li>EMI / JEI (удобный просмотр всех крафтов)</li>
+                </ul>
+            </div>
+            <a href="#" class="download-btn" onclick="alert('Замени ссылку # в файле mods.html на ссылку Яндекс или Google Диска!')">Скачать Voice & Comfort (ZIP)</a>
+        </div>
+
+        <!-- Сборка 3 -->
+        <div class="mod-card">
+            <div>
+                <div class="mod-tags">
+                    <span class="tag">Для мощных ПК</span>
+                    <span class="tag">Fabric 1.21.1</span>
+                </div>
+                <div class="mod-title">Ultra Visual & Shaders</div>
+                <p class="mod-desc">Максимально красивая картинка с поддержкой современных шейдеров, плавных анимаций и объемного звука.</p>
+                <ul class="mod-list">
+                    <li>Все моды из сборки Voice & Comfort</li>
+                    <li>Iris Shaders + Complementary Reimagined</li>
+                    <li>Sound Physics Remastered (реалистичное эхо)</li>
+                    <li>3D Skin Layers и плавные анимации</li>
+                </ul>
+            </div>
+            <a href="#" class="download-btn" onclick="alert('Замени ссылку # в файле mods.html на ссылку Яндекс или Google Диска!')">Скачать Ultra Visual (ZIP)</a>
+        </div>
+    </div>
+
+    <div class="guide-card">
+        <h2>Как установить сборку за 2 минуты</h2>
+        <ol class="guide-steps">
+            <li>Скачайте архив с понравившейся сборкой по кнопке выше и распакуйте его.</li>
+            <li>Откройте ваш лаунчер (TLauncher, Legacy Launcher, Modrinth или Prism) и выберите версию <strong>Fabric 1.21.1</strong>.</li>
+            <li>Нажмите на иконку папки в лаунчере, чтобы открыть корневую директорию игры.</li>
+            <li>Перенесите содержимое распакованного архива (папки <strong>mods</strong> и <strong>config</strong>) в папку с игрой с заменой файлов.</li>
+            <li>Запустите игру и подключайтесь по адресу <strong>sypermine.exaroton.me:56005</strong>.</li>
+        </ol>
+    </div>
+</div>
+
+<footer>
+    © Sypermine 2026. Все права защищены. • <a href="index.html" style="color: var(--accent);">Вернуться на главную</a>
+</footer>
+
+</body>
+</html>
