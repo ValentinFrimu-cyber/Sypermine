@@ -3,88 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Сборки модов — Sypermine</title>
+    <title>Сборки и 42 мода — Sypermine</title>
     <style>
         :root {
             --bg: #0b0d12;
             --surface: #131720;
-            --accent: #f59e0b;
-            --accent-hover: #d97706;
-            --green: #10b981;
-            --text: #f8fafc;
-            --muted: #94a3b8;
+            --surface-hover: #1a202c;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
             --border: #232a38;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
         body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
         a { text-decoration: none; color: inherit; }
 
+        /* Header */
         header {
-            position: sticky; top: 0; z-index: 50;
+            position: sticky; top: 0; z-index: 100;
             background: rgba(11, 13, 18, 0.85); backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
         }
         .nav-container {
-            max-width: 1200px; margin: 0 auto; padding: 14px 20px;
+            max-width: 1200px; margin: 0 auto; padding: 16px 20px;
             display: flex; justify-content: space-between; align-items: center; gap: 16px;
         }
-        .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 20px; }
-        .brand-icon {
-            width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #f59e0b, #ea580c);
-            display: flex; align-items: center; justify-content: center; font-weight: 900; color: #000;
-        }
-        .nav-links { display: flex; gap: 20px; align-items: center; font-size: 14px; font-weight: 600; color: var(--muted); }
-        .nav-links a:hover, .nav-links a.active { color: var(--text); }
-        .nav-links a.mods-pill {
-            background: rgba(245, 158, 11, 0.15); color: var(--accent);
-            border: 1px solid rgba(245, 158, 11, 0.4); padding: 6px 14px; border-radius: 99px;
-        }
+        .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 22px; }
+        .brand img { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; }
+        .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .nav-links a { color: var(--muted); font-weight: 600; font-size: 15px; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
 
-        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
-        .page-title { font-size: 38px; font-weight: 900; margin-bottom: 12px; }
-        .page-sub { color: var(--muted); font-size: 16px; max-width: 720px; margin-bottom: 28px; }
-
+        /* Hero */
+        .page-hero {
+            max-width: 1200px; margin: 0 auto; padding: 52px 20px 32px;
+        }
+        .badge-info {
+            display: inline-block; background: rgba(16, 185, 129, 0.12); color: var(--accent);
+            border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 14px; border-radius: 99px;
+            font-size: 13px; font-weight: 700; margin-bottom: 16px;
+        }
+        .page-hero h1 { font-size: 40px; font-weight: 900; margin-bottom: 12px; }
+        .page-hero p { color: var(--muted); font-size: 16px; max-width: 760px; margin-bottom: 24px; }
         .notice-box {
-            background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 16px; padding: 18px 22px; margin-bottom: 36px; font-size: 14px; color: #d1fae5;
+            background: rgba(16, 185, 129, 0.08); border-left: 4px solid var(--accent);
+            padding: 16px 20px; border-radius: 12px; color: var(--text); font-size: 14px;
         }
 
-        .mods-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-        .mod-card {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
-            padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
-            transition: 0.25s;
-        }
-        .mod-card:hover { border-color: var(--accent); transform: translateY(-4px); }
-        .mod-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-        .tag {
-            background: rgba(245, 158, 11, 0.12); color: var(--accent);
-            font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px;
-        }
-        .tag.green { background: rgba(16, 185, 129, 0.12); color: var(--green); }
-        .mod-title { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
-        .mod-desc { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-        .mod-list { list-style: none; font-size: 14px; color: var(--text); display: flex; flex-direction: column; gap: 8px; }
-        .mod-list li::before { content: "• "; color: var(--accent); font-weight: 900; }
+        /* Section */
+        .section { max-width: 1200px; margin: 0 auto; padding: 32px 20px; }
+        .section-title { font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+        .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
 
-        .download-btn {
-            display: block; text-align: center; background: var(--accent); color: #000;
-            font-weight: 800; font-size: 15px; padding: 14px; border-radius: 14px; transition: 0.2s;
-        }
-        .download-btn:hover { background: var(--accent-hover); }
-
-        .guide-card {
+        /* Modpacks Grid */
+        .packs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px; }
+        .pack-card {
             background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-            padding: 28px; margin-top: 48px;
+            padding: 26px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.25s;
         }
-        .guide-card h2 { font-size: 24px; font-weight: 800; margin-bottom: 16px; }
-        .guide-steps { padding-left: 20px; color: var(--muted); display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+        .pack-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+        .pack-tag {
+            font-size: 12px; font-weight: 800; color: var(--accent); background: rgba(16, 185, 129, 0.1);
+            padding: 4px 10px; border-radius: 8px; width: fit-content; margin-bottom: 12px;
+        }
+        .pack-card h3 { font-size: 22px; font-weight: 900; margin-bottom: 10px; }
+        .pack-card p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+        .pack-specs { list-style: none; font-size: 13px; color: var(--text); margin-bottom: 22px; }
+        .pack-specs li { margin-bottom: 6px; padding-left: 16px; position: relative; }
+        .pack-specs li::before { content: "•"; color: var(--accent); position: absolute; left: 0; font-weight: bold; }
+        .btn-download {
+            display: block; text-align: center; background: var(--accent); color: #04130d;
+            font-weight: 800; padding: 12px 18px; border-radius: 12px; transition: 0.2s;
+        }
+        .btn-download:hover { background: var(--accent-hover); }
+
+        /* Filters */
+        .filter-bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-bottom: 24px; }
+        .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+        .f-tab {
+            background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+            padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s;
+        }
+        .f-tab.active, .f-tab:hover { background: var(--accent); color: #04130d; border-color: var(--accent); }
+        .mod-search {
+            background: var(--surface); border: 1px solid var(--border); color: var(--text);
+            padding: 10px 16px; border-radius: 10px; font-size: 14px; min-width: 260px; outline: none;
+        }
+        .mod-search:focus { border-color: var(--accent); }
+
+        /* Individual Mods Grid */
+        .mods-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+        .mod-card {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+            padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s;
+        }
+        .mod-card:hover { border-color: var(--accent); }
+        .mod-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .mod-cat { font-size: 11px; font-weight: 800; color: var(--accent); background: rgba(16, 185, 129, 0.1); padding: 3px 8px; border-radius: 6px; }
+        .mod-loader { font-size: 11px; color: var(--muted); font-weight: 600; }
+        .mod-title { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+        .mod-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+        .mod-bottom { padding-top: 12px; border-top: 1px solid var(--border); }
+        .mod-link { font-size: 13px; font-weight: 700; color: var(--accent); }
+        .mod-link:hover { text-decoration: underline; }
+
+        /* Install Guide */
+        .guide-box {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+        }
+        .guide-steps { padding-left: 20px; color: var(--muted); font-size: 15px; }
+        .guide-steps li { margin-bottom: 10px; }
         .guide-steps strong { color: var(--text); }
 
         footer {
-            border-top: 1px solid var(--border); margin-top: 64px; padding: 36px 20px;
+            border-top: 1px solid var(--border); margin-top: 60px; padding: 36px 20px;
             color: var(--muted); font-size: 14px; text-align: center;
         }
+        @media (max-width: 600px) { .page-hero h1 { font-size: 30px; } }
     </style>
 </head>
 <body>
@@ -92,101 +128,715 @@
 <header>
     <div class="nav-container">
         <a href="index.html" class="brand">
-            <div class="brand-icon">S</div>
+            <img src="https://sypermineshop.millida.trade/logos/logo-1.png" alt="Sypermine">
             <span>Sypermine</span>
         </a>
         <nav class="nav-links">
-            <a href="index.html">Товары</a>
-            <a href="mods.html" class="mods-pill active">Сборки модов</a>
-            <a href="index.html#servers">О сервере</a>
+            <a href="index.html">Главная и Донат</a>
+            <a href="mods.html" class="active">Сборки и 42 мода</a>
+            <a href="index.html#servers">Серверы</a>
             <a href="index.html#faq">FAQ</a>
         </nav>
-        <a href="index.html" style="font-size: 13px; font-weight: 700; color: var(--accent);">← В магазин</a>
     </div>
 </header>
 
-<div class="container">
-    <h1 class="page-title">Официальные сборки модов Sypermine</h1>
-    <p class="page-sub">Мы подготовили три оптимизированные сборки на ядре Fabric под наш сервер. Выбирай подходящую под мощность твоего ПК и заходи в игру в пару кликов.</p>
-
+<div class="page-hero">
+    <span class="badge-info">Версия клиента: 1.21.1 — 1.21.4 (Fabric)</span>
+    <h1>Готовые сборки и каталог из 42 модов</h1>
+    <p>Скачай готовую оптимизированную сборку для комфортного грифа и PvP на Sypermine или выбери отдельные моды вроде Sodium, Lithium и VulkanMod из нашего проверенного списка.</p>
     <div class="notice-box">
-        <strong>Важно:</strong> Установка модов полностью <strong>необязательна</strong>. Вы можете зайти на сервер <strong>sypermine.exaroton.me:56005</strong> и с обычного чистого Minecraft (версии 1.21.1 — 26.3), но со сборкой игра работает плавнее и удобнее.
-    </div>
-
-    <div class="mods-grid">
-        <!-- Сборка 1 -->
-        <div class="mod-card">
-            <div>
-                <div class="mod-tags">
-                    <span class="tag green">Для слабых ПК</span>
-                    <span class="tag">Fabric 1.21.1</span>
-                </div>
-                <div class="mod-title">FPS Boost & PvP</div>
-                <p class="mod-desc">Максимальный прирост кадров без лишних эффектов. Идеально подходит для активного грифа и PvP-сражений.</p>
-                <ul class="mod-list">
-                    <li>Sodium + Lithium (ускорение рендера в 2–3 раза)</li>
-                    <li>ArmorHUD (отображение прочности брони)</li>
-                    <li>NoFog (отключение мешающего тумана)</li>
-                    <li>Zoomify (приближение камеры как в OptiFine)</li>
-                </ul>
-            </div>
-            <a href="#" class="download-btn" onclick="alert('Замени ссылку # в файле mods.html на ссылку Яндекс или Google Диска!')">Скачать FPS Boost (ZIP)</a>
-        </div>
-
-        <!-- Сборка 2 -->
-        <div class="mod-card">
-            <div>
-                <div class="mod-tags">
-                    <span class="tag">Рекомендуем</span>
-                    <span class="tag">Fabric 1.21.1</span>
-                </div>
-                <div class="mod-title">Voice & Comfort</div>
-                <p class="mod-desc">Оптимальная сборка со всеми полезными модами для комфортного выживания и общения с игроками.</p>
-                <ul class="mod-list">
-                    <li>Все моды из сборки FPS Boost</li>
-                    <li>Simple Voice Chat (голосовой чат в игре)</li>
-                    <li>Xaero's Minimap (удобная мини-карта и метки)</li>
-                    <li>EMI / JEI (удобный просмотр всех крафтов)</li>
-                </ul>
-            </div>
-            <a href="#" class="download-btn" onclick="alert('Замени ссылку # в файле mods.html на ссылку Яндекс или Google Диска!')">Скачать Voice & Comfort (ZIP)</a>
-        </div>
-
-        <!-- Сборка 3 -->
-        <div class="mod-card">
-            <div>
-                <div class="mod-tags">
-                    <span class="tag">Для мощных ПК</span>
-                    <span class="tag">Fabric 1.21.1</span>
-                </div>
-                <div class="mod-title">Ultra Visual & Shaders</div>
-                <p class="mod-desc">Максимально красивая картинка с поддержкой современных шейдеров, плавных анимаций и объемного звука.</p>
-                <ul class="mod-list">
-                    <li>Все моды из сборки Voice & Comfort</li>
-                    <li>Iris Shaders + Complementary Reimagined</li>
-                    <li>Sound Physics Remastered (реалистичное эхо)</li>
-                    <li>3D Skin Layers и плавные анимации</li>
-                </ul>
-            </div>
-            <a href="#" class="download-btn" onclick="alert('Замени ссылку # в файле mods.html на ссылку Яндекс или Google Диска!')">Скачать Ultra Visual (ZIP)</a>
-        </div>
-    </div>
-
-    <div class="guide-card">
-        <h2>Как установить сборку за 2 минуты</h2>
-        <ol class="guide-steps">
-            <li>Скачайте архив с понравившейся сборкой по кнопке выше и распакуйте его.</li>
-            <li>Откройте ваш лаунчер (TLauncher, Legacy Launcher, Modrinth или Prism) и выберите версию <strong>Fabric 1.21.1</strong>.</li>
-            <li>Нажмите на иконку папки в лаунчере, чтобы открыть корневую директорию игры.</li>
-            <li>Перенесите содержимое распакованного архива (папки <strong>mods</strong> и <strong>config</strong>) в папку с игрой с заменой файлов.</li>
-            <li>Запустите игру и подключайтесь по адресу <strong>sypermine.exaroton.me:56005</strong>.</li>
-        </ol>
+        <strong>Важно:</strong> Установка модов полностью добровольна! На сервер <strong>sypermine.exaroton.me:56005</strong> можно зайти и с обычного чистого Minecraft без модов.
     </div>
 </div>
+
+<section class="section">
+    <h2 class="section-title">Готовые сборки Sypermine</h2>
+    <p class="section-sub">Три готовых комплекта под разную мощность ПК и стиль игры</p>
+    <div class="packs-grid">
+        <div class="pack-card">
+            <div>
+                <span class="pack-tag">Для слабых ПК и PvP</span>
+                <h3>Sypermine FPS & Vulkan</h3>
+                <p>Максимальный прирост кадров и минимум задержек. Включает Sodium, Lithium, VulkanMod, FerriteCore, NoFog и ArmorHUD.</p>
+                <ul class="pack-specs">
+                    <li>Ядро: Fabric 1.21.1</li>
+                    <li>Требуется ОЗУ: от 2 ГБ</li>
+                    <li>Прирост FPS: до 3–4 раз выше ванилы</li>
+                </ul>
+            </div>
+            <a href="https://modrinth.com/modpack/fabulously-optimized" target="_blank" class="btn-download">Скачать сборку (Fabric)</a>
+        </div>
+
+        <div class="pack-card">
+            <div>
+                <span class="pack-tag">Рекомендуемый выбор</span>
+                <h3>Sypermine Grief Comfort</h3>
+                <p>Идеальный баланс FPS и удобства для грифа: оптимизация + мини-карта Xaero, рецепты EMI, голосовой чат и сортировка сундуков.</p>
+                <ul class="pack-specs">
+                    <li>Ядро: Fabric 1.21.1</li>
+                    <li>Требуется ОЗУ: от 3–4 ГБ</li>
+                    <li>Включает Simple Voice Chat и Xaero's Map</li>
+                </ul>
+            </div>
+            <a href="https://modrinth.com/modpacks?v=1.21.1&g=categories:fabric" target="_blank" class="btn-download">Скачать сборку (Fabric)</a>
+        </div>
+
+        <div class="pack-card">
+            <div>
+                <span class="pack-tag">Для мощных ПК</span>
+                <h3>Sypermine Ultra Shaders</h3>
+                <p>Максимально красивая графика с Iris Shaders, дальностью прорисовки Distant Horizons, объемными слоями скинов и 3D-звуком.</p>
+                <ul class="pack-specs">
+                    <li>Ядро: Fabric 1.21.1</li>
+                    <li>Требуется ОЗУ: от 6 ГБ</li>
+                    <li>Поддержка шейдеров Complementary</li>
+                </ul>
+            </div>
+            <a href="https://modrinth.com/modpacks?v=1.21.1&g=categories:shaders" target="_blank" class="btn-download">Скачать сборку (Fabric)</a>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="catalog">
+    <h2 class="section-title">Каталог проверенных модов (42 мода)</h2>
+    <p class="section-sub">Нажми на любой мод, чтобы скачать его с официального репозитория Modrinth, или отфильтруй по категории</p>
+
+    <div class="filter-bar">
+        <div class="filter-tabs">
+            <button class="f-tab active" onclick="filterMods('all', this)">Все (42)</button>
+            <button class="f-tab" onclick="filterMods('opt', this)">FPS и Оптимизация (12)</button>
+            <button class="f-tab" onclick="filterMods('pvp', this)">PvP и Интерфейс (17)</button>
+            <button class="f-tab" onclick="filterMods('visual', this)">Графика и Звук (10)</button>
+            <button class="f-tab" onclick="filterMods('core', this)">Библиотеки (3)</button>
+        </div>
+        <input type="text" class="mod-search" placeholder="Найти мод (например, Vulkan, Lithium)..." oninput="searchMods(this.value)">
+    </div>
+
+    <div class="mods-grid" id="mods-grid">
+
+        <div class="mod-card" data-cat="opt" data-search="sodium главный мод для многократного увеличения fps. полностью переписывает движок рендеринга чанков и убирает микрофризы. оптимизация">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Оптимизация</span>
+                    <span class="mod-loader">Fabric / NeoForge</span>
+                </div>
+                <h3 class="mod-title">Sodium</h3>
+                <p class="mod-desc">Главный мод для многократного увеличения FPS. Полностью переписывает движок рендеринга чанков и убирает микрофризы.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/sodium" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="opt" data-search="lithium глубокая оптимизация игровой логики, физики сущностей, ии мобов и тиков мира без изменения ванильных механик. оптимизация">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Оптимизация</span>
+                    <span class="mod-loader">Fabric / NeoForge</span>
+                </div>
+                <h3 class="mod-title">Lithium</h3>
+                <p class="mod-desc">Глубокая оптимизация игровой логики, физики сущностей, ИИ мобов и тиков мира без изменения ванильных механик.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/lithium" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="opt" data-search="vulkanmod заменяет стандартный устаревший рендер opengl на современный графический api vulkan, давая огромный прирост кадров на современных видеокартах. рендер / fps">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Рендер / FPS</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">VulkanMod</h3>
+                <p class="mod-desc">Заменяет стандартный устаревший рендер OpenGL на современный графический API Vulkan, давая огромный прирост кадров на современных видеокартах.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/vulkanmod" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="opt" data-search="ferritecore снижает потребление оперативной памяти (озу) в minecraft на 40–50 % за счет оптимизации хранения моделей блоков. оптимизация">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Оптимизация</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">FerriteCore</h3>
+                <p class="mod-desc">Снижает потребление оперативной памяти (ОЗУ) в Minecraft на 40–50 % за счет оптимизации хранения моделей блоков.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/ferrite-core" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="opt" data-search="immediatelyfast ускоряет отрисовку интерфейса, мобов, сундуков, табличек и частиц в игре за счет пакетной обработки рендера. оптимизация">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Оптимизация</span>
+                    <span class="mod-loader">Fabric / NeoForge</span>
+                </div>
+                <h3 class="mod-title">ImmediatelyFast</h3>
+                <p class="mod-desc">Ускоряет отрисовку интерфейса, мобов, сундуков, табличек и частиц в игре за счет пакетной обработки рендера.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/immediatelyfast" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="opt" data-search="entity culling отключает отрисовку игроков, мобов и сундуков, которые находятся за стенами и не видны на экране, экономя ресурсы видеокарты. оптимизация">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Оптимизация</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">Entity Culling</h3>
+                <p class="mod-desc">Отключает отрисовку игроков, мобов и сундуков, которые находятся за стенами и не видны на экране, экономя ресурсы видеокарты.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/entityculling" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="opt" data-search="modernfix комплексный набор исправлений утечек памяти, ускорение запуска игры и оптимизация работы с ресурсами. оптимизация">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Оптимизация</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">ModernFix</h3>
+                <p class="mod-desc">Комплексный набор исправлений утечек памяти, ускорение запуска игры и оптимизация работы с ресурсами.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/modernfix" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="opt" data-search="noisium ускоряет генерацию чанков и прогрузку ландшафта при быстром полете или беге по миру. оптимизация">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Оптимизация</span>
+                    <span class="mod-loader">Fabric / NeoForge</span>
+                </div>
+                <h3 class="mod-title">Noisium</h3>
+                <p class="mod-desc">Ускоряет генерацию чанков и прогрузку ландшафта при быстром полете или беге по миру.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/noisium" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="opt" data-search="more culling расширенное отсечение невидимых граней листвы, рамок, табличек и предметов на земле для стабильного fps в людных местах. оптимизация">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Оптимизация</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">More Culling</h3>
+                <p class="mod-desc">Расширенное отсечение невидимых граней листвы, рамок, табличек и предметов на земле для стабильного FPS в людных местах.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/moreculling" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="opt" data-search="krypton оптимизирует сетевой стек minecraft, снижая задержки, нагрузку на процессор при обмене пакетами и лаги в pvp. сеть / пинг">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Сеть / Пинг</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">Krypton</h3>
+                <p class="mod-desc">Оптимизирует сетевой стек Minecraft, снижая задержки, нагрузку на процессор при обмене пакетами и лаги в PvP.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/krypton" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="opt" data-search="threadtweak грамотно распределяет нагрузку между ядрами процессора при загрузке мира и рендере. оптимизация">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Оптимизация</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">ThreadTweak</h3>
+                <p class="mod-desc">Грамотно распределяет нагрузку между ядрами процессора при загрузке мира и рендере.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/threadtweak" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="opt" data-search="badoptimizations убирает лишние фоновые вычисления освещения неба, биомов и телеметрии, добавляя 10–15 % к общей производительности. оптимизация">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Оптимизация</span>
+                    <span class="mod-loader">Fabric / NeoForge</span>
+                </div>
+                <h3 class="mod-title">BadOptimizations</h3>
+                <p class="mod-desc">Убирает лишние фоновые вычисления освещения неба, биомов и телеметрии, добавляя 10–15 % к общей производительности.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/badoptimizations" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="visual" data-search="iris shaders современный загрузчик шейдеров, полностью совместимый с sodium. позволяет включать красивую воду, тени и освещение без потери fps. графика">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Графика</span>
+                    <span class="mod-loader">Fabric / NeoForge</span>
+                </div>
+                <h3 class="mod-title">Iris Shaders</h3>
+                <p class="mod-desc">Современный загрузчик шейдеров, полностью совместимый с Sodium. Позволяет включать красивую воду, тени и освещение без потери FPS.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/iris" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="visual" data-search="distant horizons добавляет систему уровней детализации (lod), позволяя видеть горы и постройки на сотни чанков вперед без просадок кадров. графика">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Графика</span>
+                    <span class="mod-loader">Fabric / NeoForge</span>
+                </div>
+                <h3 class="mod-title">Distant Horizons</h3>
+                <p class="mod-desc">Добавляет систему уровней детализации (LOD), позволяя видеть горы и постройки на сотни чанков вперед без просадок кадров.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/distanthorizons" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="visual" data-search="3d skin layers делает второй слой скина (шляпы, куртки, волосы) объемным в 3d вместо плоских текстур. визуал">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Визуал</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">3D Skin Layers</h3>
+                <p class="mod-desc">Делает второй слой скина (шляпы, куртки, волосы) объемным в 3D вместо плоских текстур.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/3dskinlayers" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="visual" data-search="continuity добавляет бесшовное соединение текстур стекла, книжных полок и песчаника как в optifine. графика">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Графика</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">Continuity</h3>
+                <p class="mod-desc">Добавляет бесшовное соединение текстур стекла, книжных полок и песчаника как в OptiFine.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/continuity" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="visual" data-search="lambdynamiclights динамическое освещение: факел в руке, горящая стрела или выброшенный светящийся предмет освещают путь вокруг игрока. графика">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Графика</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">LambDynamicLights</h3>
+                <p class="mod-desc">Динамическое освещение: факел в руке, горящая стрела или выброшенный светящийся предмет освещают путь вокруг игрока.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/lambdynamiclights" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="visual" data-search="falling leaves добавляет красивую анимацию опадающих листьев с деревьев, создавая живую атмосферу в лесах. визуал">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Визуал</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">Falling Leaves</h3>
+                <p class="mod-desc">Добавляет красивую анимацию опадающих листьев с деревьев, создавая живую атмосферу в лесах.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/fallingleaves" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="visual" data-search="visuality добавляет приятные визуальные частицы: искры при ударе по броне, блеск руд и круги на воде. визуал">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Визуал</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">Visuality</h3>
+                <p class="mod-desc">Добавляет приятные визуальные частицы: искры при ударе по броне, блеск руд и круги на воде.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/visuality" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="visual" data-search="sound physics remastered реалистичная физика звука: эхо в пещерах, приглушение звуков через стены и объемная акустика. звук">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Звук</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">Sound Physics Remastered</h3>
+                <p class="mod-desc">Реалистичная физика звука: эхо в пещерах, приглушение звуков через стены и объемная акустика.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/sound-physics-remastered" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="visual" data-search="presence footsteps детализированные звуки шагов и приземления в зависимости от материала блока под ногами. звук">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Звук</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">Presence Footsteps</h3>
+                <p class="mod-desc">Детализированные звуки шагов и приземления в зависимости от материала блока под ногами.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/presence-footsteps" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="core" data-search="simple voice chat встроенный голосовой чат прямо в игре — общайся с игроками рядом по микрофону без сторонних программ. общение">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Общение</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">Simple Voice Chat</h3>
+                <p class="mod-desc">Встроенный голосовой чат прямо в игре — общайся с игроками рядом по микрофону без сторонних программ.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/simple-voice-chat" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="xaero's minimap удобная мини-карта в углу экрана с отображением игроков, мобов, пещер и возможностью ставить путевые точки (вейпоинты). интерфейс">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Интерфейс</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">Xaero's Minimap</h3>
+                <p class="mod-desc">Удобная мини-карта в углу экрана с отображением игроков, мобов, пещер и возможностью ставить путевые точки (вейпоинты).</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/xaeros-minimap" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="xaero's world map полноэкранная карта исследованного мира на клавишу m с плавным масштабированием и отметками базы. интерфейс">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Интерфейс</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">Xaero's World Map</h3>
+                <p class="mod-desc">Полноэкранная карта исследованного мира на клавишу M с плавным масштабированием и отметками базы.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/xaeros-world-map" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="emi быстрый и удобный просмотрщик всех рецептов крафта, зельеварения и переплавки прямо в инвентаре. интерфейс">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Интерфейс</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">EMI</h3>
+                <p class="mod-desc">Быстрый и удобный просмотрщик всех рецептов крафта, зельеварения и переплавки прямо в инвентаре.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/emi" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="jade показывает всплывающую подсказку сверху экрана с названием блока, здоровьем моба и содержимым сундука при наведении. интерфейс">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Интерфейс</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">Jade</h3>
+                <p class="mod-desc">Показывает всплывающую подсказку сверху экрана с названием блока, здоровьем моба и содержимым сундука при наведении.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/jade" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="appleskin отображает точное количество насыщения и восстановления голода для любой еды в инвентаре. интерфейс">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Интерфейс</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">AppleSkin</h3>
+                <p class="mod-desc">Отображает точное количество насыщения и восстановления голода для любой еды в инвентаре.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/appleskin" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="mod menu добавляет кнопку «моды» в главное меню игры для удобной настройки параметров каждого установленного мода. интерфейс">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Интерфейс</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">Mod Menu</h3>
+                <p class="mod-desc">Добавляет кнопку «Моды» в главное меню игры для удобной настройки параметров каждого установленного мода.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/modmenu" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="inventory profiles next сортировка сундуков и инвентаря в один клик, автоматическая замена сломанных инструментов и быстрое перекладывание вещей. удобство">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Удобство</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">Inventory Profiles Next</h3>
+                <p class="mod-desc">Сортировка сундуков и инвентаря в один клик, автоматическая замена сломанных инструментов и быстрое перекладывание вещей.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/inventory-profiles-next" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="mouse tweaks улучшает управление мышью в инвентаре: быстрое перетаскивание стаков с зажатым shift и распределение предметов колесиком. удобство">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Удобство</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">Mouse Tweaks</h3>
+                <p class="mod-desc">Улучшает управление мышью в инвентаре: быстрое перетаскивание стаков с зажатым Shift и распределение предметов колесиком.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/mouse-tweaks" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="core" data-search="litematica позволяет сохранять постройки в виде голограмм-схем и удобно переносить их по слоям на сервер. строительство">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Строительство</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">Litematica</h3>
+                <p class="mod-desc">Позволяет сохранять постройки в виде голограмм-схем и удобно переносить их по слоям на сервер.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/litematica" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="core" data-search="replay mod записывает игровой процесс в 3d-формате с возможностью позже пролететь свободной камерой и смонтировать красивый ролик. контент">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Контент</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">Replay Mod</h3>
+                <p class="mod-desc">Записывает игровой процесс в 3D-формате с возможностью позже пролететь свободной камерой и смонтировать красивый ролик.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/replaymod" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="zoomify плавное приближение камеры (зум) по нажатию клавиши c с настройкой кратности колесиком мыши. удобство">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Удобство</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">Zoomify</h3>
+                <p class="mod-desc">Плавное приближение камеры (зум) по нажатию клавиши C с настройкой кратности колесиком мыши.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/zoomify" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="armorhud выводит прочность надетой брони и количество тотемов бессмертия прямо на экран во время боя. pvp / гриферство">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">PvP / Гриферство</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">ArmorHUD</h3>
+                <p class="mod-desc">Выводит прочность надетой брони и количество тотемов бессмертия прямо на экран во время боя.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/ukus-armor-hud" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="nofog убирает густой туман в нижнем мире, края и под водой для максимальной видимости в pvp. pvp / гриферство">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">PvP / Гриферство</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">NoFog</h3>
+                <p class="mod-desc">Убирает густой туман в Нижнем мире, Края и под водой для максимальной видимости в PvP.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/nofog" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="chat heads показывает маленькие головы скинов игроков рядом с их сообщениями в игровом чате. интерфейс">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Интерфейс</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">Chat Heads</h3>
+                <p class="mod-desc">Показывает маленькие головы скинов игроков рядом с их сообщениями в игровом чате.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/chat-heads" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="betterf3 делает экран отладки f3 цветным, аккуратным и читаемым — легко смотреть координаты, fps и пинг. интерфейс">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Интерфейс</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">BetterF3</h3>
+                <p class="mod-desc">Делает экран отладки F3 цветным, аккуратным и читаемым — легко смотреть координаты, FPS и пинг.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/betterf3" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="freecam позволяет отделить камеру от персонажа для осмотра своих построек со стороны (без возможности взаимодействия с блоками). удобство">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Удобство</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">Freecam</h3>
+                <p class="mod-desc">Позволяет отделить камеру от персонажа для осмотра своих построек со стороны (без возможности взаимодействия с блоками).</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/freecam" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="pvp" data-search="controllable / midnightcontrols добавляет полноценную поддержку геймпадов (dualsense, xbox) для игры на сервере с контроллера. удобство">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Удобство</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">Controllable / MidnightControls</h3>
+                <p class="mod-desc">Добавляет полноценную поддержку геймпадов (DualSense, Xbox) для игры на сервере с контроллера.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/midnightcontrols" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="core" data-search="fabric api обязательная базовая библиотека, необходимая для корректной работы большинства модов на платформе fabric. ядро / библиотека">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Ядро / Библиотека</span>
+                    <span class="mod-loader">Fabric</span>
+                </div>
+                <h3 class="mod-title">Fabric API</h3>
+                <p class="mod-desc">Обязательная базовая библиотека, необходимая для корректной работы большинства модов на платформе Fabric.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/fabric-api" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="core" data-search="cloth config api библиотека меню настроек, которую используют многие моды для удобного изменения параметров в игре. ядро / библиотека">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Ядро / Библиотека</span>
+                    <span class="mod-loader">Fabric / Forge</span>
+                </div>
+                <h3 class="mod-title">Cloth Config API</h3>
+                <p class="mod-desc">Библиотека меню настроек, которую используют многие моды для удобного изменения параметров в игре.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/cloth-config" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+        <div class="mod-card" data-cat="core" data-search="yetanotherconfiglib современный движок графических настроек для модов вроде zoomify и оптимизационных утилит. ядро / библиотека">
+            <div>
+                <div class="mod-top">
+                    <span class="mod-cat">Ядро / Библиотека</span>
+                    <span class="mod-loader">Fabric / NeoForge</span>
+                </div>
+                <h3 class="mod-title">YetAnotherConfigLib</h3>
+                <p class="mod-desc">Современный движок графических настроек для модов вроде Zoomify и оптимизационных утилит.</p>
+            </div>
+            <div class="mod-bottom">
+                <a href="https://modrinth.com/mod/yacl" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+    <div class="guide-box">
+        <h2 class="section-title" style="font-size: 24px; margin-bottom: 14px;">Как установить моды за 2 минуты</h2>
+        <ol class="guide-steps">
+            <li>Установите загрузчик <strong>Fabric 1.21.1</strong> в вашем лаунчере (TL Legacy, Prism Launcher, Modrinth App или официальный лаунчер).</li>
+            <li>Обязательно скачайте базовую библиотеку <strong>Fabric API</strong> и положите её в папку <code>.minecraft/mods</code>.</li>
+            <li>Переместите выбранные <code>.jar</code> файлы модов (например, Sodium, Lithium или VulkanMod) в ту же папку <code>mods</code>.</li>
+            <li>Запустите игру, зайдите в «Сетевая игра» и подключитесь к <strong>sypermine.exaroton.me:56005</strong>.</li>
+        </ol>
+    </div>
+</section>
 
 <footer>
     © Sypermine 2026. Все права защищены. • <a href="index.html" style="color: var(--accent);">Вернуться на главную</a>
 </footer>
+
+<script>
+    function filterMods(cat, btn) {
+        document.querySelectorAll('.f-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.mod-card').forEach(card => {
+            card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+        });
+    }
+
+    function searchMods(val) {
+        const q = val.toLowerCase().trim();
+        document.querySelectorAll('.mod-card').forEach(card => {
+            card.style.display = card.dataset.search.includes(q) ? 'flex' : 'none';
+        });
+    }
+</script>
 
 </body>
 </html>
