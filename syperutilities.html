@@ -110,8 +110,24 @@
             background: linear-gradient(180deg, rgba(239, 68, 68, 0.05), var(--card));
         }
 
-        .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
-        .card-title { font-size: 20px; font-weight: 800; color: #fff; }
+        .card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+        .app-icon {
+            width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .app-icon svg { width: 26px; height: 26px; }
+        .icon-zalith { background: linear-gradient(135deg, #22c55e, #059669); color: #fff; }
+        .icon-mono { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; }
+        .icon-amethyst { background: linear-gradient(135deg, #a855f7, #ec4899); color: #fff; }
+        .icon-pojav-ios { background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; }
+        .icon-pojav-old { background: linear-gradient(135deg, #ef4444, #991b1b); color: #fff; }
+        .icon-sidestore { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; }
+        .icon-stikdebug { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
+        .icon-altstore { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; }
+
+        .card-title { font-size: 20px; font-weight: 800; color: #fff; line-height: 1.25; }
         .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
         .tag {
             font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px;
@@ -295,6 +311,12 @@
         <div class="card" data-category="android">
             <div>
                 <div class="card-top">
+                    <div class="app-icon icon-zalith" title="Zalith Launcher">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                            <polyline points="8 9 16 9 8 15 16 15"></polyline>
+                        </svg>
+                    </div>
                     <div class="card-title">Zalith Launcher</div>
                 </div>
                 <div class="tags">
@@ -311,6 +333,11 @@
         <div class="card" data-category="android">
             <div>
                 <div class="card-top">
+                    <div class="app-icon icon-mono" title="Mono Launcher">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                        </svg>
+                    </div>
                     <div class="card-title">Mono Launcher</div>
                 </div>
                 <div class="tags">
@@ -327,6 +354,13 @@
         <div class="card" data-category="ios">
             <div>
                 <div class="card-top">
+                    <div class="app-icon icon-amethyst" title="Amethyst Launcher">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 3h12l4 6-10 13L2 9z"></path>
+                            <path d="M11 3L8 9l4 13 4-13-3-6"></path>
+                            <path d="M2 9h20"></path>
+                        </svg>
+                    </div>
                     <div class="card-title">Amethyst Launcher</div>
                 </div>
                 <div class="tags">
@@ -343,6 +377,13 @@
         <div class="card" data-category="ios">
             <div>
                 <div class="card-top">
+                    <div class="app-icon icon-pojav-ios" title="PojavLauncher iOS">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
                     <div class="card-title">PojavLauncher (iOS)</div>
                 </div>
                 <div class="tags">
@@ -359,6 +400,13 @@
         <div class="card deprecated" data-category="android">
             <div>
                 <div class="card-top">
+                    <div class="app-icon icon-pojav-old" title="PojavLauncher Android">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="21 8 21 21 3 21 3 8"></polyline>
+                            <rect x="1" y="3" width="22" height="5"></rect>
+                            <line x1="10" y1="12" x2="14" y2="12"></line>
+                        </svg>
+                    </div>
                     <div class="card-title">PojavLauncher (Android)</div>
                 </div>
                 <div class="tags">
@@ -380,6 +428,14 @@
         <div class="card" data-category="ios signer">
             <div>
                 <div class="card-top">
+                    <div class="app-icon icon-sidestore" title="SideStore">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                        </svg>
+                    </div>
                     <div class="card-title">SideStore</div>
                 </div>
                 <div class="tags">
@@ -396,6 +452,20 @@
         <div class="card" data-category="ios signer">
             <div>
                 <div class="card-top">
+                    <div class="app-icon icon-stikdebug" title="StikDebug">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                            <rect x="9" y="9" width="6" height="6"></rect>
+                            <line x1="9" y1="1" x2="9" y2="4"></line>
+                            <line x1="15" y1="1" x2="15" y2="4"></line>
+                            <line x1="9" y1="20" x2="9" y2="23"></line>
+                            <line x1="15" y1="20" x2="15" y2="23"></line>
+                            <line x1="20" y1="9" x2="23" y2="9"></line>
+                            <line x1="20" y1="14" x2="23" y2="14"></line>
+                            <line x1="1" y1="9" x2="4" y2="9"></line>
+                            <line x1="1" y1="14" x2="4" y2="14"></line>
+                        </svg>
+                    </div>
                     <div class="card-title">StikDebug</div>
                 </div>
                 <div class="tags">
@@ -412,6 +482,13 @@
         <div class="card" data-category="ios signer">
             <div>
                 <div class="card-top">
+                    <div class="app-icon icon-altstore" title="AltStore">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </div>
                     <div class="card-title">AltStore</div>
                 </div>
                 <div class="tags">
