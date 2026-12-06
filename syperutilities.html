@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyperUtilities — Утилиты для iOS и Android</title>
+    <style>
+        :root {
+            --bg: #08060d;
+            --card: rgba(20, 15, 30, 0.85);
+            --text: #f8fafc;
+            --muted: #a1a1aa;
+            --purple: #a855f7;
+            --pink: #ec4899;
+            --red: #ef4444;
+            --border: rgba(168, 85, 247, 0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+        header {
+            background: rgba(8, 6, 13, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .nav-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 900;
+            text-decoration: none;
+            background: linear-gradient(90deg, var(--purple), var(--pink), var(--red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: #fff; }
+
+        .hero {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 50px 20px 30px;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(168, 85, 247, 0.15);
+            color: var(--purple);
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-size: clamp(30px, 6vw, 48px);
+            font-weight: 900;
+            margin-bottom: 14px;
+            background: linear-gradient(90deg, #fff, var(--purple), var(--pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto 28px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 36px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: linear-gradient(90deg, var(--purple), var(--pink));
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px 60px; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.25s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--pink);
+            box-shadow: 0 12px 30px -10px rgba(236, 72, 153, 0.35);
+        }
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .os-tag {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(236, 72, 153, 0.15);
+            color: var(--pink);
+            border: 1px solid rgba(236, 72, 153, 0.35);
+        }
+        .os-tag.android {
+            background: rgba(168, 85, 247, 0.15);
+            color: var(--purple);
+            border-color: rgba(168, 85, 247, 0.35);
+        }
+        .card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+        .card p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+        .btn-link {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(90deg, var(--purple), var(--pink));
+            transition: 0.2s;
+        }
+        .btn-link:hover { opacity: 0.9; }
+
+        .guide-box {
+            margin-top: 48px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 28px;
+        }
+        .guide-box h2 { font-size: 22px; font-weight: 800; margin-bottom: 14px; }
+        .guide-list { padding-left: 20px; color: var(--muted); font-size: 15px; }
+        .guide-list li { margin-bottom: 10px; }
+        .guide-list strong { color: #fff; }
+
+        footer {
+            text-align: center;
+            padding: 28px 20px;
+            color: #71717a;
+            font-size: 13px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-wrap">
+        <a href="index.html" class="logo">SYPERMINE</a>
+        <div class="nav-links">
+            <a href="index.html">Портал</a>
+            <a href="mods.html">SyperMods</a>
+            <a href="syperutilities.html" class="active">SyperUtilities</a>
+            <a href="https://sypermineshop.millida.trade/" target="_blank">SyperServer</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <span class="badge">Мобильный арсенал</span>
+    <h1>SyperUtilities — iOS и Android</h1>
+    <p>Полезные приложения, лаунчеры, редакторы скинов и инструменты для комфортной игры на сервере Sypermine со смартфона.</p>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="filterOS('all', this)">Все утилиты</button>
+        <button class="tab-btn" onclick="filterOS('ios', this)">Для iOS (iPhone / iPad)</button>
+        <button class="tab-btn" onclick="filterOS('android', this)">Для Android</button>
+    </div>
+</section>
+
+<div class="container">
+    <div class="grid" id="utils-grid">
+        <!-- 1 -->
+        <div class="card" data-os="android">
+            <div>
+                <div class="card-top">
+                    <span class="os-tag android">Android</span>
+                    <span style="font-size:12px;color:var(--muted);">Java Edition</span>
+                </div>
+                <h3>PojavLauncher / Zalith Launcher</h3>
+                <p>Полноценный запуск Minecraft Java Edition на Android с поддержкой модов Fabric, Sodium и шейдеров.</p>
+            </div>
+            <a href="https://github.com/PojavLauncherTeam/PojavLauncher/releases" target="_blank" class="btn-link">Открыть GitHub релиза ↗</a>
+        </div>
+
+        <!-- 2 -->
+        <div class="card" data-os="ios">
+            <div>
+                <div class="card-top">
+                    <span class="os-tag">iOS</span>
+                    <span style="font-size:12px;color:var(--muted);">Java Edition</span>
+                </div>
+                <h3>PojavLauncher iOS (AltStore / TrollStore)</h3>
+                <p>Клиент для запуска Java-версии Minecraft на iPhone и iPad с установкой через TrollStore или AltStore.</p>
+            </div>
+            <a href="https://github.com/PojavLauncherTeam/PojavLauncher_iOS" target="_blank" class="btn-link">Страница проекта ↗</a>
+        </div>
+
+        <!-- 3 -->
+        <div class="card" data-os="ios android">
+            <div>
+                <div class="card-top">
+                    <span class="os-tag">iOS & Android</span>
+                    <span style="font-size:12px;color:var(--muted);">Чат и консоль</span>
+                </div>
+                <h3>MineChat / PickaxeChat</h3>
+                <p>Мобильный чат-клиент для подключения к серверу в текстовом режиме: следи за чатом, торгуй и проверяй онлайн без запуска 3D-мира.</p>
+            </div>
+            <a href="https://apps.apple.com/" target="_blank" class="btn-link">Найти в магазине приложений ↗</a>
+        </div>
+
+        <!-- 4 -->
+        <div class="card" data-os="ios android">
+            <div>
+                <div class="card-top">
+                    <span class="os-tag android">iOS & Android</span>
+                    <span style="font-size:12px;color:var(--muted);">Скины 3D</span>
+                </div>
+                <h3>Skinseed — Редактор скинов</h3>
+                <p>Удобный 3D-редактор скинов для Minecraft на телефоне с экспортом в один клик и библиотекой тысяч готовых образов.</p>
+            </div>
+            <a href="https://www.minecraftskins.com/" target="_blank" class="btn-link">Открыть базу скинов ↗</a>
+        </div>
+
+        <!-- 5 -->
+        <div class="card" data-os="ios android">
+            <div>
+                <div class="card-top">
+                    <span class="os-tag">iOS & Android</span>
+                    <span style="font-size:12px;color:var(--muted);">Сиды и биомы</span>
+                </div>
+                <h3>ChunkBase Seed Map (Web App)</h3>
+                <p>Интерактивная карта структур, деревень, спавнеров и биомов прямо в браузере телефона — можно добавить на экран «Домой».</p>
+            </div>
+            <a href="https://www.chunkbase.com/apps/seed-map" target="_blank" class="btn-link">Открыть карту ↗</a>
+        </div>
+
+        <!-- 6 -->
+        <div class="card" data-os="android">
+            <div>
+                <div class="card-top">
+                    <span class="os-tag android">Android</span>
+                    <span style="font-size:12px;color:var(--muted);">Файлы и моды</span>
+                </div>
+                <h3>ZArchiver / MT Manager</h3>
+                <p>Быстрый файловый менеджер для распаковки архивов сборок SyperMods и переноса файлов в папки лаунчера на Android.</p>
+            </div>
+            <a href="https://play.google.com/store" target="_blank" class="btn-link">Открыть Google Play ↗</a>
+        </div>
+    </div>
+
+    <div class="guide-box">
+        <h2>📱 Как зайти на Sypermine с телефона</h2>
+        <ol class="guide-list">
+            <li><strong>Через Java-лаунчер (PojavLauncher / Zalith):</strong> установи лаунчер на Android или iOS, выбери версию <strong>1.21.1</strong> (или выше), введи IP <strong>sypermine.exaroton.me:56005</strong> и заходи как с ПК.</li>
+            <li><strong>Через официальный Minecraft Bedrock:</strong> если на сервере включен плагин <strong>GeyserMC</strong>, добавь сервер с адресом <strong>sypermine.exaroton.me</strong> и портом <strong>56005</strong> в разделе «Серверы».</li>
+        </ol>
+    </div>
+</div>
+
+<footer>
+    © 2026 SYPERMINE NETWORK • Раздел SyperUtilities
+</footer>
+
+<script>
+    function filterOS(os, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('#utils-grid .card').forEach(card => {
+            const cardOS = card.getAttribute('data-os');
+            if (os === 'all' || cardOS.includes(os)) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

@@ -7,22 +7,55 @@
     <style>
         :root {
             --bg: #08060d;
-            --card: rgba(20, 15, 32, 0.78);
-            --card-hover: rgba(30, 22, 48, 0.92);
-            --text: #f5f3ff;
-            --muted: #a79ec0;
+            --card: rgba(20, 15, 30, 0.78);
+            --text: #f8fafc;
+            --muted: #a1a1aa;
             --border: rgba(168, 85, 247, 0.25);
-            --neon-1: #a855f7;
-            --neon-2: #ec4899;
-            --neon-red: #ef4444;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        @keyframes neonCycle {
+            0%, 100% {
+                --neon: #a855f7;
+                --neon-glow: rgba(168, 85, 247, 0.75);
+                --neon-soft: rgba(168, 85, 247, 0.14);
+                --neon-border: rgba(168, 85, 247, 0.45);
+            }
+            33% {
+                --neon: #ec4899;
+                --neon-glow: rgba(236, 72, 153, 0.75);
+                --neon-soft: rgba(236, 72, 153, 0.14);
+                --neon-border: rgba(236, 72, 153, 0.45);
+            }
+            66% {
+                --neon: #ef4444;
+                --neon-glow: rgba(239, 68, 68, 0.75);
+                --neon-soft: rgba(239, 68, 68, 0.14);
+                --neon-border: rgba(239, 68, 68, 0.45);
+            }
         }
+
+        @property --neon {
+            syntax: '<color>';
+            inherits: true;
+            initial-value: #a855f7;
+        }
+        @property --neon-glow {
+            syntax: '<color>';
+            inherits: true;
+            initial-value: rgba(168, 85, 247, 0.75);
+        }
+        @property --neon-soft {
+            syntax: '<color>';
+            inherits: true;
+            initial-value: rgba(168, 85, 247, 0.14);
+        }
+        @property --neon-border {
+            syntax: '<color>';
+            inherits: true;
+            initial-value: rgba(168, 85, 247, 0.45);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
 
         body {
             background-color: var(--bg);
@@ -31,364 +64,261 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            position: relative;
             overflow-x: hidden;
+            position: relative;
+            animation: neonCycle 8s ease-in-out infinite;
         }
 
-        /* Анимированная фоновая сетка с переливом фиолетовый -> пурпурный -> красный */
         body::before {
             content: "";
             position: fixed;
             inset: 0;
             background-image: 
-                linear-gradient(rgba(168, 85, 247, 0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(236, 72, 153, 0.08) 1px, transparent 1px);
-            background-size: 42px 42px;
+                linear-gradient(var(--neon-soft) 1px, transparent 1px),
+                linear-gradient(90deg, var(--neon-soft) 1px, transparent 1px);
+            background-size: 46px 46px;
             z-index: -2;
-            animation: gridShift 12s ease-in-out infinite alternate;
+            mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 82%);
+            -webkit-mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 82%);
         }
 
-        /* Динамическое неоновое свечение на фоне */
         .ambient-glow {
             position: fixed;
-            top: -120px;
+            top: 12%;
             left: 50%;
             transform: translateX(-50%);
-            width: 680px;
-            height: 440px;
-            border-radius: 50%;
-            filter: blur(95px);
+            width: 580px;
+            height: 300px;
+            background: radial-gradient(circle, var(--neon-soft) 0%, transparent 70%);
+            filter: blur(50px);
             z-index: -1;
             pointer-events: none;
-            animation: colorCycleBg 8s ease-in-out infinite alternate;
         }
 
-        @keyframes colorCycleBg {
-            0% {
-                background: radial-gradient(circle, rgba(168, 85, 247, 0.35), rgba(126, 34, 206, 0.05) 70%);
-            }
-            50% {
-                background: radial-gradient(circle, rgba(236, 72, 153, 0.35), rgba(190, 24, 93, 0.05) 70%);
-            }
-            100% {
-                background: radial-gradient(circle, rgba(239, 68, 68, 0.35), rgba(185, 28, 28, 0.05) 70%);
-            }
-        }
-
-        @keyframes gridShift {
-            0% { filter: hue-rotate(0deg); }
-            100% { filter: hue-rotate(45deg); }
-        }
-
-        /* Верхняя панель */
         header {
+            max-width: 1120px;
             width: 100%;
-            max-width: 1060px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 24px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .brand-mini {
-            display: flex;
-            align-items: center;
-            gap: 10px;
             font-weight: 800;
             font-size: 14px;
             letter-spacing: 2px;
-            color: var(--text);
+            color: var(--muted);
             text-transform: uppercase;
-        }
-
-        .brand-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            background: rgba(168, 85, 247, 0.15);
-            border: 1px solid rgba(168, 85, 247, 0.4);
-            animation: borderCycle 8s ease-in-out infinite alternate;
+            gap: 8px;
         }
 
-        .status-pill {
+        .online-pill {
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            background: var(--neon-soft);
+            border: 1px solid var(--neon-border);
             padding: 7px 14px;
-            border-radius: 99px;
-            background: rgba(20, 15, 32, 0.85);
-            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: 999px;
             font-size: 13px;
             font-weight: 600;
-            color: #e9d5ff;
-            animation: borderCycle 8s ease-in-out infinite alternate;
+            color: var(--neon);
         }
 
-        .status-dot {
+        .dot {
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: #22c55e;
-            box-shadow: 0 0 8px #22c55e;
+            background: var(--neon);
+            box-shadow: 0 0 10px var(--neon);
         }
-        .status-dot.offline {
-            background: #ef4444;
-            box-shadow: 0 0 8px #ef4444;
+        .dot.offline {
+            background: #71717a;
+            box-shadow: none;
         }
 
-        /* Центральный блок */
         main {
-            max-width: 1060px;
+            max-width: 1120px;
             width: 100%;
             margin: 0 auto;
-            padding: 24px 20px 48px;
+            padding: 20px 20px 50px;
             text-align: center;
         }
 
         .subtitle-top {
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 3.5px;
+            font-size: 13px;
+            letter-spacing: 3px;
             text-transform: uppercase;
+            color: var(--neon);
+            font-weight: 700;
             margin-bottom: 14px;
-            animation: textAccentCycle 8s ease-in-out infinite alternate;
         }
 
-        @keyframes textAccentCycle {
-            0% { color: #c084fc; }
-            50% { color: #f472b6; }
-            100% { color: #f87171; }
-        }
-
-        /* Главный неоновый заголовок с плавным переливом: фиолетовый -> пурпурный -> красный -> обратно */
         .neon-title {
-            font-size: clamp(44px, 9vw, 84px);
+            font-size: clamp(44px, 10vw, 92px);
             font-weight: 900;
-            letter-spacing: 4px;
+            letter-spacing: 6px;
             text-transform: uppercase;
-            line-height: 1.05;
-            margin-bottom: 20px;
             color: #ffffff;
-            animation: neonPulseCycle 8s ease-in-out infinite alternate;
-        }
-
-        @keyframes neonPulseCycle {
-            0% {
-                text-shadow:
-                    0 0 10px rgba(255, 255, 255, 0.9),
-                    0 0 22px rgba(168, 85, 247, 0.9),
-                    0 0 45px rgba(168, 85, 247, 0.75),
-                    0 0 80px rgba(126, 34, 206, 0.6);
-            }
-            50% {
-                text-shadow:
-                    0 0 10px rgba(255, 255, 255, 0.9),
-                    0 0 24px rgba(236, 72, 153, 0.95),
-                    0 0 48px rgba(219, 39, 119, 0.8),
-                    0 0 85px rgba(190, 24, 93, 0.65);
-            }
-            100% {
-                text-shadow:
-                    0 0 10px rgba(255, 255, 255, 0.9),
-                    0 0 24px rgba(239, 68, 68, 0.95),
-                    0 0 48px rgba(220, 38, 38, 0.8),
-                    0 0 85px rgba(185, 28, 28, 0.65);
-            }
+            text-shadow:
+                0 0 10px #fff,
+                0 0 24px var(--neon),
+                0 0 50px var(--neon-glow),
+                0 0 90px var(--neon-glow);
+            margin-bottom: 18px;
+            line-height: 1.05;
+            user-select: none;
         }
 
         .hero-desc {
-            max-width: 600px;
+            max-width: 580px;
             margin: 0 auto 30px;
             color: var(--muted);
             font-size: 16px;
             line-height: 1.6;
         }
 
-        /* Блок IP */
         .ip-bar {
             display: inline-flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            background: var(--card);
-            border: 1px solid rgba(168, 85, 247, 0.35);
+            gap: 14px;
+            background: rgba(18, 13, 28, 0.9);
+            border: 1px solid var(--neon-border);
             padding: 10px 12px 10px 20px;
-            border-radius: 16px;
-            margin-bottom: 44px;
-            backdrop-filter: blur(12px);
+            border-radius: 14px;
+            margin-bottom: 48px;
             cursor: pointer;
-            transition: transform 0.2s;
-            animation: borderCycle 8s ease-in-out infinite alternate;
-            max-width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-
         .ip-bar:hover {
             transform: translateY(-2px);
+            box-shadow: 0 10px 28px -8px var(--neon-glow);
         }
-
-        .ip-code {
-            font-family: 'Consolas', 'Courier New', monospace;
+        .ip-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
             font-size: 15px;
             font-weight: 700;
-            color: #ffffff;
-            letter-spacing: 0.4px;
-            overflow-x: auto;
+            color: #fff;
         }
-
-        .copy-btn {
-            border: none;
+        .ip-copy-btn {
+            background: var(--neon);
             color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 9px;
             font-weight: 800;
             font-size: 13px;
-            padding: 10px 16px;
-            border-radius: 11px;
             cursor: pointer;
-            white-space: nowrap;
-            animation: btnBgCycle 8s ease-in-out infinite alternate;
-            box-shadow: 0 4px 16px rgba(168, 85, 247, 0.35);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.4);
         }
 
-        @keyframes btnBgCycle {
-            0% {
-                background: linear-gradient(135deg, #9333ea, #c026d3);
-                box-shadow: 0 4px 18px rgba(168, 85, 247, 0.45);
-            }
-            50% {
-                background: linear-gradient(135deg, #db2777, #e11d48);
-                box-shadow: 0 4px 18px rgba(236, 72, 153, 0.45);
-            }
-            100% {
-                background: linear-gradient(135deg, #dc2626, #ea580c);
-                box-shadow: 0 4px 18px rgba(239, 68, 68, 0.45);
-            }
-        }
-
-        @keyframes borderCycle {
-            0% { border-color: rgba(168, 85, 247, 0.45); }
-            50% { border-color: rgba(236, 72, 153, 0.45); }
-            100% { border-color: rgba(239, 68, 68, 0.45); }
-        }
-
-        /* Сетка прямоугольных кнопок субпроектов */
-        .portal-grid {
+        .portals-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
             text-align: left;
         }
 
-        .portal-card {
+        .portal-btn {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             background: var(--card);
-            border: 1px solid rgba(168, 85, 247, 0.28);
-            border-radius: 18px;
-            padding: 24px;
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--neon-border);
+            border-radius: 16px;
+            padding: 22px 20px;
             text-decoration: none;
             color: var(--text);
-            backdrop-filter: blur(12px);
-            transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
             position: relative;
             overflow: hidden;
-            animation: borderCycle 8s ease-in-out infinite alternate;
+            min-height: 142px;
         }
 
-        .portal-card:hover {
-            transform: translateY(-5px);
-            background: var(--card-hover);
-            box-shadow: 0 12px 32px rgba(168, 85, 247, 0.22);
+        .portal-btn:hover {
+            transform: translateY(-4px);
+            background: rgba(30, 20, 45, 0.92);
+            box-shadow: 0 14px 32px -10px var(--neon-glow);
         }
 
-        .card-top {
+        .portal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
-        .card-title {
-            font-size: 22px;
+        .portal-name {
+            font-size: 20px;
             font-weight: 800;
             letter-spacing: 0.3px;
-            color: #ffffff;
+            color: #fff;
         }
 
-        .card-arrow {
-            font-size: 20px;
+        .portal-arrow {
+            font-size: 18px;
+            color: var(--neon);
             transition: transform 0.2s;
-            animation: textAccentCycle 8s ease-in-out infinite alternate;
         }
-
-        .portal-card:hover .card-arrow {
+        .portal-btn:hover .portal-arrow {
             transform: translateX(4px);
         }
 
-        .card-desc {
-            font-size: 14px;
+        .portal-desc {
+            font-size: 13px;
             color: var(--muted);
-            line-height: 1.5;
-            margin-bottom: 18px;
+            line-height: 1.45;
         }
 
-        .badge {
+        .portal-tag {
             display: inline-block;
-            width: fit-content;
+            margin-top: 14px;
             font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 5px 10px;
-            border-radius: 7px;
-        }
-
-        .badge-open {
-            background: rgba(168, 85, 247, 0.18);
-            border: 1px solid rgba(216, 180, 254, 0.3);
-            animation: textAccentCycle 8s ease-in-out infinite alternate;
-        }
-
-        .badge-soon {
-            background: rgba(255, 255, 255, 0.06);
-            color: #9ca3af;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        /* Уведомление */
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: linear-gradient(135deg, #9333ea, #e11d48);
-            color: #ffffff;
-            padding: 12px 22px;
-            border-radius: 12px;
             font-weight: 700;
-            font-size: 14px;
-            opacity: 0;
-            pointer-events: none;
-            transition: 0.3s ease;
-            box-shadow: 0 8px 25px rgba(225, 29, 72, 0.4);
-            z-index: 100;
-            white-space: nowrap;
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 4px 9px;
+            border-radius: 6px;
+            width: fit-content;
+            background: var(--neon-soft);
+            color: var(--neon);
+            border: 1px solid var(--neon-border);
         }
 
         footer {
             text-align: center;
-            padding: 20px;
+            padding: 24px 20px;
+            color: #71717a;
             font-size: 13px;
-            color: var(--muted);
-            border-top: 1px solid rgba(168, 85, 247, 0.15);
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: var(--neon);
+            color: #ffffff;
+            padding: 11px 22px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 14px;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s;
+            box-shadow: 0 10px 25px var(--neon-glow);
+            z-index: 100;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
     </style>
 </head>
@@ -397,121 +327,126 @@
 <div class="ambient-glow"></div>
 
 <header>
-    <div class="brand-mini">
-        <div class="brand-icon">⛏</div>
-        <span>SYPERMINE<br>NETWORK</span>
-    </div>
-    <div class="status-pill">
-        <span class="status-dot" id="dot"></span>
-        <span id="online-text">Онлайн: 0 / 100</span>
+    <div class="brand-mini">⛏ SYPERMINE NETWORK</div>
+    <div class="online-pill">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Проверка сервера...</span>
     </div>
 </header>
 
 <main>
     <div class="subtitle-top">Единая игровая экосистема</div>
     <h1 class="neon-title">SYPERMINE</h1>
-    <p class="hero-desc">
-        Выбирай направление: качай оптимизированные сборки модов, заходи на гриферский сервер, покупай привилегии или следи за обновлениями.
-    </p>
+    <p class="hero-desc">Выбирай направление: качай оптимизированные сборки модов, полезные утилиты для телефона, заходи на гриферский сервер или покупай привилегии.</p>
 
     <div class="ip-bar" onclick="copyIP()">
-        <span class="ip-code">sypermine.exaroton.me:56005</span>
-        <button class="copy-btn">Копировать IP</button>
+        <span class="ip-value">sypermine.exaroton.me:56005</span>
+        <button class="ip-copy-btn">Копировать IP</button>
     </div>
 
-    <div class="portal-grid">
-        <a href="mods.html" class="portal-card">
+    <div class="portals-grid">
+        <!-- 1. SyperMods -->
+        <a href="mods.html" class="portal-btn">
             <div>
-                <div class="card-top">
-                    <span class="card-title">SyperMods</span>
-                    <span class="card-arrow">→</span>
+                <div class="portal-header">
+                    <span class="portal-name">SyperMods</span>
+                    <span class="portal-arrow">→</span>
                 </div>
-                <p class="card-desc">Готовые сборки, 42+ проверенных мода, Sodium, VulkanMod и гайды.</p>
+                <p class="portal-desc">Готовые сборки, 42+ проверенных мода, Sodium, VulkanMod и гайды.</p>
             </div>
-            <span class="badge badge-open">Открыто</span>
+            <span class="portal-tag">Открыто</span>
         </a>
 
-        <a href="https://sypermineshop.millida.trade/" target="_blank" class="portal-card">
+        <!-- 2. SyperServer -->
+        <a href="https://sypermineshop.millida.trade/" target="_blank" class="portal-btn">
             <div>
-                <div class="card-top">
-                    <span class="card-title">SyperServer</span>
-                    <span class="card-arrow">→</span>
+                <div class="portal-header">
+                    <span class="portal-name">SyperServer</span>
+                    <span class="portal-arrow">→</span>
                 </div>
-                <p class="card-desc">Официальный магазин доната, привилегий и описание гриф-сервера.</p>
+                <p class="portal-desc">Гриф-выживание 1.21.1+, официальный магазин доната и привилегия «ВОИН».</p>
             </div>
-            <span class="badge badge-open">Открыто</span>
+            <span class="portal-tag">Магазин и IP</span>
         </a>
 
-        <a href="#hub" onclick="soonToast(event, 'SyperHub (аккаунты и топы) скоро откроется!')" class="portal-card">
+        <!-- 3. SyperUtilities -->
+        <a href="syperutilities.html" class="portal-btn">
             <div>
-                <div class="card-top">
-                    <span class="card-title">SyperHub</span>
-                    <span class="card-arrow">→</span>
+                <div class="portal-header">
+                    <span class="portal-name">SyperUtilities</span>
+                    <span class="portal-arrow">→</span>
                 </div>
-                <p class="card-desc">Личный кабинет игрока, уровни профиля и таблица лидеров сервера.</p>
+                <p class="portal-desc">Утилиты, лаунчеры и инструменты для игры на iOS и Android.</p>
             </div>
-            <span class="badge badge-soon">В разработке</span>
+            <span class="portal-tag">Открыто</span>
         </a>
 
-        <a href="#launcher" onclick="soonToast(event, 'SyperLauncher находится в разработке!')" class="portal-card">
+        <!-- 4. SyperHub -->
+        <a href="#hub" onclick="showDevToast('SyperHub (аккаунты, уровни и топы игроков) скоро откроется!')" class="portal-btn">
             <div>
-                <div class="card-top">
-                    <span class="card-title">SyperLauncher</span>
-                    <span class="card-arrow">→</span>
+                <div class="portal-header">
+                    <span class="portal-name">SyperHub</span>
+                    <span class="portal-arrow">→</span>
                 </div>
-                <p class="card-desc">Фирменный клиент с автоустановкой модов и входом в один клик.</p>
+                <p class="portal-desc">Личный кабинет игрока, система уровней, статистика и таблица топов.</p>
             </div>
-            <span class="badge badge-soon">Скоро</span>
+            <span class="portal-tag">Скоро</span>
+        </a>
+
+        <!-- 5. SyperLauncher -->
+        <a href="#launcher" onclick="showDevToast('SyperLauncher находится в разработке!')" class="portal-btn">
+            <div>
+                <div class="portal-header">
+                    <span class="portal-name">SyperLauncher</span>
+                    <span class="portal-arrow">→</span>
+                </div>
+                <p class="portal-desc">Фирменный клиент для быстрого входа на сервер и автоустановки сборок.</p>
+            </div>
+            <span class="portal-tag">В разработке</span>
         </a>
     </div>
 </main>
 
 <footer>
-    © Sypermine 2026 • Поддержка: sypermine@icloud.com
+    © 2026 SYPERMINE NETWORK • Почта поддержки: sypermine@icloud.com
 </footer>
 
-<div class="toast" id="toast">IP-адрес скопирован!</div>
+<div class="toast" id="toast">IP скопирован в буфер обмена!</div>
 
 <script>
     const serverIP = "sypermine.exaroton.me:56005";
 
-    function showToast(msg) {
-        const toast = document.getElementById('toast');
-        toast.textContent = msg;
-        toast.classList.add('show');
-        clearTimeout(window.toastTimer);
-        window.toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-    }
-
     function copyIP() {
         navigator.clipboard.writeText(serverIP);
-        showToast("IP " + serverIP + " скопирован!");
+        showDevToast("IP-адрес sypermine.exaroton.me:56005 скопирован!");
     }
 
-    function soonToast(e, message) {
-        e.preventDefault();
-        showToast(message);
+    function showDevToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2600);
     }
 
-    async function updateOnline() {
-        const dot = document.getElementById('dot');
-        const text = document.getElementById('online-text');
+    async function checkStatus() {
+        const dot = document.getElementById("status-dot");
+        const text = document.getElementById("status-text");
         try {
             const res = await fetch(`https://api.mcsrvstat.us/3/${serverIP}`);
             const data = await res.json();
             if (data.online) {
-                dot.classList.remove('offline');
+                dot.classList.remove("offline");
                 text.textContent = `Онлайн: ${data.players.online} / ${data.players.max}`;
             } else {
-                dot.classList.add('offline');
-                text.textContent = "Онлайн: 0 / 100";
+                dot.classList.add("offline");
+                text.textContent = "Сервер спит (0 / 100)";
             }
-        } catch (err) {
-            dot.classList.add('offline');
+        } catch (e) {
+            dot.classList.add("offline");
             text.textContent = "Онлайн: 0 / 100";
         }
     }
-    updateOnline();
+    checkStatus();
 </script>
 
 </body>
