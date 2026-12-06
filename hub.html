@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyperHub — Личный кабинет SYPERMINE</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="db.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body {
+            background-color: #090a0f;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .topbar {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #1e2230;
+        }
+        .logo { font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; letter-spacing: 1px; }
+        .back-btn { color: #9ca3af; text-decoration: none; font-size: 14px; transition: 0.2s; }
+        .back-btn:hover { color: #fff; }
+        .card {
+            background: #12151e;
+            border: 1px solid #1f2436;
+            border-radius: 16px;
+            padding: 32px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        h1 { font-size: 26px; margin-bottom: 8px; }
+        p.sub { color: #9ca3af; font-size: 14px; margin-bottom: 24px; }
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border: 1px solid #262b3d;
+            background: #0d0f17;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+        input:focus { border-color: #6366f1; }
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 6px;
+        }
+        .btn-primary { background: #6366f1; color: #fff; }
+        .btn-primary:hover { background: #4f46e5; }
+        .btn-secondary { background: #1e2230; color: #e5e7eb; }
+        .btn-secondary:hover { background: #282d3f; }
+        .btn-danger { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); margin-top: 20px; }
+        .btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
+        .skin-box {
+            width: 84px;
+            height: 84px;
+            border-radius: 14px;
+            border: 2px solid #6366f1;
+            margin: 0 auto 16px;
+            display: block;
+            background: #0d0f17;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        .stat-item {
+            background: #0d0f17;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #1f2436;
+        }
+        .stat-label { font-size: 12px; color: #9ca3af; }
+        .stat-val { font-size: 16px; font-weight: 700; margin-top: 4px; color: #fff; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <a href="index.html" class="logo">⚡ SYPERMINE NETWORK</a>
+        <a href="index.html" class="back-btn">← На главную</a>
+    </div>
+
+    <div id="auth-box" class="card">
+        <span class="badge">SYPERHUB BETA</span>
+        <h1>Личный кабинет</h1>
+        <p class="sub">Войди по игровому нику или создай новый профиль</p>
+        <input type="text" id="nick" placeholder="Никнейм в Minecraft">
+        <input type="password" id="pass" placeholder="Пароль (от 6 символов)">
+        <button class="btn-primary" onclick="loginPlayer()">Войти в аккаунт</button>
+        <button class="btn-secondary" onclick="registerPlayer()">Создать аккаунт</button>
+    </div>
+
+    <div id="profile-box" class="card hidden">
+        <span class="badge">АКТИВНЫЙ ПРОФИЛЬ</span>
+        <img id="player-skin" class="skin-box" src="" alt="Скин">
+        <h1 id="player-name">Игрок</h1>
+        <p class="sub">Участник экосистемы SYPERMINE</p>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-label">Привилегия</div>
+                <div class="stat-val" style="color: #818cf8;">Игрок</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Баланс</div>
+                <div class="stat-val">0 🪙</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Уровень</div>
+                <div class="stat-val">1 LVL</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Сервер</div>
+                <div class="stat-val" style="color: #34d399;">1.21.1+</div>
+            </div>
+        </div>
+
+        <button class="btn-danger" onclick="logoutPlayer()">Выйти из профиля</button>
+    </div>
+
+    <script>
+        async function checkUser() {
+            const { data: { user } } = await db.auth.getUser();
+            if (user) {
+                const nickname = user.user_metadata.username || 'Игрок';
+                document.getElementById('auth-box').classList.add('hidden');
+                document.getElementById('profile-box').classList.remove('hidden');
+                document.getElementById('player-name').innerText = nickname;
+                document.getElementById('player-skin').src = `https://minotar.net/avatar/${nickname}/100.png`;
+            } else {
+                document.getElementById('auth-box').classList.remove('hidden');
+                document.getElementById('profile-box').classList.add('hidden');
+            }
+        }
+
+        async function registerPlayer() {
+            const nick = document.getElementById('nick').value.trim();
+            const pass = document.getElementById('pass').value;
+            if (nick.length < 3 || pass.length < 6) {
+                return alert('Ник должен быть от 3 символов, а пароль — от 6!');
+            }
+
+            const { error } = await db.auth.signUp({
+                email: `${nick.toLowerCase()}@sypermine.local`,
+                password: pass,
+                options: { data: { username: nick } }
+            });
+
+            if (error) {
+                alert('Ошибка регистрации: ' + error.message);
+            } else {
+                alert('✅ Аккаунт успешно создан!');
+                checkUser();
+            }
+        }
+
+        async function loginPlayer() {
+            const nick = document.getElementById('nick').value.trim();
+            const pass = document.getElementById('pass').value;
+
+            const { error } = await db.auth.signInWithPassword({
+                email: `${nick.toLowerCase()}@sypermine.local`,
+                password: pass
+            });
+
+            if (error) {
+                alert('❌ Неверный ник или пароль!');
+            } else {
+                checkUser();
+            }
+        }
+
+        async function logoutPlayer() {
+            await db.auth.signOut();
+            checkUser();
+        }
+
+        checkUser();
+    </script>
+</body>
+</html>
