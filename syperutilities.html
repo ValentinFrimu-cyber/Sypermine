@@ -92,14 +92,10 @@
             content: ""; display: inline-block; width: 4px; height: 22px; border-radius: 4px;
             background: linear-gradient(180deg, var(--accent), var(--red));
         }
-        .section-count {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--muted);
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 3px 10px;
-            border-radius: 99px;
+        .count-badge {
+            font-size: 13px; font-weight: 700; color: #e9d5ff;
+            background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(168, 85, 247, 0.35);
+            padding: 2px 10px; border-radius: 99px;
         }
 
         .grid {
@@ -109,9 +105,6 @@
             background: var(--card); border: 1px solid var(--border); border-radius: 18px;
             padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
             transition: 0.25s; position: relative;
-        }
-        .card.extra-hidden {
-            display: none;
         }
         .card:hover {
             background: var(--card-hover); border-color: var(--pink);
@@ -124,40 +117,25 @@
 
         .card-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
         .app-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            overflow: hidden;
-            position: relative;
+            width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.12);
         }
-        .app-icon svg {
-            width: 28px;
-            height: 28px;
-            color: #fff;
-        }
-        .app-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .icon-zalith { background: linear-gradient(135deg, #10b981, #059669); }
-        .icon-mono { background: linear-gradient(135deg, #3b82f6, #6366f1); }
-        .icon-amethyst { background: linear-gradient(135deg, #a855f7, #ec4899); }
-        .icon-pojav-ios { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
-        .icon-pojav-old { background: linear-gradient(135deg, #ef4444, #b91c1c); }
-        .icon-sidestore { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
-        .icon-stikdebug { background: linear-gradient(135deg, #f59e0b, #ea580c); }
-        .icon-altstore { background: linear-gradient(135deg, #06b6d4, #0284c7); }
-        .icon-livecontainer { background: linear-gradient(135deg, #14b8a6, #0d9488); }
-        .icon-feather { background: linear-gradient(135deg, #ec4899, #db2777); }
-        .icon-sideloadly { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+        .app-icon svg { width: 28px; height: 28px; }
+
+        .icon-zalith { background: linear-gradient(135deg, #7e22ce, #3b82f6); }
+        .icon-mono { background: linear-gradient(135deg, #059669, #10b981); }
+        .icon-amethyst { background: linear-gradient(135deg, #9333ea, #ec4899); }
+        .icon-pojav-ios { background: linear-gradient(135deg, #0284c7, #38bdf8); }
+        .icon-pojav-old { background: linear-gradient(135deg, #b91c1c, #f97316); }
+        .icon-sidestore { background: linear-gradient(135deg, #6d28d9, #a855f7); }
+        .icon-stikdebug { background: linear-gradient(135deg, #db2777, #f43f5e); }
+        .icon-livecontainer { background: linear-gradient(135deg, #2563eb, #06b6d4); }
+        .icon-feather { background: linear-gradient(135deg, #4f46e5, #8b5cf6); }
+        .icon-altstore { background: linear-gradient(135deg, #0d9488, #2dd4bf); }
+        .icon-altserver { background: linear-gradient(135deg, #0369a1, #0ea5e9); }
+        .icon-sideloadly { background: linear-gradient(135deg, #d97706, #f59e0b); }
 
         .card-title { font-size: 20px; font-weight: 800; color: #fff; line-height: 1.25; }
         .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
@@ -167,6 +145,7 @@
         }
         .tag-android { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
         .tag-ios { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+        .tag-win { background: rgba(14, 165, 233, 0.15); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.3); }
         .tag-old { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
         .tag-new { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4); }
         .tag-sign { background: rgba(236, 72, 153, 0.18); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.4); }
@@ -194,7 +173,7 @@
         .ios-more-wrap {
             display: flex;
             justify-content: center;
-            margin: 26px 0 8px;
+            margin: 28px 0 8px;
         }
         .ios-more-btn {
             display: inline-flex;
@@ -206,31 +185,31 @@
             padding: 8px 18px;
             border-radius: 999px;
             font-size: 13px;
-            font-weight: 700;
-            letter-spacing: -0.1px;
+            font-weight: 600;
+            letter-spacing: -0.2px;
             cursor: pointer;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.15);
-            transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            transition: transform 0.18s ease, opacity 0.18s ease;
             -webkit-tap-highlight-color: transparent;
         }
         .ios-more-btn:hover {
-            background: #f1f5f9;
-            transform: translateY(-1px);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+            opacity: 0.92;
+            transform: scale(1.02);
         }
         .ios-more-btn:active {
             transform: scale(0.96);
-            background: #e2e8f0;
         }
         .ios-more-btn svg {
             width: 14px;
             height: 14px;
-            stroke: #0f172a;
-            stroke-width: 2.5;
             transition: transform 0.25s ease;
         }
         .ios-more-btn.expanded svg {
             transform: rotate(180deg);
+        }
+
+        .extra-section.collapsed {
+            display: none;
         }
 
         .guide-box {
@@ -291,7 +270,7 @@
             width: 100%;
             padding: 26px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-            max-height: 92vh;
+            max-height: 90vh;
             overflow-y: auto;
         }
         .hw-modal-header {
@@ -324,7 +303,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
         .hw-row {
             display: flex;
@@ -345,41 +324,20 @@
             text-align: right;
             word-break: break-word;
         }
-
-        /* Блок FPS и 10-балльной оценки */
-        .hw-metrics {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 16px;
+        .hw-row.highlight {
+            background: rgba(168, 85, 247, 0.08);
+            border: 1px solid rgba(168, 85, 247, 0.22);
         }
-        .hw-metric-card {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 12px 14px;
-            text-align: center;
-        }
-        .hw-metric-label {
-            font-size: 12px;
-            color: var(--muted);
-            margin-bottom: 4px;
-        }
-        .hw-metric-value {
-            font-size: 18px;
-            font-weight: 900;
-            color: #fff;
-        }
-        .score-badge {
+        .score-pill {
             display: inline-block;
-            padding: 2px 10px;
+            padding: 3px 10px;
             border-radius: 8px;
-            font-size: 16px;
-            font-weight: 900;
+            font-weight: 800;
+            font-size: 13px;
         }
-        .score-high { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.4); }
-        .score-mid { background: rgba(250, 204, 21, 0.18); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.4); }
-        .score-low { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+        .score-high { background: rgba(34, 197, 94, 0.18); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
+        .score-mid { background: rgba(250, 204, 21, 0.18); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.35); }
+        .score-low { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
 
         .hw-verdict {
             background: rgba(168, 85, 247, 0.12);
@@ -410,24 +368,29 @@
 </section>
 
 <div class="filters">
-    <button class="filter-btn active" data-filter="all" onclick="filterItems('all', this)">Все (11)</button>
-    <button class="filter-btn" data-filter="launcher" onclick="filterItems('launcher', this)">Лаунчеры (5)</button>
-    <button class="filter-btn" data-filter="signer" onclick="filterItems('signer', this)">Подпись IPA / JIT (6)</button>
-    <button class="filter-btn" data-filter="android" onclick="filterItems('android', this)">Для Android (3)</button>
-    <button class="filter-btn" data-filter="ios" onclick="filterItems('ios', this)">Для iOS (8)</button>
+    <button class="filter-btn active" onclick="filterItems('all', this)" id="btn-all">Все (12)</button>
+    <button class="filter-btn" onclick="filterItems('launcher', this)" id="btn-launcher">Лаунчеры (5)</button>
+    <button class="filter-btn" onclick="filterItems('signer', this)" id="btn-signer">Подпись IPA / JIT (7)</button>
+    <button class="filter-btn" onclick="filterItems('android', this)" id="btn-android">Для Android (3)</button>
+    <button class="filter-btn" onclick="filterItems('ios', this)" id="btn-ios">Для iOS (9)</button>
 </div>
 
 <div class="container">
 
-    <h2 class="section-heading" data-group="launchers">Мобильные Java-лаунчеры Minecraft <span class="section-count">5</span></h2>
-    <div class="grid" id="launchersGrid">
+    <h2 class="section-heading" id="heading-launchers">
+        Мобильные Java-лаунчеры Minecraft
+        <span class="count-badge" id="count-launchers">5</span>
+    </h2>
+    <div class="grid" id="grid-launchers">
 
-        <!-- Zalith Launcher (реальная иконка) -->
+        <!-- 1. Zalith Launcher -->
         <div class="card" data-category="launcher android">
             <div>
                 <div class="card-top">
                     <div class="app-icon icon-zalith">
-                        <img src="https://raw.githubusercontent.com/ZalithLauncher/ZalithLauncher/main/app_pojavlauncher/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="Zalith Launcher" onerror="this.onerror=null; this.src='https://avatars.githubusercontent.com/u/176656308?v=4';">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 5h14L5 19h14"/>
+                        </svg>
                     </div>
                     <div class="card-title">Zalith Launcher</div>
                 </div>
@@ -441,12 +404,16 @@
             <a href="https://github.com/ZalithLauncher/ZalithLauncher/releases" target="_blank" class="card-btn">Скачать на GitHub</a>
         </div>
 
-        <!-- Mono Launcher (исходная SVG-иконка) -->
+        <!-- 2. Mono Launcher -->
         <div class="card" data-category="launcher android">
             <div>
                 <div class="card-top">
                     <div class="app-icon icon-mono">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                            <line x1="12" y1="22.08" x2="12" y2="12"/>
+                        </svg>
                     </div>
                     <div class="card-title">Mono Launcher</div>
                 </div>
@@ -460,12 +427,16 @@
             <a href="https://github.com/search?q=Mono+Launcher+Minecraft" target="_blank" class="card-btn">Найти релизы</a>
         </div>
 
-        <!-- Amethyst Launcher (исходная SVG-иконка) -->
+        <!-- 3. Amethyst Launcher (iOS) -->
         <div class="card" data-category="launcher ios">
             <div>
                 <div class="card-top">
                     <div class="app-icon icon-amethyst">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 19 8 19 16 12 22 5 16 5 8 12 2"/><line x1="12" y1="22" x2="12" y2="12"/><polyline points="19 8 12 12 5 8"/></svg>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 19 8.5 16.5 21 7.5 21 5 8.5 12 2"/>
+                            <polyline points="5 8.5 12 12 19 8.5"/>
+                            <line x1="12" y1="2" x2="12" y2="21"/>
+                        </svg>
                     </div>
                     <div class="card-title">Amethyst Launcher</div>
                 </div>
@@ -474,17 +445,20 @@
                     <span class="tag tag-new">Актуально</span>
                 </div>
                 <p class="card-desc">Современный лаунчер Minecraft Java Edition для iPhone и iPad (наследник iOS-ветки PojavLauncher) с поддержкой новых версий игры, Fabric и рендера Metal/ANGLE.</p>
-                <div class="card-note">Устанавливается в виде .IPA файла через SideStore, AltStore или LiveContainer. Для версий 1.21+ требуется активация JIT (через StikDebug).</div>
+                <div class="card-note">Устанавливается в виде .IPA файла через SideStore, Feather или AltStore. Для высоких версий 1.21+ требуется активация JIT (через StikDebug или LiveContainer).</div>
             </div>
             <a href="https://github.com/AngelAuraMC/Amethyst-iOS/releases" target="_blank" class="card-btn">Скачать IPA (GitHub)</a>
         </div>
 
-        <!-- PojavLauncher (iOS - реальная иконка) -->
+        <!-- 4. PojavLauncher (iOS) -->
         <div class="card" data-category="launcher ios">
             <div>
                 <div class="card-top">
                     <div class="app-icon icon-pojav-ios">
-                        <img src="https://raw.githubusercontent.com/PojavLauncherTeam/PojavLauncher/main/app_pojavlauncher/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="PojavLauncher iOS" onerror="this.onerror=null; this.src='https://avatars.githubusercontent.com/u/56275572?v=4';">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="3"/>
+                            <path d="M8 9h2v2H8zM14 9h2v2h-2zM9 14h6v3H9z"/>
+                        </svg>
                     </div>
                     <div class="card-title">PojavLauncher (iOS)</div>
                 </div>
@@ -498,12 +472,16 @@
             <a href="https://github.com/PojavLauncherTeam/PojavLauncher_iOS/releases" target="_blank" class="card-btn">Релизы на GitHub</a>
         </div>
 
-        <!-- PojavLauncher (Android - реальная иконка) -->
+        <!-- 5. PojavLauncher (Android - устаревший) -->
         <div class="card deprecated" data-category="launcher android">
             <div>
                 <div class="card-top">
                     <div class="app-icon icon-pojav-old">
-                        <img src="https://raw.githubusercontent.com/PojavLauncherTeam/PojavLauncher/main/app_pojavlauncher/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="PojavLauncher Android" onerror="this.onerror=null; this.src='https://avatars.githubusercontent.com/u/56275572?v=4';">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
                     </div>
                     <div class="card-title">PojavLauncher (Android)</div>
                 </div>
@@ -519,26 +497,34 @@
 
     </div>
 
-    <!-- Кнопка "Показать больше" в стиле системного iOS -->
+    <!-- Системная iOS кнопка "Показать больше" -->
     <div class="ios-more-wrap" id="iosMoreWrap">
         <button class="ios-more-btn" id="iosMoreBtn" onclick="toggleExtraSection()">
-            <span id="iosMoreText">Показать больше (ещё 6)</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
+            <span id="iosMoreText">Показать больше (7)</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
             </svg>
         </button>
     </div>
 
-    <div id="extraSection" style="display: none;">
-        <h2 class="section-heading" data-group="signers">Подпись IPA и запуск JIT на iOS <span class="section-count">6</span></h2>
-        <div class="grid" id="signersGrid">
+    <!-- Скрываемая часть с утилитами для установки IPA и JIT -->
+    <div class="extra-section collapsed" id="extraSection">
+        <h2 class="section-heading" id="heading-signers">
+            Подпись IPA и запуск JIT на iOS
+            <span class="count-badge" id="count-signers">7</span>
+        </h2>
+        <div class="grid" id="grid-signers">
 
-            <!-- SideStore (реальная иконка) -->
+            <!-- 6. SideStore -->
             <div class="card" data-category="ios signer">
                 <div>
                     <div class="card-top">
                         <div class="app-icon icon-sidestore">
-                            <img src="https://raw.githubusercontent.com/SideStore/SideStore/develop/SideStore/Assets.xcassets/AppIcon.appiconset/1024.png" alt="SideStore" onerror="this.onerror=null; this.src='https://avatars.githubusercontent.com/u/115672721?v=4';">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
                         </div>
                         <div class="card-title">SideStore</div>
                     </div>
@@ -546,18 +532,20 @@
                         <span class="tag tag-ios">iOS</span>
                         <span class="tag tag-sign">Без ПК</span>
                     </div>
-                    <p class="card-desc">Улучшенный форк AltStore, который позволяет устанавливать и переподписывать .IPA файлы (Amethyst / PojavLauncher) прямо на iPhone по Wi-Fi без компьютера.</p>
+                    <p class="card-desc">Улучшенный форк AltStore, который позволяет устанавливать и переподписывать .IPA файлы (Amethyst / LiveContainer) прямо на iPhone по Wi-Fi без компьютера.</p>
                     <div class="card-note">Компьютер нужен только один раз при первой установке. Дальше обновление 7-дневной подписи работает прямо с телефона.</div>
                 </div>
                 <a href="https://sidestore.io/" target="_blank" class="card-btn">Официальный сайт SideStore</a>
             </div>
 
-            <!-- StikDebug (исходная SVG-иконка) -->
+            <!-- 7. StikDebug -->
             <div class="card" data-category="ios signer">
                 <div>
                     <div class="card-top">
                         <div class="app-icon icon-stikdebug">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="m19 7-3 2"/><path d="m5 7 3 2"/><path d="m19 19-3-2"/><path d="m5 19 3-2"/><path d="M20 13h-4"/><path d="M4 13h4"/><path d="m10 4 1 2"/><path d="m14 4-1 2"/></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
                         </div>
                         <div class="card-title">StikDebug</div>
                     </div>
@@ -571,12 +559,17 @@
                 <a href="https://github.com/StephenDev0/StikDebug/releases" target="_blank" class="card-btn">Скачать StikDebug</a>
             </div>
 
-            <!-- LiveContainer (исходная SVG-иконка) -->
+            <!-- 8. LiveContainer -->
             <div class="card" data-category="ios signer">
                 <div>
                     <div class="card-top">
                         <div class="app-icon icon-livecontainer">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/><path d="M3 9h18"/><path d="M14 14h2"/></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                                <path d="M16 7V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v3"/>
+                                <line x1="12" y1="12" x2="12" y2="16"/>
+                                <line x1="10" y1="14" x2="14" y2="14"/>
+                            </svg>
                         </div>
                         <div class="card-title">LiveContainer</div>
                     </div>
@@ -585,36 +578,43 @@
                         <span class="tag tag-sign">Контейнер + JIT</span>
                     </div>
                     <p class="card-desc">Контейнер-загрузчик, позволяющий запускать неограниченное количество IPA-приложений (включая Amethyst) внутри одного слота без лимита Apple ID.</p>
-                    <div class="card-note">Поддерживает встроенную работу с JIT и обход лимита на 3 приложения для бесплатных аккаунтов Apple.</div>
+                    <div class="card-note">Поддерживает встроенную работу с JIT и обход повторной подписи приложений внутри контейнера.</div>
                 </div>
                 <a href="https://github.com/LiveContainer/LiveContainer/releases" target="_blank" class="card-btn">Скачать LiveContainer</a>
             </div>
 
-            <!-- Feather (исходная SVG-иконка) -->
+            <!-- 9. Feather -->
             <div class="card" data-category="ios signer">
                 <div>
                     <div class="card-top">
                         <div class="app-icon icon-feather">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+                                <line x1="16" y1="8" x2="2" y2="22"/>
+                                <line x1="17.5" y1="15" x2="9" y2="15"/>
+                            </svg>
                         </div>
                         <div class="card-title">Feather</div>
                     </div>
                     <div class="tags">
                         <span class="tag tag-ios">iOS / iPadOS</span>
-                        <span class="tag tag-sign">Подпись на iPhone</span>
+                        <span class="tag tag-sign">Онлайн-подпись</span>
                     </div>
-                    <p class="card-desc">Современный open-source подписчик IPA-файлов прямо на устройстве без рекламы и слежки с поддержкой сертификатов разработчика (.p12).</p>
-                    <div class="card-note">Позволяет быстро подписывать и устанавливать Amethyst Launcher, StikDebug и любые моды прямо с экрана смартфона.</div>
+                    <p class="card-desc">Легкий и быстрый open-source подписчик IPA-файлов прямо на iPhone и iPad с поддержкой собственных сертификатов разработчика (.p12 и .mobileprovision).</p>
+                    <div class="card-note">Идеален, если у тебя есть платный сертификат: подписывает Amethyst на целый год без привязки к компьютеру и лимита в 3 приложения.</div>
                 </div>
                 <a href="https://github.com/khcrysalis/feather/releases" target="_blank" class="card-btn">Скачать Feather (GitHub)</a>
             </div>
 
-            <!-- AltStore (исходная SVG-иконка) -->
+            <!-- 10. AltStore -->
             <div class="card" data-category="ios signer">
                 <div>
                     <div class="card-top">
                         <div class="app-icon icon-altstore">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L4 20h4.5l1.5-4h4l1.5 4H20L12 2z"/>
+                                <line x1="10.8" y1="13" x2="13.2" y2="13"/>
+                            </svg>
                         </div>
                         <div class="card-title">AltStore</div>
                     </div>
@@ -622,18 +622,47 @@
                         <span class="tag tag-ios">iOS</span>
                         <span class="tag tag-sign">Установка IPA</span>
                     </div>
-                    <p class="card-desc">Классический установщик сторонних .IPA приложений на iPhone и iPad с помощью бесплатного Apple ID через программу AltServer на Windows или macOS.</p>
+                    <p class="card-desc">Классический установщик сторонних .IPA приложений на iPhone и iPad с помощью бесплатного Apple ID через клиент AltServer.</p>
                     <div class="card-note">Требует подключения к ПК (или общей Wi-Fi сети с запущенным AltServer) раз в 7 дней для продления подписи лаунчера.</div>
                 </div>
                 <a href="https://altstore.io/" target="_blank" class="card-btn">Официальный сайт AltStore</a>
             </div>
 
-            <!-- Sideloadly (исходная SVG-иконка) -->
+            <!-- 11. AltStore Windows (AltServer) -->
+            <div class="card" data-category="ios signer">
+                <div>
+                    <div class="card-top">
+                        <div class="app-icon icon-altserver">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                <line x1="8" y1="21" x2="16" y2="21"/>
+                                <line x1="12" y1="17" x2="12" y2="21"/>
+                                <path d="M12 7l-3 6h6l-3-6z"/>
+                            </svg>
+                        </div>
+                        <div class="card-title">AltStore Windows (AltServer)</div>
+                    </div>
+                    <div class="tags">
+                        <span class="tag tag-win">Windows 10 / 11</span>
+                        <span class="tag tag-ios">Для iOS</span>
+                        <span class="tag tag-sign">Сервер подписи</span>
+                    </div>
+                    <p class="card-desc">Официальный клиент AltServer для ПК на Windows, необходимый для первичной установки AltStore или SideStore на iPhone и iPad по USB или Wi-Fi.</p>
+                    <div class="card-note">Для работы на Windows требуется установить iTunes и iCloud с официального сайта Apple (не из Microsoft Store).</div>
+                </div>
+                <a href="https://faq.altstore.io/getting-started/how-to-install-altstore-windows" target="_blank" class="card-btn">Скачать для Windows</a>
+            </div>
+
+            <!-- 12. Sideloadly -->
             <div class="card" data-category="ios signer">
                 <div>
                     <div class="card-top">
                         <div class="app-icon icon-sideloadly">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M12 7v6"/><polyline points="9 10 12 7 15 10"/></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
                         </div>
                         <div class="card-title">Sideloadly</div>
                     </div>
@@ -642,7 +671,7 @@
                         <span class="tag tag-sign">Установка с ПК</span>
                     </div>
                     <p class="card-desc">Популярная утилита для Windows и macOS, позволяющая быстро устанавливать IPA-файлы (SideStore, Feather, LiveContainer, Amethyst) на iPhone по кабелю или Wi-Fi.</p>
-                    <div class="card-note">Удобно использовать для первичной установки SideStore или быстрого заброса Amethyst Launcher с компьютера.</div>
+                    <div class="card-note">Удобно использовать для первичной установки SideStore или LiveContainer, а также для активации JIT с компьютера.</div>
                 </div>
                 <a href="https://sideloadly.io/" target="_blank" class="card-btn">Официальный сайт Sideloadly</a>
             </div>
@@ -654,7 +683,7 @@
         <h3>Как зайти на Sypermine с телефона через эти лаунчеры</h3>
         <ol class="guide-list">
             <li><strong>Для Android:</strong> скачай <strong>Zalith Launcher</strong> или <strong>Mono Launcher</strong>, выбери версию Minecraft <strong>1.21.1</strong> (или выше с ядром Fabric) и закинь моды из раздела <strong>SyperMods</strong>.</li>
-            <li><strong>Для iOS (iPhone / iPad):</strong> установи <strong>SideStore</strong> или <strong>Feather</strong>, подпиши <strong>Amethyst Launcher (.ipa)</strong> (можно запускать внутри <strong>LiveContainer</strong>), включи JIT через <strong>StikDebug</strong> и запусти версию 1.21.1.</li>
+            <li><strong>Для iOS (iPhone / iPad):</strong> установи <strong>SideStore</strong> (через <strong>AltStore Windows / AltServer</strong> или <strong>Sideloadly</strong>), подпиши <strong>Amethyst Launcher (.ipa)</strong> или запусти его через <strong>LiveContainer</strong>, включи JIT в <strong>StikDebug</strong> и выбери версию 1.21.1.</li>
             <li><strong>Подключение:</strong> зайди в «Сетевая игра» → «Добавить сервер» и введи адрес <strong>sypermine.exaroton.me:56005</strong>.</li>
         </ol>
     </div>
@@ -665,7 +694,6 @@
 
 </div>
 
-<!-- Модальное окно диагностики -->
 <div class="hw-modal-backdrop" id="hwModal" onclick="if(event.target === this) closeHwModal()">
     <div class="hw-modal">
         <div class="hw-modal-header">
@@ -673,7 +701,6 @@
             <button class="hw-close" onclick="closeHwModal()">×</button>
         </div>
         <div class="hw-specs" id="hwSpecs"></div>
-        <div class="hw-metrics" id="hwMetrics"></div>
         <div class="hw-verdict" id="hwVerdict"></div>
     </div>
 </div>
@@ -683,57 +710,44 @@
 </footer>
 
 <script>
-    let isExpanded = false;
+    let isExtraExpanded = false;
 
-    function updateFilterCounts() {
-        const allCards = Array.from(document.querySelectorAll('.card'));
-        const counts = {
-            all: allCards.length,
-            launcher: 0,
-            signer: 0,
-            android: 0,
-            ios: 0
-        };
+    function updateCounts() {
+        const allCards = document.querySelectorAll('.card');
+        let total = allCards.length;
+        let launchers = 0, signers = 0, android = 0, ios = 0;
 
-        allCards.forEach(card => {
-            const cats = (card.getAttribute('data-category') || '').split(/\s+/);
-            if (cats.includes('launcher')) counts.launcher++;
-            if (cats.includes('signer')) counts.signer++;
-            if (cats.includes('android')) counts.android++;
-            if (cats.includes('ios')) counts.ios++;
+        allCards.forEach(c => {
+            const cats = c.getAttribute('data-category');
+            if (cats.includes('launcher')) launchers++;
+            if (cats.includes('signer')) signers++;
+            if (cats.includes('android')) android++;
+            if (cats.includes('ios')) ios++;
         });
 
-        const labels = {
-            all: 'Все',
-            launcher: 'Лаунчеры',
-            signer: 'Подпись IPA / JIT',
-            android: 'Для Android',
-            ios: 'Для iOS'
-        };
-
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            const key = btn.getAttribute('data-filter');
-            if (key && counts[key] !== undefined) {
-                btn.textContent = `${labels[key]} (${counts[key]})`;
-            }
-        });
+        document.getElementById('btn-all').textContent = `Все (${total})`;
+        document.getElementById('btn-launcher').textContent = `Лаунчеры (${launchers})`;
+        document.getElementById('btn-signer').textContent = `Подпись IPA / JIT (${signers})`;
+        document.getElementById('btn-android').textContent = `Для Android (${android})`;
+        document.getElementById('btn-ios').textContent = `Для iOS (${ios})`;
+        document.getElementById('iosMoreText').textContent = isExtraExpanded ? 'Свернуть' : `Показать больше (${signers})`;
     }
 
     function toggleExtraSection() {
-        isExpanded = !isExpanded;
+        isExtraExpanded = !isExtraExpanded;
         const extra = document.getElementById('extraSection');
         const btn = document.getElementById('iosMoreBtn');
         const text = document.getElementById('iosMoreText');
+        const signersCount = document.querySelectorAll('#grid-signers .card').length;
 
-        if (isExpanded) {
-            extra.style.display = 'block';
+        if (isExtraExpanded) {
+            extra.classList.remove('collapsed');
             btn.classList.add('expanded');
             text.textContent = 'Свернуть';
         } else {
-            extra.style.display = 'none';
+            extra.classList.add('collapsed');
             btn.classList.remove('expanded');
-            text.textContent = 'Показать больше (ещё 6)';
-            document.getElementById('iosMoreWrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            text.textContent = `Показать больше (${signersCount})`;
         }
     }
 
@@ -743,14 +757,19 @@
 
         const extra = document.getElementById('extraSection');
         const moreWrap = document.getElementById('iosMoreWrap');
-        const launchersHeading = document.querySelector('[data-group="launchers"]');
-        const signersHeading = document.querySelector('[data-group="signers"]');
+        const moreBtn = document.getElementById('iosMoreBtn');
+        const moreText = document.getElementById('iosMoreText');
+        const signersCount = document.querySelectorAll('#grid-signers .card').length;
 
         if (category === 'all') {
-            extra.style.display = isExpanded ? 'block' : 'none';
             moreWrap.style.display = 'flex';
+            if (!isExtraExpanded) {
+                extra.classList.add('collapsed');
+                moreBtn.classList.remove('expanded');
+                moreText.textContent = `Показать больше (${signersCount})`;
+            }
         } else {
-            extra.style.display = 'block';
+            extra.classList.remove('collapsed');
             moreWrap.style.display = 'none';
         }
 
@@ -758,21 +777,24 @@
         let visibleSigners = 0;
 
         document.querySelectorAll('.card').forEach(card => {
-            const cats = (card.getAttribute('data-category') || '').split(/\s+/);
-            const show = category === 'all' || cats.includes(category);
+            const cats = card.getAttribute('data-category');
+            const show = (category === 'all' || cats.includes(category));
             card.style.display = show ? 'flex' : 'none';
 
             if (show) {
-                if (cats.includes('launcher')) visibleLaunchers++;
-                if (cats.includes('signer')) visibleSigners++;
+                if (card.closest('#grid-launchers')) visibleLaunchers++;
+                if (card.closest('#grid-signers')) visibleSigners++;
             }
         });
 
-        launchersHeading.style.display = visibleLaunchers > 0 ? 'flex' : 'none';
-        launchersHeading.querySelector('.section-count').textContent = visibleLaunchers;
+        document.getElementById('count-launchers').textContent = visibleLaunchers;
+        document.getElementById('count-signers').textContent = visibleSigners;
 
-        signersHeading.style.display = visibleSigners > 0 ? 'flex' : 'none';
-        signersHeading.querySelector('.section-count').textContent = visibleSigners;
+        document.getElementById('heading-launchers').style.display = visibleLaunchers > 0 ? 'flex' : 'none';
+        document.getElementById('grid-launchers').style.display = visibleLaunchers > 0 ? 'grid' : 'none';
+
+        document.getElementById('heading-signers').style.display = visibleSigners > 0 ? 'flex' : 'none';
+        document.getElementById('grid-signers').style.display = visibleSigners > 0 ? 'grid' : 'none';
     }
 
     function getGPU() {
@@ -787,52 +809,37 @@
         }
     }
 
-    // База профилей экранов Apple iOS / iPadOS с оценкой FPS и балла пригодности
-    function detectAppleDevice(w, h, dpr) {
+    function detectAppleProfile(w, h, dpr) {
         const minSide = Math.min(w, h);
         const maxSide = Math.max(w, h);
         const key = `${minSide}x${maxSide}@${dpr}`;
 
-        const profiles = {
-            '320x568@2': { model: 'iPhone SE (1-го поколения)', cores: 2, chip: 'Apple A9', ram: '2 ГБ', fps: '25–35 FPS', score: 3.5 },
-            '375x667@2': { model: 'iPhone 7 / 8 / SE (2020–2022)', cores: 6, chip: 'Apple A10–A15', ram: '3–4 ГБ', fps: '55–85 FPS', score: 6.5 },
-            '414x736@3': { model: 'iPhone 7 Plus / 8 Plus', cores: 6, chip: 'Apple A10 / A11', ram: '3 ГБ', fps: '45–65 FPS', score: 5.5 },
-            '375x812@3': { model: 'iPhone X / XS / 11 Pro / 12 mini / 13 mini', cores: 6, chip: 'Apple A11–A15 Bionic', ram: '4 ГБ', fps: '65–100 FPS', score: 7.5 },
-            '414x896@2': { model: 'iPhone XR / iPhone 11', cores: 6, chip: 'Apple A12 / A13 Bionic', ram: '3–4 ГБ', fps: '60–90 FPS', score: 7.2 },
-            '414x896@3': { model: 'iPhone XS Max / iPhone 11 Pro Max', cores: 6, chip: 'Apple A12 / A13 Bionic', ram: '4 ГБ', fps: '65–95 FPS', score: 7.5 },
-            '390x844@3': { model: 'iPhone 12 / 12 Pro / 13 / 13 Pro / 14 / 16e', cores: 6, chip: 'Apple A14–A18', ram: '4–8 ГБ', fps: '85–120+ FPS', score: 8.8 },
-            '428x926@3': { model: 'iPhone 12 Pro Max / 13 Pro Max / 14 Plus', cores: 6, chip: 'Apple A14 / A15 Bionic', ram: '6 ГБ', fps: '90–120+ FPS', score: 9.0 },
-            '393x852@3': { model: 'iPhone 14 Pro / 15 / 15 Pro / 16', cores: 6, chip: 'Apple A16–A18', ram: '6–8 ГБ', fps: '100–140+ FPS', score: 9.4 },
-            '430x932@3': { model: 'iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus', cores: 6, chip: 'Apple A16–A18', ram: '6–8 ГБ', fps: '100–140+ FPS', score: 9.4 },
-            '402x874@3': { model: 'iPhone 16 Pro / 17 / 17 Pro', cores: 6, chip: 'Apple A18 Pro / A19', ram: '8–12 ГБ', fps: '120–160+ FPS', score: 9.8 },
-            '440x956@3': { model: 'iPhone 16 Pro Max / 17 Pro Max', cores: 6, chip: 'Apple A18 Pro / A19 Pro', ram: '8–12 ГБ', fps: '120–160+ FPS', score: 9.9 },
-            '744x1133@2': { model: 'iPad mini (6 / 7 поколения)', cores: 6, chip: 'Apple A15 / A17 Pro', ram: '4–8 ГБ', fps: '90–130 FPS', score: 9.0 },
-            '810x1080@2': { model: 'iPad (9-го поколения)', cores: 6, chip: 'Apple A13 Bionic', ram: '3 ГБ', fps: '60–85 FPS', score: 7.0 },
-            '820x1180@2': { model: 'iPad (10 / 11) / iPad Air (4 / 5 / M2 / M3)', cores: 8, chip: 'Apple A14 / M1–M3', ram: '4–8 ГБ', fps: '95–140+ FPS', score: 9.3 },
-            '834x1194@2': { model: 'iPad Pro 11" (M1 / M2 / M4)', cores: 8, chip: 'Apple M1–M4', ram: '8–16 ГБ', fps: '120–180+ FPS', score: 9.9 },
-            '1024x1366@2': { model: 'iPad Pro 12.9" / 13" (M1 / M2 / M4)', cores: 8, chip: 'Apple M1–M4', ram: '8–16 ГБ', fps: '120–180+ FPS', score: 9.9 }
+        const appleProfiles = {
+            '375x667@2':  { model: 'iPhone SE (2/3) / iPhone 8', cores: '6 ядер (Apple A11 / A13 / A15)', ram: '2–4 ГБ', alloc: '1536 МБ', fps: '55–85 FPS', score: 7.0, label: 'Хорошо', tier: 'mid' },
+            '414x736@3':  { model: 'iPhone 8 Plus / 7 Plus', cores: '6 ядер (Apple A10 / A11)', ram: '3 ГБ', alloc: '1536 МБ', fps: '45–70 FPS', score: 6.5, label: 'Нормально', tier: 'mid' },
+            '375x812@3':  { model: 'iPhone X / XS / 11 Pro / 12 mini / 13 mini', cores: '6 ядер (Apple A11–A15)', ram: '3–4 ГБ', alloc: '2048 МБ', fps: '65–95 FPS', score: 7.5, label: 'Комфортно', tier: 'high' },
+            '414x896@2':  { model: 'iPhone XR / iPhone 11', cores: '6 ядер (Apple A12 / A13 Bionic)', ram: '3–4 ГБ', alloc: '2048 МБ', fps: '65–95 FPS', score: 7.5, label: 'Комфортно', tier: 'high' },
+            '414x896@3':  { model: 'iPhone XS Max / iPhone 11 Pro Max', cores: '6 ядер (Apple A12 / A13 Bionic)', ram: '4 ГБ', alloc: '2048 МБ', fps: '65–95 FPS', score: 7.5, label: 'Комфортно', tier: 'high' },
+            '390x844@3':  { model: 'iPhone 12 / 12 Pro / 13 / 13 Pro / 14 / 16e', cores: '6 ядер (Apple A14–A18)', ram: '4–8 ГБ', alloc: '2560 МБ', fps: '85–120 FPS', score: 8.5, label: 'Отлично', tier: 'high' },
+            '428x926@3':  { model: 'iPhone 12 Pro Max / 13 Pro Max / 14 Plus', cores: '6 ядер (Apple A14 / A15 Bionic)', ram: '6 ГБ', alloc: '3072 МБ', fps: '90–120 FPS', score: 8.8, label: 'Отлично', tier: 'high' },
+            '393x852@3':  { model: 'iPhone 14 Pro / 15 / 15 Pro / 16', cores: '6 ядер (Apple A16–A18)', ram: '6–8 ГБ', alloc: '3072 МБ', fps: '100–140 FPS', score: 9.2, label: 'Идеально', tier: 'high' },
+            '430x932@3':  { model: 'iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus', cores: '6 ядер (Apple A16–A18)', ram: '6–8 ГБ', alloc: '3072 МБ', fps: '100–140 FPS', score: 9.2, label: 'Идеально', tier: 'high' },
+            '402x874@3':  { model: 'iPhone 16 Pro / 17 Pro', cores: '6 ядер (Apple A18 Pro / A19 Pro)', ram: '8–12 ГБ', alloc: '4096 МБ', fps: '120+ FPS', score: 9.8, label: 'Максимум', tier: 'high' },
+            '440x956@3':  { model: 'iPhone 16 Pro Max / 17 Pro Max', cores: '6 ядер (Apple A18 Pro / A19 Pro)', ram: '8–12 ГБ', alloc: '4096 МБ', fps: '120+ FPS', score: 9.8, label: 'Максимум', tier: 'high' },
+            '744x1133@2': { model: 'iPad mini (6 / A17 Pro)', cores: '6 ядер (Apple A15 / A17 Pro)', ram: '4–8 ГБ', alloc: '2560 МБ', fps: '90–120 FPS', score: 8.8, label: 'Отлично', tier: 'high' },
+            '810x1080@2': { model: 'iPad (9-го поколения)', cores: '6 ядер (Apple A13 Bionic)', ram: '3 ГБ', alloc: '1536 МБ', fps: '60–85 FPS', score: 7.2, label: 'Комфортно', tier: 'mid' },
+            '820x1180@2': { model: 'iPad (10 / A16) / iPad Air (4 / 5 / M2 / M3)', cores: '6–8 ядер (Apple A14–M3)', ram: '4–8 ГБ', alloc: '3072 МБ', fps: '100–140 FPS', score: 9.2, label: 'Идеально', tier: 'high' },
+            '834x1194@2': { model: 'iPad Pro 11" (M1 / M2)', cores: '8 ядер (Apple M1 / M2)', ram: '8–16 ГБ', alloc: '4096 МБ', fps: '120+ FPS', score: 9.9, label: 'Максимум', tier: 'high' },
+            '834x1210@2': { model: 'iPad Pro 11" (M4)', cores: '9–10 ядер (Apple M4)', ram: '8–16 ГБ', alloc: '4096 МБ', fps: '120+ FPS', score: 10.0, label: 'Максимум', tier: 'high' },
+            '1024x1366@2':{ model: 'iPad Pro 12.9" / 13" / iPad Air 13"', cores: '8–10 ядер (Apple M1–M4)', ram: '8–16 ГБ', alloc: '4096 МБ', fps: '120+ FPS', score: 10.0, label: 'Максимум', tier: 'high' }
         };
 
-        return profiles[key] || null;
-    }
-
-    function getScoreClass(score) {
-        if (score >= 7.5) return 'score-high';
-        if (score >= 5.0) return 'score-mid';
-        return 'score-low';
-    }
-
-    function getScoreLabel(score) {
-        if (score >= 9.0) return 'Идеально';
-        if (score >= 7.5) return 'Отлично';
-        if (score >= 6.0) return 'Комфортно';
-        if (score >= 4.5) return 'Средне (нужен Sodium)';
-        return 'Тяжело для 1.21+';
+        return appleProfiles[key] || null;
     }
 
     function checkHardware() {
         const ua = navigator.userAgent;
-        const isIPadOS = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+        const isIPadOS = (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
         let os = 'ПК / Другая ОС';
         if (/Android/i.test(ua)) os = 'Android';
         else if (/iPhone|iPad|iPod/i.test(ua) || isIPadOS) os = 'iOS / iPadOS';
@@ -840,87 +847,87 @@
         else if (/Mac/i.test(ua)) os = 'macOS';
         else if (/Linux/i.test(ua)) os = 'Linux';
 
-        const dpr = window.devicePixelRatio || 1;
         const w = window.screen.width;
         const h = window.screen.height;
+        const dpr = window.devicePixelRatio || 1;
         const screenRes = `${w}×${h} (DPR ${dpr})`;
+
+        let cores = navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' потоков' : 'Неизвестно';
+        let ram = navigator.deviceMemory ? '~' + navigator.deviceMemory + ' ГБ (оценка браузера)' : 'Скрыто системой';
         const gpu = getGPU();
 
-        let coresText = navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' потоков' : 'Неизвестно';
-        let ramText = navigator.deviceMemory ? '~' + navigator.deviceMemory + ' ГБ (оценка браузера)' : 'Скрыто системой';
         let modelRow = '';
         let verdict = '';
-        let estFps = '60–100 FPS';
+        let avgFps = '60–90 FPS';
         let score = 7.5;
+        let scoreLabel = 'Комфортно';
+        let scoreTier = 'high';
 
         if (os === 'iOS / iPadOS') {
-            const appleInfo = detectAppleDevice(w, h, dpr);
-            if (appleInfo) {
-                modelRow = `<div class="hw-row"><span>Модель (по экрану):</span><span>${appleInfo.model}</span></div>`;
-                coresText = `${appleInfo.cores} ядер (${appleInfo.chip})`;
-                ramText = `${appleInfo.ram} (по профилю)`;
-                estFps = appleInfo.fps;
-                score = appleInfo.score;
-
-                const isLowRam = appleInfo.ram.startsWith('2') || appleInfo.ram.startsWith('3');
-                const allocRam = isLowRam ? '1200–1500 МБ' : '2048–3072 МБ';
-                verdict = `🍏 Определен <strong>${appleInfo.model}</strong>. Отлично подойдет <strong>Amethyst Launcher</strong> (выдели в настройках <strong>${allocRam} ОЗУ</strong>). Установи через <strong>SideStore</strong> или <strong>LiveContainer</strong> и включи JIT в <strong>StikDebug</strong>.`;
+            const profile = detectAppleProfile(w, h, dpr);
+            if (profile) {
+                modelRow = `<div class="hw-row"><span>Модель (по экрану):</span><span>${profile.model}</span></div>`;
+                cores = profile.cores;
+                ram = `${profile.ram} (по профилю)`;
+                avgFps = profile.fps;
+                score = profile.score;
+                scoreLabel = profile.label;
+                scoreTier = profile.tier;
+                verdict = `🍏 Определен <strong>${profile.model}</strong>. Отлично подойдет <strong>Amethyst Launcher</strong> (выдели в настройках <strong>${profile.alloc} ОЗУ</strong>). Установи через <strong>SideStore</strong> или <strong>LiveContainer</strong> и включи JIT в <strong>StikDebug</strong>.`;
             } else {
-                const rawCores = navigator.hardwareConcurrency || 6;
-                coresText = rawCores <= 4 ? '6 ядер (Safari ограничивает до 4)' : `${rawCores} потоков`;
-                ramText = 'Определяется по модели (скрыто Safari)';
-                estFps = '75–115 FPS';
+                cores = '6 ядер (ограничение Safari: 4 потока)';
+                ram = 'Скрыто политикой iOS';
+                avgFps = '65–100 FPS';
                 score = 8.0;
-                verdict = '🍏 Для твоего устройства подойдет <strong>Amethyst Launcher</strong>. Установи его через <strong>SideStore</strong> или <strong>Feather</strong> и не забудь активировать JIT в <strong>StikDebug</strong>.';
+                scoreLabel = 'Комфортно';
+                scoreTier = 'high';
+                verdict = '🍏 Для твоего устройства подойдет <strong>Amethyst Launcher</strong>. Установи его через <strong>SideStore</strong> или <strong>LiveContainer</strong> и не забудь активировать JIT в <strong>StikDebug</strong>.';
             }
         } else if (os === 'Android') {
             const mem = navigator.deviceMemory || 6;
-            const cores = navigator.hardwareConcurrency || 8;
+            const c = navigator.hardwareConcurrency || 8;
             if (mem <= 3) {
-                estFps = '30–50 FPS';
-                score = 4.5;
-                verdict = '💡 У тебя мало ОЗУ (~3 ГБ). Рекомендуем легкий <strong>Mono Launcher</strong>, выдели 1300 МБ памяти и обязательно поставь моды <strong>Sodium + Lithium</strong>.';
+                avgFps = '30–50 FPS';
+                score = 5.0;
+                scoreLabel = 'На минималках';
+                scoreTier = 'low';
+                verdict = '💡 У тебя мало ОЗУ. Ставь легкий <strong>Mono Launcher</strong>, выдели ~1536 МБ памяти и обязательно установи моды <strong>Sodium + Lithium</strong>.';
             } else if (mem <= 4) {
-                estFps = '50–75 FPS';
-                score = 6.5;
-                verdict = '💡 У тебя базовый объем ОЗУ (~4 ГБ). Подойдет <strong>Mono Launcher</strong> или <strong>Zalith Launcher</strong> с модами на оптимизацию (Sodium / Lithium).';
-            } else if (mem >= 8 && cores >= 8) {
-                estFps = '95–150+ FPS';
-                score = 9.2;
-                verdict = '✅ Мощный смартфон! Ставь <strong>Zalith Launcher</strong>, выделяй 3–4 ГБ ОЗУ в настройках и заходи на Sypermine на 1.21.1!';
+                avgFps = '45–75 FPS';
+                score = 6.8;
+                scoreLabel = 'Нормально';
+                scoreTier = 'mid';
+                verdict = '💡 У тебя средний объем ОЗУ. Рекомендуем легкий <strong>Mono Launcher</strong> (выдели 2048 МБ ОЗУ) и моды на оптимизацию из раздела SyperMods.';
+            } else if (c >= 8 && mem >= 8) {
+                avgFps = '90–140 FPS';
+                score = 9.0;
+                scoreLabel = 'Отлично';
+                scoreTier = 'high';
+                verdict = '✅ Мощное железо! Ставь <strong>Zalith Launcher</strong>, выделяй 3072–4096 МБ ОЗУ, запускай версию 1.21.1 на Fabric и заходи на Sypermine!';
             } else {
-                estFps = '70–105 FPS';
+                avgFps = '65–95 FPS';
                 score = 7.8;
-                verdict = '✅ Железо отлично подходит для <strong>Zalith Launcher</strong>. Ставь версию 1.21.1 на Fabric и заходи на Sypermine!';
+                scoreLabel = 'Комфортно';
+                scoreTier = 'high';
+                verdict = '✅ Железо отлично подходит для <strong>Zalith Launcher</strong>. Ставь версию 1.21.1 на Fabric (2048–3072 МБ ОЗУ) и заходи на Sypermine!';
             }
         } else {
-            const cores = navigator.hardwareConcurrency || 8;
-            estFps = cores >= 8 ? '140–240+ FPS' : '90–140 FPS';
-            score = cores >= 8 ? 9.8 : 8.5;
-            verdict = '💻 Ты зашел с компьютера. На ПК мобильные лаунчеры не нужны — запускай обычный Java-клиент Minecraft 1.21.1+!';
+            avgFps = '120+ FPS';
+            score = 9.5;
+            scoreLabel = 'Идеально (ПК)';
+            scoreTier = 'high';
+            verdict = '💻 Ты зашел с компьютера. На ПК мобильные лаунчеры не нужны — запускай обычный Java-клиент Minecraft 1.21.1+, а для установки IPA на iPhone используй <strong>AltStore Windows (AltServer)</strong> или <strong>Sideloadly</strong>!';
         }
 
         document.getElementById('hwSpecs').innerHTML = `
             <div class="hw-row"><span>Платформа:</span><span>${os}</span></div>
             ${modelRow}
-            <div class="hw-row"><span>Процессор (CPU):</span><span>${coresText}</span></div>
-            <div class="hw-row"><span>Оперативная память:</span><span>${ramText}</span></div>
+            <div class="hw-row"><span>Процессор (CPU):</span><span>${cores}</span></div>
+            <div class="hw-row"><span>Оперативная память:</span><span>${ram}</span></div>
             <div class="hw-row"><span>Графика (GPU):</span><span>${gpu}</span></div>
             <div class="hw-row"><span>Экран:</span><span>${screenRes}</span></div>
-        `;
-
-        document.getElementById('hwMetrics').innerHTML = `
-            <div class="hw-metric-card">
-                <div class="hw-metric-label">Средний FPS (1.21.1)</div>
-                <div class="hw-metric-value">${estFps}</div>
-            </div>
-            <div class="hw-metric-card">
-                <div class="hw-metric-label">Пригодность к игре</div>
-                <div class="hw-metric-value">
-                    <span class="score-badge ${getScoreClass(score)}">${score} / 10</span>
-                </div>
-                <div style="font-size: 11px; color: var(--muted); margin-top: 3px;">${getScoreLabel(score)}</div>
-            </div>
+            <div class="hw-row highlight"><span>Средний FPS (1.21.1 + Sodium):</span><span>${avgFps}</span></div>
+            <div class="hw-row highlight"><span>Пригодность к игре:</span><span><span class="score-pill score-${scoreTier}">${score.toFixed(1)} / 10 (${scoreLabel})</span></span></div>
         `;
 
         document.getElementById('hwVerdict').innerHTML = verdict;
@@ -931,7 +938,7 @@
         document.getElementById('hwModal').classList.remove('open');
     }
 
-    updateFilterCounts();
+    updateCounts();
 </script>
 
 </body>
