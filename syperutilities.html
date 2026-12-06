@@ -151,6 +151,115 @@
         .guide-list li { margin-bottom: 10px; }
         .guide-list strong { color: #fff; }
 
+        /* Кнопка проверки железа */
+        .hw-check-wrap {
+            margin-top: 32px;
+            text-align: center;
+        }
+        .hw-check-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--pink));
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 24px rgba(168, 85, 247, 0.35);
+            transition: 0.25s;
+        }
+        .hw-check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.45);
+        }
+
+        /* Модальное окно проверки железа */
+        .hw-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 7, 13, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .hw-modal-backdrop.open {
+            display: flex;
+        }
+        .hw-modal {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            padding: 26px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        .hw-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+        .hw-modal-header h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+        }
+        .hw-close {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .hw-close:hover {
+            color: #fff;
+            border-color: var(--pink);
+        }
+        .hw-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .hw-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+        .hw-row span:first-child {
+            color: var(--muted);
+        }
+        .hw-row span:last-child {
+            color: #fff;
+            font-weight: 700;
+            text-align: right;
+            word-break: break-word;
+        }
+        .hw-verdict {
+            background: rgba(168, 85, 247, 0.12);
+            border-left: 3px solid var(--accent);
+            padding: 12px 14px;
+            border-radius: 0 10px 10px 0;
+            font-size: 14px;
+            color: #e2e8f0;
+        }
+
         footer {
             text-align: center; padding: 32px 20px; color: var(--muted); font-size: 13px;
             border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -326,6 +435,21 @@
         </ol>
     </div>
 
+    <div class="hw-check-wrap">
+        <button class="hw-check-btn" onclick="checkHardware()">⚙️ Проверить железо</button>
+    </div>
+
+</div>
+
+<div class="hw-modal-backdrop" id="hwModal" onclick="if(event.target === this) closeHwModal()">
+    <div class="hw-modal">
+        <div class="hw-modal-header">
+            <h3>Диагностика устройства</h3>
+            <button class="hw-close" onclick="closeHwModal()">×</button>
+        </div>
+        <div class="hw-specs" id="hwSpecs"></div>
+        <div class="hw-verdict" id="hwVerdict"></div>
+    </div>
 </div>
 
 <footer>
@@ -345,6 +469,61 @@
                 card.style.display = 'none';
             }
         });
+    }
+
+    function getGPU() {
+        try {
+            const canvas = document.createElement('canvas');
+            const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+            if (!gl) return 'Не поддерживается WebGL';
+            const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+            return debugInfo ? gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+        } catch (e) {
+            return 'Не удалось определить';
+        }
+    }
+
+    function checkHardware() {
+        const ua = navigator.userAgent;
+        let os = 'ПК / Другая ОС';
+        if (/Android/i.test(ua)) os = 'Android';
+        else if (/iPhone|iPad|iPod/i.test(ua)) os = 'iOS / iPadOS';
+        else if (/Windows/i.test(ua)) os = 'Windows';
+        else if (/Mac/i.test(ua)) os = 'macOS';
+        else if (/Linux/i.test(ua)) os = 'Linux';
+
+        const cores = navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' потоков' : 'Неизвестно';
+        const ram = navigator.deviceMemory ? '~' + navigator.deviceMemory + ' ГБ (оценка браузера)' : 'Скрыто системой';
+        const gpu = getGPU();
+        const screenRes = `${window.screen.width}×${window.screen.height} (DPR ${window.devicePixelRatio || 1})`;
+
+        document.getElementById('hwSpecs').innerHTML = `
+            <div class="hw-row"><span>Платформа:</span><span>${os}</span></div>
+            <div class="hw-row"><span>Процессор (CPU):</span><span>${cores}</span></div>
+            <div class="hw-row"><span>Оперативная память:</span><span>${ram}</span></div>
+            <div class="hw-row"><span>Графика (GPU):</span><span>${gpu}</span></div>
+            <div class="hw-row"><span>Экран:</span><span>${screenRes}</span></div>
+        `;
+
+        let verdict = '';
+        if (os === 'Android') {
+            if (navigator.deviceMemory && navigator.deviceMemory <= 4) {
+                verdict = '💡 У тебя бюджетный объем ОЗУ. Рекомендуем легкий <strong>Mono Launcher</strong> и обязательную установку модов на оптимизацию (Sodium / Lithium).';
+            } else {
+                verdict = '✅ Железо отлично подходит для <strong>Zalith Launcher</strong>. Ставь версию 1.21.1 на Fabric и заходи на Sypermine!';
+            }
+        } else if (os === 'iOS / iPadOS') {
+            verdict = '🍏 Для твоего устройства подойдет <strong>Amethyst Launcher</strong>. Установи его через <strong>SideStore</strong> и не забудь активировать JIT в <strong>StikDebug</strong>.';
+        } else {
+            verdict = '💻 Ты зашел с компьютера. На ПК мобильные лаунчеры не нужны — запускай обычный Java-клиент Minecraft 1.21.1+!';
+        }
+
+        document.getElementById('hwVerdict').innerHTML = verdict;
+        document.getElementById('hwModal').classList.add('open');
+    }
+
+    function closeHwModal() {
+        document.getElementById('hwModal').classList.remove('open');
     }
 </script>
 
