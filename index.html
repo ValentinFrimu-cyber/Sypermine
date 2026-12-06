@@ -6,534 +6,161 @@
     <title>Sypermine — официальный магазин доната и привилегий</title>
     <style>
         :root {
-            --bg-main: #090b10;
-            --bg-card: #121620;
-            --bg-card-hover: #181e2c;
-            --accent: #10b981;
-            --accent-glow: rgba(16, 185, 129, 0.25);
-            --accent-hover: #059669;
-            --text-main: #f9fafb;
-            --text-muted: #9ca3af;
-            --border: #1f2937;
-            --badge-bg: rgba(16, 185, 129, 0.12);
+            --bg: #0b0d12;
+            --surface: #131720;
+            --surface-hover: #1a202c;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --green: #10b981;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #232a38;
         }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Навигация */
+        /* Шапка */
         header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(9, 11, 16, 0.85);
-            backdrop-filter: blur(12px);
+            position: sticky; top: 0; z-index: 50;
+            background: rgba(11, 13, 18, 0.85); backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
         }
-
         .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 14px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            max-width: 1200px; margin: 0 auto; padding: 14px 20px;
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
         }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: var(--text-main);
-            font-weight: 800;
-            font-size: 20px;
-            letter-spacing: 0.5px;
-        }
-
+        .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 20px; letter-spacing: 0.5px; }
         .brand-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #10b981, #047857);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            color: #fff;
-            font-size: 18px;
-            box-shadow: 0 0 15px var(--accent-glow);
+            width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #f59e0b, #ea580c);
+            display: flex; align-items: center; justify-content: center; font-weight: 900; color: #000;
         }
-
-        .nav-links {
-            display: flex;
-            gap: 24px;
-            align-items: center;
+        .nav-links { display: flex; gap: 20px; align-items: center; font-size: 14px; font-weight: 600; color: var(--muted); }
+        .nav-links a:hover, .nav-links a.active { color: var(--text); }
+        .nav-links a.mods-pill {
+            background: rgba(245, 158, 11, 0.12); color: var(--accent);
+            border: 1px solid rgba(245, 158, 11, 0.3); padding: 6px 14px; border-radius: 99px;
         }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-main);
-        }
-
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
         .online-pill {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 6px 14px;
-            border-radius: 99px;
-            font-size: 13px;
-            font-weight: 600;
+            display: flex; align-items: center; gap: 8px; background: var(--surface);
+            border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 600;
         }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+        .dot.offline { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
 
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--accent);
-            box-shadow: 0 0 8px var(--accent);
-        }
-
-        .pulse-dot.offline {
-            background-color: #ef4444;
-            box-shadow: 0 0 8px #ef4444;
-        }
-
-        /* Hero Блок */
+        /* Hero-блок */
         .hero {
-            position: relative;
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 60px 40px;
-            background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.15), transparent 55%),
-                        linear-gradient(180deg, #121620 0%, #0d1017 100%);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 20px;
+            max-width: 1200px; margin: 32px auto; padding: 0 20px;
         }
-
+        .hero-card {
+            background: linear-gradient(135deg, #181e2c 0%, #11151f 100%);
+            border: 1px solid var(--border); border-radius: 24px; padding: 48px 36px;
+            display: flex; flex-direction: column; align-items: flex-start; gap: 20px;
+            position: relative; overflow: hidden;
+        }
         .hero-badge {
-            background: var(--badge-bg);
-            color: var(--accent);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            padding: 6px 14px;
-            border-radius: 99px;
-            font-size: 13px;
-            font-weight: 600;
+            background: rgba(16, 185, 129, 0.12); color: var(--green);
+            border: 1px solid rgba(16, 185, 129, 0.3); padding: 6px 14px;
+            border-radius: 99px; font-size: 13px; font-weight: 700;
         }
-
-        .hero h1 {
-            font-size: 48px;
-            font-weight: 900;
-            letter-spacing: -0.5px;
-            line-height: 1.1;
+        .hero h1 { font-size: 44px; font-weight: 900; line-height: 1.1; }
+        .hero p { color: var(--muted); font-size: 16px; max-width: 600px; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px; }
+        .ip-btn {
+            display: flex; align-items: center; gap: 12px; background: var(--bg);
+            border: 1px solid var(--border); padding: 12px 18px; border-radius: 14px;
+            cursor: pointer; font-weight: 700; font-size: 15px; color: var(--text); transition: 0.2s;
         }
-
-        .hero-sub {
-            color: var(--text-muted);
-            font-size: 17px;
-            max-width: 600px;
+        .ip-btn:hover { border-color: var(--accent); }
+        .ip-tag { background: var(--accent); color: #000; padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; }
+        .secondary-btn {
+            background: var(--surface); border: 1px solid var(--border); color: var(--text);
+            padding: 13px 20px; border-radius: 14px; font-weight: 700; font-size: 15px; transition: 0.2s;
         }
+        .secondary-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 10px;
-        }
+        /* Секции */
+        .container { max-width: 1200px; margin: 48px auto; padding: 0 20px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+        .section-title { font-size: 28px; font-weight: 800; }
 
-        .btn-primary {
-            background: var(--accent);
-            color: #030712;
-            font-weight: 700;
-            padding: 14px 26px;
-            border-radius: 12px;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            font-size: 15px;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .btn-primary:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px var(--accent-glow);
-        }
-
-        .btn-ip {
-            background: #1a202c;
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            padding: 14px 22px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 15px;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-ip:hover {
-            border-color: var(--accent);
-            background: #1f2736;
-        }
-
-        /* Контейнер секций */
-        .container {
-            max-width: 1200px;
-            margin: 60px auto;
-            padding: 0 20px;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 28px;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .section-title {
-            font-size: 28px;
-            font-weight: 800;
-        }
-
-        /* Фильтры и поиск товаров */
-        .shop-controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 28px;
-        }
-
-        .tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .tab {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text-muted);
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .tab.active, .tab:hover {
-            background: var(--badge-bg);
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
+        /* Поиск и фильтры */
+        .controls { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
         .search-input {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 10px 16px;
-            border-radius: 10px;
-            font-size: 14px;
-            min-width: 240px;
-            outline: none;
+            background: var(--surface); border: 1px solid var(--border); color: var(--text);
+            padding: 10px 16px; border-radius: 12px; font-size: 14px; min-width: 240px; outline: none;
         }
-
-        .search-input:focus {
-            border-color: var(--accent);
+        .search-input:focus { border-color: var(--accent); }
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tab {
+            background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+            padding: 8px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s;
         }
+        .tab.active, .tab:hover { background: var(--accent); color: #000; border-color: var(--accent); }
 
-        /* Сетка товаров */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
-        }
-
+        /* Карточки товаров */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
         .product-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: all 0.25s;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+            padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+            transition: 0.25s;
         }
-
-        .product-card:hover {
-            border-color: var(--accent);
-            background: var(--bg-card-hover);
-            transform: translateY(-4px);
+        .product-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+        .product-badge {
+            display: inline-block; background: rgba(245, 158, 11, 0.12); color: var(--accent);
+            font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 8px; margin-bottom: 10px;
         }
-
-        .product-tag {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--accent);
-            background: var(--badge-bg);
-            padding: 4px 10px;
-            border-radius: 6px;
+        .product-icon {
+            width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, #f59e0b, #b45309);
+            display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 900; color: #000;
             margin-bottom: 14px;
-            width: fit-content;
         }
-
-        .product-letter {
-            width: 56px;
-            height: 56px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.05));
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            font-weight: 900;
-            color: var(--accent);
-            margin-bottom: 16px;
+        .product-title { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+        .product-sub { font-size: 13px; color: var(--muted); }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--border); }
+        .price { font-size: 24px; font-weight: 900; }
+        .buy-btn {
+            background: var(--accent); color: #000; font-weight: 800; font-size: 14px;
+            padding: 10px 18px; border-radius: 12px; transition: 0.2s;
         }
+        .buy-btn:hover { background: var(--accent-hover); }
 
-        .product-title {
-            font-size: 22px;
-            font-weight: 800;
-            margin-bottom: 6px;
-        }
-
-        .product-desc {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
-
-        .product-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 16px;
-            border-top: 1px solid var(--border);
-        }
-
-        .product-price {
-            font-size: 24px;
-            font-weight: 900;
-            color: var(--text-main);
-        }
-
-        /* Блок мониторинга сервера */
+        /* Мониторинг */
         .server-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 28px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+            padding: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
         }
+        .server-info h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+        .server-meta { color: var(--muted); font-size: 14px; }
 
-        .server-info h3 {
-            font-size: 20px;
-            font-weight: 800;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        /* FAQ */
+        .faq-list { display: flex; flex-direction: column; gap: 12px; }
+        details {
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 22px;
         }
+        summary { font-weight: 700; font-size: 16px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+        details p { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.6; }
 
-        .mode-badge {
-            background: rgba(245, 158, 11, 0.15);
-            color: #fbbf24;
-            font-size: 12px;
-            padding: 3px 10px;
-            border-radius: 6px;
-            font-weight: 700;
-        }
-
-        /* FAQ Аккордеон */
-        .faq-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .faq-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            overflow: hidden;
-        }
-
-        .faq-question {
-            width: 100%;
-            text-align: left;
-            background: none;
-            border: none;
-            color: var(--text-main);
-            padding: 18px 22px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .faq-question:hover {
-            color: var(--accent);
-        }
-
-        .faq-answer {
-            padding: 0 22px 18px;
-            color: var(--text-muted);
-            font-size: 14px;
-            display: none;
-            border-top: 1px solid rgba(255,255,255,0.04);
-            padding-top: 14px;
-        }
-
-        .faq-item.open .faq-answer {
-            display: block;
-        }
-
-        .faq-item.open .faq-icon {
-            transform: rotate(45deg);
-            color: var(--accent);
-        }
-
-        .faq-icon {
-            font-size: 20px;
-            transition: transform 0.2s;
-        }
-
-        /* Баннер поддержки */
-        .cta-banner {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(18, 22, 32, 0.95));
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 24px;
-            padding: 40px;
-            text-align: center;
-            margin-top: 60px;
-        }
-
-        .cta-banner h2 {
-            font-size: 28px;
-            font-weight: 800;
-            margin-bottom: 12px;
-        }
-
-        .cta-banner p {
-            color: var(--text-muted);
-            max-width: 560px;
-            margin: 0 auto 24px;
-        }
-
-        /* Футер */
+        /* Подвал */
         footer {
-            border-top: 1px solid var(--border);
-            margin-top: 80px;
-            padding: 40px 20px;
-            color: var(--text-muted);
-            font-size: 14px;
+            border-top: 1px solid var(--border); margin-top: 64px; padding: 36px 20px;
+            color: var(--muted); font-size: 14px;
         }
-
         .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
+            max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;
         }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+        .footer-links a:hover { color: var(--text); }
 
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-        }
-
-        .footer-links a:hover {
-            color: var(--text-main);
-        }
-
-        /* Уведомление */
         .toast {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background: var(--accent);
-            color: #030712;
-            padding: 12px 22px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 14px;
-            opacity: 0;
-            transform: translateY(15px);
-            pointer-events: none;
-            transition: all 0.25s;
-            z-index: 999;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            position: fixed; bottom: 24px; right: 24px; background: var(--green); color: #000;
+            padding: 12px 20px; border-radius: 12px; font-weight: 800; font-size: 14px;
+            opacity: 0; pointer-events: none; transition: 0.3s; z-index: 100;
         }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
+        .toast.show { opacity: 1; }
         @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
             .nav-links { display: none; }
-            .hero { padding: 36px 24px; margin: 16px; }
-            .hero h1 { font-size: 34px; }
         }
     </style>
 </head>
@@ -541,286 +168,175 @@
 
 <header>
     <div class="nav-container">
-        <a href="#" class="brand">
+        <a href="index.html" class="brand">
             <div class="brand-icon">S</div>
             <span>Sypermine</span>
         </a>
         <nav class="nav-links">
-            <a href="#products">Товары</a>
+            <a href="#products" class="active">Товары</a>
+            <a href="mods.html" class="mods-pill">Сборки модов</a>
             <a href="#servers">О сервере</a>
-            <a href="#faq">Частые вопросы</a>
-            <a href="mailto:sypermine@icloud.com">Поддержка</a>
+            <a href="#faq">FAQ</a>
+            <a href="#rules">Правила</a>
         </nav>
-        <div class="header-right">
-            <div class="online-pill">
-                <span class="pulse-dot" id="header-dot"></span>
-                <span id="header-online">0 / 100 онлайн</span>
-            </div>
+        <div class="online-pill">
+            <span class="dot" id="header-dot"></span>
+            <span id="header-online">0 / 100 играют</span>
         </div>
     </div>
 </header>
 
-<main>
-    <!-- Главный баннер -->
-    <section class="hero">
-        <span class="hero-badge">⚔ Версии 1.21.1 — 26.3 • Режим: Гриф</span>
+<section class="hero">
+    <div class="hero-card">
+        <span class="hero-badge">Версия 1.21.1 — 26.3 • Режим: Гриф</span>
         <h1>Sypermine</h1>
-        <p class="hero-sub">
-            Официальный магазин доната и привилегий. Стань частью нашего сообщества, заходи на сервер и получи бонус!
-        </p>
+        <p>Стань частью нашего сообщества, заходи на сервер и получи бонус. Моментальная автовыдача привилегий после оплаты и готовые оптимизированные сборки модов.</p>
         <div class="hero-actions">
-            <a href="#products" class="btn-primary">Перейти к товарам</a>
-            <button class="btn-ip" onclick="copyIP('sypermine.exaroton.me:56005')">
-                <span>IP: sypermine.exaroton.me:56005</span>
-                <span style="color: var(--accent); font-size: 13px;">Скопировать</span>
+            <button class="ip-btn" onclick="copyIP()">
+                <span>sypermine.exaroton.me:56005</span>
+                <span class="ip-tag">Скопировать IP</span>
             </button>
+            <a href="mods.html" class="secondary-btn">Скачать сборки модов →</a>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Товары -->
-    <section class="container" id="products">
-        <div class="section-header">
-            <h2 class="section-title">Наши товары</h2>
+<section class="container" id="products">
+    <div class="section-header">
+        <h2 class="section-title">Наши товары</h2>
+    </div>
+
+    <div class="controls">
+        <input type="text" class="search-input" id="searchInput" placeholder="Поиск по товарам..." oninput="filterProducts()">
+        <div class="tabs">
+            <button class="tab active" onclick="setCategory('all', this)">Все (1)</button>
+            <button class="tab" onclick="setCategory('privilege', this)">Привилегии (1)</button>
+            <button class="tab" onclick="setCategory('currency', this)">Валюта (0)</button>
+            <button class="tab" onclick="setCategory('cases', this)">Кейсы (0)</button>
+            <button class="tab" onclick="setCategory('items', this)">Предметы (0)</button>
         </div>
+    </div>
 
-        <div class="shop-controls">
-            <div class="tabs">
-                <button class="tab active" onclick="filterCategory('all', this)">Все (1)</button>
-                <button class="tab" onclick="filterCategory('privilege', this)">Привилегии (1)</button>
-                <button class="tab" onclick="filterCategory('currency', this)">Валюта (0)</button>
-                <button class="tab" onclick="filterCategory('cases', this)">Кейсы (0)</button>
-                <button class="tab" onclick="filterCategory('items', this)">Предметы (0)</button>
+    <div class="products-grid" id="productsGrid">
+        <div class="product-card" data-category="privilege" data-name="воин">
+            <div>
+                <span class="product-badge">ПРИВИЛЕГИИ</span>
+                <div class="product-icon">В</div>
+                <div class="product-title">ВОИН</div>
+                <div class="product-sub">⚔ Привилегия на сервере Гриф</div>
             </div>
-            <input type="text" class="search-input" id="searchInput" placeholder="Поиск по товарам..." onkeyup="searchProducts()">
-        </div>
-
-        <div class="products-grid" id="productsGrid">
-            <!-- Товар: ВОИН -->
-            <div class="product-card" data-category="privilege" data-name="воин">
-                <div>
-                    <span class="product-tag">⚔ Привилегия</span>
-                    <div class="product-letter">В</div>
-                    <h3 class="product-title">ВОИН</h3>
-                    <p class="product-desc">
-                        Стартовая привилегия сервера Sypermine. Выдаётся автоматически в течение 1–3 минут после оплаты.
-                    </p>
-                </div>
-                <div class="product-footer">
-                    <span class="product-price">49 ₽</span>
-                    <a href="https://sypermineshop.millida.trade/" target="_blank" class="btn-primary" style="padding: 10px 18px; font-size: 14px;">
-                        Купить
-                    </a>
-                </div>
+            <div class="product-footer">
+                <div class="price">49 ₽</div>
+                <a href="https://sypermineshop.millida.trade/" target="_blank" class="buy-btn">В корзину</a>
             </div>
         </div>
-        <p id="emptyMessage" style="display:none; color: var(--text-muted); text-align: center; padding: 40px 0;">
-            В этой категории пока нет товаров.
-        </p>
-    </section>
+    </div>
+</section>
 
-    <!-- Наши серверы -->
-    <section class="container" id="servers">
-        <div class="section-header">
-            <h2 class="section-title">Наши серверы</h2>
+<section class="container" id="servers">
+    <div class="section-header">
+        <h2 class="section-title">Наши серверы</h2>
+    </div>
+    <div class="server-card">
+        <div class="server-info">
+            <h3>Мониторинг: Гриф</h3>
+            <div class="server-meta" id="server-status-text">Онлайн: 0 / 100 игроков • IP: sypermine.exaroton.me:56005</div>
         </div>
-        <div class="server-card">
-            <div class="server-info">
-                <h3>
-                    Sypermine
-                    <span class="mode-badge">Гриф</span>
-                </h3>
-                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 8px;">
-                    Скопируй адрес или подключись одной кнопкой в клиенте Minecraft (1.21.1+)
-                </p>
-                <div style="font-family: monospace; color: var(--accent); font-size: 15px;">
-                    sypermine.exaroton.me:56005
-                </div>
-            </div>
-            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-                <div class="online-pill" style="padding: 10px 16px; font-size: 14px;">
-                    <span class="pulse-dot" id="server-dot"></span>
-                    <span id="server-players">0 / 100 игроков</span>
-                </div>
-                <button class="btn-primary" onclick="copyIP('sypermine.exaroton.me:56005')">
-                    Скопировать IP
-                </button>
-            </div>
-        </div>
-    </section>
+        <button class="ip-btn" onclick="copyIP()">
+            <span>sypermine.exaroton.me:56005</span>
+            <span class="ip-tag">Копировать</span>
+        </button>
+    </div>
+</section>
 
-    <!-- Частые вопросы -->
-    <section class="container" id="faq">
-        <div class="section-header">
-            <h2 class="section-title">Частые вопросы</h2>
-        </div>
-        <div class="faq-list">
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>Как зайти на сервер Sypermine?</span>
-                    <span class="faq-icon">+</span>
-                </button>
-                <div class="faq-answer">
-                    Откройте Minecraft → «Сетевая игра» → «Добавить сервер», вставьте адрес <b>sypermine.exaroton.me:56005</b> (или <b>sypermine.exaroton.me</b>) и нажмите «Готово». Затем выберите Sypermine в списке и нажмите «Подключиться». Играть можно на версии 1.21.1 и выше.
-                </div>
-            </div>
+<section class="container" id="faq">
+    <div class="section-header">
+        <h2 class="section-title">Частые вопросы</h2>
+    </div>
+    <div class="faq-list">
+        <details>
+            <summary>Как зайти на сервер Sypermine? <span>+</span></summary>
+            <p>Откройте Minecraft → «Сетевая игра» → «Добавить сервер», вставьте адрес <strong>sypermine.exaroton.me:56005</strong> и нажмите «Готово». Играть можно на версии 1.21.1 и выше вплоть до 26.3.</p>
+        </details>
+        <details>
+            <summary>Нужно ли скачивать сборку модов для игры? <span>+</span></summary>
+            <p>Нет, сборка ставится по желанию — на сервер пускает и с обычного чистого клиента. Но наши готовые сборки из раздела «Сборки модов» повышают FPS, добавляют мини-карту и голосовой чат.</p>
+        </details>
+        <details>
+            <summary>Как быстро выдаётся донат на Sypermine? <span>+</span></summary>
+            <p>Покупка выдаётся автоматически сразу после оплаты через официальный магазин Millida Trade — обычно в течение 1–3 минут. Если вы были в игре, перезайдите на сервер.</p>
+        </details>
+        <details>
+            <summary>Что делать, если донат не пришёл? <span>+</span></summary>
+            <p>Убедитесь, что вы находитесь на сервере и правильно указали игровой ник при оплате. Если прошло более 10 минут, напишите в техническую поддержку на почту <strong>sypermine@icloud.com</strong> и прикрепите чек об оплате.</p>
+        </details>
+    </div>
+</section>
 
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>Как быстро выдаётся донат на Sypermine?</span>
-                    <span class="faq-icon">+</span>
-                </button>
-                <div class="faq-answer">
-                    Покупка выдаётся автоматически сразу после оплаты — обычно в течение 1–3 минут. Если вы были в игре, перезайдите на Sypermine, чтобы привилегия применилась.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>Что делать, если донат не был выдан?</span>
-                    <span class="faq-icon">+</span>
-                </button>
-                <div class="faq-answer">
-                    1. Убедитесь, что вы находитесь на сервере, и попробуйте перезайти.<br>
-                    2. Проверьте правильность никнейма с учётом регистра (больших и маленьких букв).<br>
-                    3. Если сервер в момент оплаты запускался, подождите 5 минут.<br>
-                    Если прошло более 10 минут — напишите в поддержку на почту <b>sypermine@icloud.com</b>, указав ник и чек об оплате.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>Как купить донат на Sypermine?</span>
-                    <span class="faq-icon">+</span>
-                </button>
-                <div class="faq-answer">
-                    Выберите нужный товар на сайте (сейчас доступна привилегия «ВОИН» за 49 ₽), укажите свой точный игровой никнейм и оплатите удобным способом через нашу официальную кассу.
-                </div>
-            </div>
-
-            <div class="faq-item">
-                <button class="faq-question" onclick="toggleFaq(this)">
-                    <span>Как обратиться в техническую поддержку?</span>
-                    <span class="faq-icon">+</span>
-                </button>
-                <div class="faq-answer">
-                    Напишите нам на электронную почту: <a href="mailto:sypermine@icloud.com" style="color: var(--accent);">sypermine@icloud.com</a>.
-                </div>
-            </div>
-        </div>
-
-        <!-- Баннер призыва -->
-        <div class="cta-banner">
-            <h2>Готов поддержать проект?</h2>
-            <p>Выбери привилегию выше — деньги поступят на развитие сервера моментально, а покупка выдастся автоматически.</p>
-            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-                <a href="#products" class="btn-primary">К покупкам</a>
-                <a href="#faq" class="btn-ip">Изучить FAQ</a>
-            </div>
-        </div>
-    </section>
-</main>
-
-<footer>
+<footer id="rules">
     <div class="footer-inner">
-        <div class="brand">
-            <div class="brand-icon" style="width: 28px; height: 28px; font-size: 14px;">S</div>
-            <span>Sypermine</span>
+        <div>
+            <strong>Sypermine</strong> — © Sypermine 2026. Все права защищены.<br>
+            Поддержка: <a href="mailto:sypermine@icloud.com" style="color: var(--accent);">sypermine@icloud.com</a>
         </div>
         <div class="footer-links">
-            <a href="#products">Товары</a>
-            <a href="#servers">О сервере</a>
-            <a href="#faq">Правила и FAQ</a>
-            <a href="mailto:sypermine@icloud.com">sypermine@icloud.com</a>
+            <a href="index.html">Главная</a>
+            <a href="mods.html">Сборки модов</a>
+            <a href="https://sypermineshop.millida.trade/" target="_blank">Магазин Millida</a>
         </div>
-        <div>© Sypermine 2026. Все права защищены.</div>
     </div>
 </footer>
 
-<div class="toast" id="toast">IP-адрес sypermine.exaroton.me:56005 скопирован!</div>
+<div class="toast" id="toast">IP sypermine.exaroton.me:56005 скопирован!</div>
 
 <script>
-    const SERVER_ADDRESS = "sypermine.exaroton.me:56005";
+    const serverIP = "sypermine.exaroton.me:56005";
+    let currentCategory = "all";
 
-    function copyIP(ip) {
-        navigator.clipboard.writeText(ip);
-        const toast = document.getElementById('toast');
-        toast.textContent = `IP ${ip} скопирован в буфер обмена!`;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2500);
+    function copyIP() {
+        navigator.clipboard.writeText(serverIP);
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2500);
     }
 
-    function toggleFaq(button) {
-        const item = button.parentElement;
-        item.classList.toggle('open');
+    function setCategory(cat, btn) {
+        currentCategory = cat;
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+        filterProducts();
     }
 
-    function filterCategory(category, btn) {
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-        btn.classList.add('active');
-
-        const cards = document.querySelectorAll('.product-card');
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-            if (category === 'all' || card.dataset.category === category) {
-                card.style.display = 'flex';
-                visibleCount++;
-            } else {
-                card.style.display = 'none';
-            }
+    function filterProducts() {
+        const query = document.getElementById("searchInput").value.toLowerCase().trim();
+        document.querySelectorAll(".product-card").forEach(card => {
+            const cat = card.getAttribute("data-category");
+            const name = card.getAttribute("data-name");
+            const matchCat = currentCategory === "all" || cat === currentCategory;
+            const matchName = name.includes(query);
+            card.style.display = (matchCat && matchName) ? "flex" : "none";
         });
-
-        document.getElementById('emptyMessage').style.display = visibleCount === 0 ? 'block' : 'none';
     }
 
-    function searchProducts() {
-        const query = document.getElementById('searchInput').value.toLowerCase();
-        const cards = document.querySelectorAll('.product-card');
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-            const name = card.dataset.name;
-            if (name.includes(query)) {
-                card.style.display = 'flex';
-                visibleCount++;
-            } else {
-                card.style.display = 'none';
-            }
-        });
-
-        document.getElementById('emptyMessage').style.display = visibleCount === 0 ? 'block' : 'none';
-    }
-
-    // Живая проверка статуса exaroton через mcsrvstat API
-    async function fetchServerStatus() {
+    async function checkOnline() {
         try {
-            const response = await fetch(`https://api.mcsrvstat.us/3/${SERVER_ADDRESS}`);
-            const data = await response.json();
-            const headerDot = document.getElementById('header-dot');
-            const serverDot = document.getElementById('server-dot');
-            const headerOnline = document.getElementById('header-online');
-            const serverPlayers = document.getElementById('server-players');
-
-            if (data && data.online) {
-                headerDot.classList.remove('offline');
-                serverDot.classList.remove('offline');
-                const online = data.players ? data.players.online : 0;
-                const max = data.players ? data.players.max : 100;
-                headerOnline.textContent = `${online} / ${max} онлайн`;
-                serverPlayers.textContent = `${online} / ${max} игроков`;
+            const res = await fetch(`https://api.mcsrvstat.us/3/${serverIP}`);
+            const data = await res.json();
+            const dot = document.getElementById("header-dot");
+            const headerOnline = document.getElementById("header-online");
+            const serverText = document.getElementById("server-status-text");
+            if (data.online) {
+                dot.classList.remove("offline");
+                headerOnline.textContent = `${data.players.online} / ${data.players.max} играют`;
+                serverText.textContent = `Онлайн: ${data.players.online} / ${data.players.max} игроков • IP: ${serverIP}`;
             } else {
-                headerDot.classList.add('offline');
-                serverDot.classList.add('offline');
-                headerOnline.textContent = `0 / 100 онлайн`;
-                serverPlayers.textContent = `0 / 100 игроков (сервер спит)`;
+                dot.classList.add("offline");
+                headerOnline.textContent = `0 / 100 (Спит)`;
+                serverText.textContent = `Сервер сейчас спит (выключен) • IP: ${serverIP}`;
             }
-        } catch (err) {
-            console.log('Ошибка проверки статуса сервера:', err);
-        }
+        } catch (e) {}
     }
-
-    fetchServerStatus();
-    setInterval(fetchServerStatus, 60000);
+    checkOnline();
 </script>
 
 </body>
