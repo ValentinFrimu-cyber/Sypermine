@@ -7,10 +7,10 @@
     <style>
         :root {
             --bg: #08070d;
-            --card: rgba(18, 15, 28, 0.88);
+            --card: rgba(18, 15, 28, 0.85);
             --text: #f8fafc;
             --muted: #94a3b8;
-            --border: rgba(168, 85, 247, 0.25);
+            --border: rgba(168, 85, 247, 0.28);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
         body {
@@ -70,11 +70,11 @@
             border: 1px solid rgba(236, 72, 153, 0.45);
             color: #f8fafc;
             padding: 8px 16px;
-            border-radius: 12px;
+            border-radius: 14px;
             font-size: 13px;
             font-weight: 700;
             text-decoration: none;
-            transition: all 0.2s ease;
+            transition: all 0.2s;
         }
         .back-btn:hover {
             border-color: #ec4899;
@@ -91,47 +91,39 @@
             text-align: center;
             margin-bottom: 32px;
         }
-        .subtitle-top {
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: #d8b4fe;
-            margin-bottom: 10px;
-        }
-        h1 {
-            font-size: clamp(32px, 6vw, 52px);
-            font-weight: 900;
-            letter-spacing: 1px;
-            background: linear-gradient(135deg, #f3e8ff, #f472b6, #c084fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 14px;
-        }
-        .hero-desc {
-            max-width: 680px;
-            margin: 0 auto;
-            color: var(--muted);
-            font-size: 15px;
-            line-height: 1.6;
-        }
-        .meta-pill {
+        .doc-badge {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            margin-top: 16px;
-            padding: 6px 14px;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 12px;
             border-radius: 99px;
-            background: rgba(236, 72, 153, 0.15);
-            border: 1px solid rgba(236, 72, 153, 0.4);
-            font-size: 12px;
-            font-weight: 700;
+            background: rgba(236, 72, 153, 0.16);
             color: #f9a8d4;
+            border: 1px solid rgba(236, 72, 153, 0.35);
+            margin-bottom: 12px;
+        }
+        h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            text-shadow: 0 0 24px rgba(236, 72, 153, 0.6);
+        }
+        .hero-sub {
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 660px;
+            margin: 0 auto;
+            line-height: 1.6;
         }
         .doc-grid {
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 16px;
         }
         .doc-card {
             background: var(--card);
@@ -139,80 +131,154 @@
             border: 1px solid var(--border);
             border-radius: 20px;
             padding: 24px 26px;
-            transition: border-color 0.2s, transform 0.2s;
+            transition: border-color 0.2s;
         }
         .doc-card:hover {
             border-color: rgba(236, 72, 153, 0.5);
         }
-        .doc-card-header {
+        .card-head {
             display: flex;
             align-items: center;
             gap: 12px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
-        .icon-badge {
+        .icon-box {
             width: 38px;
             height: 38px;
             border-radius: 11px;
-            background: rgba(168, 85, 247, 0.18);
+            background: rgba(236, 72, 153, 0.16);
             border: 1px solid rgba(236, 72, 153, 0.4);
             display: grid;
             place-items: center;
             font-size: 18px;
             flex-shrink: 0;
         }
-        .doc-card h2 {
-            font-size: 20px;
+        .card-head h2 {
+            font-size: 19px;
             font-weight: 800;
-            color: #f8fafc;
+            color: #fff;
         }
-        .doc-card p {
+        .doc-card p, .doc-card li {
             color: var(--muted);
             font-size: 14.5px;
             line-height: 1.65;
-            margin-bottom: 12px;
         }
-        .doc-card p:last-child {
-            margin-bottom: 0;
-        }
-        .doc-list {
-            list-style: none;
+        .doc-card ul {
+            margin-top: 8px;
+            padding-left: 20px;
             display: flex;
             flex-direction: column;
-            gap: 9px;
-            margin-top: 8px;
+            gap: 6px;
         }
-        .doc-list li {
-            color: #cbd5e1;
-            font-size: 14px;
-            line-height: 1.55;
-            padding-left: 22px;
-            position: relative;
+        .doc-card strong {
+            color: #f9a8d4;
         }
-        .doc-list li::before {
-            content: "💎";
-            position: absolute;
-            left: 0;
-            top: 0;
-            font-size: 12px;
-        }
-        .warn-box {
-            margin-top: 14px;
-            padding: 14px 16px;
-            border-radius: 13px;
-            background: rgba(168, 85, 247, 0.14);
-            border: 1px solid rgba(168, 85, 247, 0.4);
-            color: #f3e8ff;
-            font-size: 13.5px;
-            line-height: 1.55;
-        }
-        .nav-bottom {
+
+        /* iOS / Liquid Glass стиль кнопки развертывания */
+        .ios-expand-wrap {
             margin-top: 28px;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            flex-wrap: wrap;
+        }
+        .ios-glass-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             gap: 12px;
+            width: 100%;
+            max-width: 440px;
+            padding: 15px 24px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-top-color: rgba(255, 255, 255, 0.45);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(236, 72, 153, 0.2) 100%);
+            backdrop-filter: blur(22px) saturate(180%);
+            -webkit-backdrop-filter: blur(22px) saturate(180%);
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.45),
+                inset 0 1px 1px rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1), background 0.25s, box-shadow 0.25s;
+            user-select: none;
+        }
+        .ios-glass-btn:hover {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(168, 85, 247, 0.26) 100%);
+            box-shadow: 
+                0 14px 36px rgba(236, 72, 153, 0.3),
+                inset 0 1px 1px rgba(255, 255, 255, 0.55);
+        }
+        .ios-glass-btn:active {
+            transform: scale(0.96);
+        }
+        .ios-chevron {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.16);
+            display: grid;
+            place-items: center;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s;
+        }
+        .ios-glass-btn.active .ios-chevron {
+            transform: rotate(180deg);
+            background: rgba(168, 85, 247, 0.45);
+        }
+
+        /* Выпадающий контейнер с полным сводом правил и пунктов */
+        .legal-collapse {
+            width: 100%;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: max-height 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, transform 0.35s ease, margin-top 0.35s ease;
+        }
+        .legal-collapse.open {
+            max-height: 8000px;
+            opacity: 1;
+            transform: translateY(0);
+            margin-top: 22px;
+        }
+        .legal-plain-box {
+            background: rgba(12, 10, 20, 0.92);
+            border: 1px solid rgba(236, 72, 153, 0.22);
+            border-radius: 20px;
+            padding: 28px 30px;
+            color: #cbd5e1;
+            font-size: 13.5px;
+            line-height: 1.75;
+        }
+        .legal-plain-box h3 {
+            color: #f8fafc;
+            font-size: 15px;
+            font-weight: 800;
+            margin: 22px 0 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .legal-plain-box h3:first-child {
+            margin-top: 0;
+        }
+        .legal-plain-box p {
+            margin-bottom: 8px;
+            color: #94a3b8;
+        }
+        .legal-plain-box p strong {
+            color: #e2e8f0;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 28px;
+            flex-wrap: wrap;
         }
         footer {
             text-align: center;
@@ -227,96 +293,155 @@
     <div class="minecraft-grid"></div>
 
     <header>
-        <div class="brand-tag">📜 <span>SYPERMINE TERMS</span></div>
-        <a href="index.html" class="back-btn">← На портал</a>
+        <div class="brand-tag">⚡ <span>SYPERMINE NETWORK</span></div>
+        <a href="index.html" class="back-btn">← На главную</a>
     </header>
 
     <main>
         <div class="hero-box">
-            <div class="subtitle-top">Пользовательское соглашение</div>
+            <div class="doc-badge">📜 Пользовательское соглашение</div>
             <h1>Публичная оферта</h1>
-            <p class="hero-desc">
-                Настоящее соглашение регулирует порядок использования игрового сервера mc.sypermine.qd.je, веб-портала SYPERMINE NETWORK, а также условия приобретения внутриигровых привилегий, кейсов и цифровых услуг.
-            </p>
-            <div class="meta-pill">⚡ Акцепт оферты происходит при входе на сервер или оплате услуг</div>
+            <p class="hero-sub">Настоящее соглашение регулирует порядок использования игрового сервера SYPERMINE (mc.sypermine.qd.je), сервисов проекта и приобретения внутриигровых привилегий.</p>
         </div>
 
         <div class="doc-grid">
-            <section class="doc-card">
-                <div class="doc-card-header">
-                    <div class="icon-badge">📜</div>
-                    <h2>1. Общие положения и предмет соглашения</h2>
+            <div class="doc-card">
+                <div class="card-head">
+                    <div class="icon-box">🤝</div>
+                    <h2>1. Общие положения и акцепт</h2>
                 </div>
-                <p>
-                    Проект <strong>SYPERMINE NETWORK</strong> предоставляет пользователям доступ к игровому серверу Minecraft (версия 1.21.1+) и сопутствующим онлайн-сервисам на безвозмездной основе, а также предлагает дополнительные внутриигровые возможности (привилегии, косметические предметы, кейсы, валюту SyperCoins).
-                </p>
-                <p>
-                    Начиная игру на сервере <strong>mc.sypermine.qd.je</strong>, регистрируясь в личном кабинете <strong>SyperHub</strong> или совершая платёж в официальном магазине автодоната, Пользователь подтверждает полное согласие с условиями настоящей Оферты.
-                </p>
-            </section>
+                <p>Вход на игровой сервер <strong>mc.sypermine.qd.je</strong>, регистрация в личном кабинете <strong>SyperHub</strong>, скачивание сборок из <strong>SyperMods</strong> или оформление заказа в магазине автодоната означает полное и безоговорочное принятие условий настоящей Публичной оферты.</p>
+            </div>
 
-            <section class="doc-card">
-                <div class="doc-card-header">
-                    <div class="icon-badge">💎</div>
+            <div class="doc-card">
+                <div class="card-head">
+                    <div class="icon-box">💎</div>
                     <h2>2. Порядок покупки и выдачи доната</h2>
                 </div>
-                <p>
-                    Все внутриигровые привилегии и виртуальные ценности являются цифровым контентом и предоставляются в автоматическом режиме после подтверждения оплаты платёжной системой:
-                </p>
-                <ul class="doc-list">
-                    <li>Перед оплатой Пользователь обязан внимательно проверить правильность написания своего игрового никнейма (с учётом регистра букв).</li>
-                    <li>Срок зачисления привилегии после успешного проведения платежа составляет от 1 до 5 минут при нахождении игрока на сервере или при следующем входе.</li>
-                    <li>Все добровольные пожертвования и платежи направляются на развитие проекта, оплату выделенных серверов, разработку обновлений и техническую поддержку.</li>
+                <p>Все привилегии, кейсы, разбаны и игровая валюта (SyperCoins) являются добровольным пожертвованием на развитие и оплату хостинга проекта с получением цифровых внутриигровых бонусов:</p>
+                <ul>
+                    <li>При оформлении заказа игрок обязан внимательно указать свой точный игровой никнейм с учётом регистра букв.</li>
+                    <li>Выдача цифровых товаров происходит автоматически в течение 1–5 минут после подтверждения платежа платёжной системой.</li>
+                    <li>Если вы ошиблись в никнейме при оплате, обратитесь в поддержку проекта с чеком операции до момента активации привилегии другим игроком.</li>
                 </ul>
-            </section>
+            </div>
 
-            <section class="doc-card">
-                <div class="doc-card-header">
-                    <div class="icon-badge">🔄</div>
+            <div class="doc-card">
+                <div class="card-head">
+                    <div class="icon-box">🔄</div>
                     <h2>3. Условия возврата средств</h2>
                 </div>
-                <p>
-                    Поскольку внутриигровые привилегии, ключи от кейсов и валюта относятся к цифровым товарам с моментальным исполнением, после их активации на игровом аккаунте возврат денежных средств не производится.
-                </p>
-                <div class="warn-box">
-                    <strong>💡 Важно:</strong> если при оплате произошёл технический сбой, услуга не выдалась в течение 15 минут или вы ошиблись в одной букве никнейма при наличии чека об оплате, обратитесь в техническую поддержку SYPERMINE — администрация проверит транзакцию и перенесёт покупку на ваш аккаунт.
-                </div>
-            </section>
+                <p>В соответствии с правилами оказания цифровых услуг, после успешной активации внутриигровой привилегии, открытия кейсов или зачисления SyperCoins на аккаунт услуга считается оказанной в полном объёме, и возврат денежных средств не производится. Блокировка аккаунта за нарушение правил сервера не является основанием для возврата.</p>
+            </div>
 
-            <section class="doc-card">
-                <div class="doc-card-header">
-                    <div class="icon-badge">⚔️</div>
-                    <h2>4. Правила игры и ответственность сторон</h2>
+            <div class="doc-card">
+                <div class="card-head">
+                    <div class="icon-box">⚔️</div>
+                    <h2>4. Правила игры на сервере</h2>
                 </div>
-                <p>
-                    Наличие платной привилегии не освобождает Пользователя от соблюдения общих правил сервера SYPERMINE:
-                </p>
-                <ul class="doc-list">
-                    <li>Запрещено использование читов, запрещённых модификаций, дюпов, багов сервера и стороннего ПО, дающего нечестное преимущество в PvP и грифе.</li>
-                    <li>Запрещены попытки взлома аккаунтов, продажа игровых ценностей за реальные деньги, реклама сторонних ресурсов и дестабилизация работы сервера.</li>
-                    <li>При грубом нарушении правил администрация вправе заблокировать игровой аккаунт без компенсации стоимости приобретённых привилегий.</li>
+                <p>На гриферском сервере SYPERMINE 1.21.1+ разрешены PvP-сражения и рейды баз игровыми методами, но строго запрещены:</p>
+                <ul>
+                    <li>Использование читов, X-Ray, автокликеров, макросов и любых модов, дающих нечестное преимущество.</li>
+                    <li>Дюп предметов, эксплуатация багов сервера и намеренное создание лаг-машин.</li>
+                    <li>Продажа игровых аккаунтов, ресурсов или валюты за реальные деньги вне официального магазина.</li>
+                    <li>Выдача себя за администрацию, обман при донат-сделках и оскорбление проекта.</li>
                 </ul>
-            </section>
+            </div>
 
-            <section class="doc-card">
-                <div class="doc-card-header">
-                    <div class="icon-badge">🌐</div>
-                    <h2>5. Отказ от аффилированности</h2>
+            <div class="doc-card">
+                <div class="card-head">
+                    <div class="icon-box">🧱</div>
+                    <h2>5. Отказ от ответственности и Mojang AB</h2>
                 </div>
-                <p>
-                    Проект SYPERMINE NETWORK является независимым игровым сообществом. Мы не связаны с Mojang AB или Microsoft Corporation, а все упоминания Minecraft используются исключительно для обозначения совместимости игрового сервера и модификаций.
-                </p>
-            </section>
+                <p>Проект <strong>SYPERMINE NETWORK</strong> является независимым игровым сообществом и не связан с Mojang AB или Microsoft. Администрация оставляет за собой право изменять баланс привилегий, проводить плановые вайпы игровых миров и обновлять текст оферты без предварительного уведомления игроков.</p>
+            </div>
         </div>
 
-        <div class="nav-bottom">
-            <a href="privacy.html" class="back-btn">← 🛡️ Политика конфиденциальности</a>
-            <a href="index.html" class="back-btn">На главную портала →</a>
+        <!-- iOS Liquid Glass кнопка развертывания полных правил и юридических пунктов -->
+        <div class="ios-expand-wrap">
+            <button type="button" class="ios-glass-btn" id="expand-btn" onclick="toggleLegal()">
+                <span id="expand-text">Развернуть полный свод правил проекта (1.1 — 8.4)</span>
+                <span class="ios-chevron">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                        <path d="M2.5 4.5L6 8L9.5 4.5" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+
+            <div class="legal-collapse" id="legal-collapse">
+                <div class="legal-plain-box">
+                    <h3>1. Общие положения и правовой статус проекта</h3>
+                    <p><strong>1.1.</strong> Настоящий документ является официальным предложением (Публичной офертой) администрации игрового проекта SYPERMINE (далее — «Администрация») и определяет условия использования игрового сервера <strong>mc.sypermine.qd.je</strong>, веб-сайта, личного кабинета SyperHub и всех сопутствующих сервисов (далее — «Проект»).</p>
+                    <p><strong>1.2.</strong> Игровой процесс на сервере носит исключительно виртуальный, развлекательный характер. Все события, сражения, разрушение построек (гриферство) и внутриигровые конфликты происходят исключительно в виртуальном пространстве игры Minecraft и не имеют отношения к реальной жизни.</p>
+                    <p><strong>1.3.</strong> Администрация оставляет за собой право в любое время изменять, дополнять или удалять любые пункты настоящих Правил без персонального уведомления игроков. Незнание правил не освобождает от ответственности.</p>
+                    <p><strong>1.4.</strong> В случае возникновения спорных ситуаций, не описанных прямо в настоящем своде, окончательное решение остаётся за Высшей Администрацией проекта и обжалованию не подлежит.</p>
+
+                    <h3>2. Учётные записи и безопасность аккаунта</h3>
+                    <p><strong>2.1.</strong> Игрок несёт единоличную ответственность за безопасность своего аккаунта, сохранность пароля и кодов двухфакторной аутентификации (2FA).</p>
+                    <p><strong>2.2.</strong> Запрещена передача, продажа, обмен или дарение игровых аккаунтов третьим лицам. В случае взлома аккаунта по вине игрока (использование простого пароля, отсутствие 2FA, установка вредоносных модов со сторонних сайтов) Администрация не обязана восстанавливать утраченные вещи, постройки и баланс.</p>
+                    <p><strong>2.3.</strong> Запрещено регистрировать более 2 (двух) аккаунтов с одного устройства или IP-адреса с целью обхода блокировок, фарма наград или создания искусственной нагрузки на сервер (мультиаккаунтинг).</p>
+                    <p><strong>2.4.</strong> Запрещено использовать никнеймы, содержащие нецензурную лексику, оскорбления, рекламу сторонних проектов, экстремистскую символику или имитирующие никнеймы Администрации.</p>
+
+                    <h3>3. Игровой процесс, гриферство и запрещённое ПО</h3>
+                    <p><strong>3.1.</strong> Сервер SYPERMINE является гриферским: убийство игроков в PvP-зонах, поиск и рейды незаприваченных или заприваченных баз с помощью игровых механик (TNT, криперы, поршни, ловушки) полностью разрешены и являются частью игрового процесса.</p>
+                    <p><strong>3.2.</strong> Строго запрещено использование любых сторонних программ, скриптов, макросов, автокликеров и модификаций, дающих преимущество перед другими игроками (включая, но не ограничиваясь: KillAura, Reach, Fly, Speed, X-Ray, Baritone, FreeCam с возможностью взаимодействия, MiniMap с отображением игроков и пещер).</p>
+                    <p><strong>3.3.</strong> Запрещено использование багов, уязвимостей и недоработок сервера или модов (дюп предметов, прохождение сквозь блоки, выход за границы мира, обход системных ограничений). При обнаружении бага игрок обязан незамедлительно сообщить об этом Администрации.</p>
+                    <p><strong>3.4.</strong> Запрещено намеренное создание лаг-машин, сверхсложных редстоун-схем, массовый спавн сущностей и любые иные действия, направленные на снижение производительности (TPS) или падение сервера.</p>
+                    <p><strong>3.5.</strong> Запрещено препятствовать работе Администрации и Модерации во время проведения проверок на читы или технических работ. Отказ от проверки на запрещённое ПО, выход с сервера во время проверки или очистка папок игры непосредственно перед проверкой приравниваются к признанию вины и влекут блокировку аккаунта.</p>
+
+                    <h3>4. Правила общения в чате и безопасность игроков (Физическая и цифровая защита)</h3>
+                    <p><strong>4.1.</strong> В игровом чате, голосовом чате (Simple Voice Chat), на табличках, в названиях предметов и кланов строго запрещены оскорбления игроков, угрозы расправой, травля (буллинг) и разжигание ненависти по любому признаку.</p>
+                    <p><strong>4.2.</strong> Строго запрещён доксинг, сваттинг, распространение или угроза распространения личных данных игроков и Администрации (реальных имён, адресов проживания, номеров телефонов, фотографий, IP-адресов и страниц в соцсетях). Нарушение данного пункта влечёт перманентную блокировку по IP и железу без права амнистии.</p>
+                    <p><strong>4.3.</strong> Запрещены любые призывы к насилию, причинению вреда здоровью в реальной жизни, экстремизму, употреблению запрещённых веществ, а также обсуждение политических и военных конфликтов.</p>
+                    <p><strong>4.4.</strong> Запрещены спам, флуд, капс, попрошайничество ресурсов или привилегий у Администрации, а также реклама сторонних серверов Minecraft, Discord-каналов, YouTube/TikTok ресурсов и вредоносных ссылок.</p>
+                    <p><strong>4.5.</strong> Запрещено выдавать себя за представителя Администрации, Модератора или разработчика проекта, а также вводить игроков в заблуждение от имени персонала сервера.</p>
+
+                    <h3>5. Экономика, добровольные пожертвования и возврат средств</h3>
+                    <p><strong>5.1.</strong> Все платежи, совершаемые через официальный магазин проекта, являются добровольными безвозмездными пожертвованиями на содержание оборудования, оплату хостинга, защиту от DDoS-атак и разработку обновлений.</p>
+                    <p><strong>5.2.</strong> В знак благодарности за пожертвование система автоматически начисляет игроку выбранные внутриигровые бонусы (привилегии, кейсы, валюту SyperCoins). Внутриигровые ценности не имеют реальной денежной стоимости и не подлежат обмену обратно на фиатные деньги.</p>
+                    <p><strong>5.3.</strong> С момента автоматической выдачи цифрового товара на указанный никнейм обязательства Администрации считаются выполненными в полном объёме. Возврат средств после выдачи привилегии, открытия кейса или траты валюты не осуществляется ни при каких обстоятельствах.</p>
+                    <p><strong>5.4.</strong> Попытка мошеннического отзыва платежа (чарджбэк) через банк или платёжную систему влечёт автоматическую перманентную блокировку всех связанных аккаунтов.</p>
+                    <p><strong>5.5.</strong> Строго запрещена продажа, покупка или обмен игровых аккаунтов, ресурсов, баз, валюты и привилегий за реальные деньги, криптовалюту или иные внешние ценности между игроками (RMT).</p>
+
+                    <h3>6. Полномочия и ответственность Администрации</h3>
+                    <p><strong>6.1.</strong> Администрация не несёт ответственности за временную недоступность сервера, вызванную техническими работами, сбоями на стороне дата-центров, магистральных провайдеров или DDoS-атаками.</p>
+                    <p><strong>6.2.</strong> Администрация оставляет за собой право проводить плановые и внеплановые вайпы (полную или частичную очистку игровых миров, инвентарей и внутриигровой экономики) в целях обновления контента и поддержания баланса. Приобретённые постоянные привилегии сохраняются согласно их описанию в магазине.</p>
+                    <p><strong>6.3.</strong> Администрация вправе изменять характеристики, команды и возможности донат-привилегий в целях поддержания игрового баланса на сервере.</p>
+                    <p><strong>6.4.</strong> Вся ответственность за действия несовершеннолетних пользователей при совершении платежей или использовании сервисов проекта лежит на их родителях или законных представителях.</p>
+
+                    <h3>7. Интеллектуальная собственность и сторонние сервисы</h3>
+                    <p><strong>7.1.</strong> Дизайн сайта, логотипы, фирменные сборки модификаций (SyperMods), конфигурационные файлы, плагины и тексты являются интеллектуальной собственностью проекта SYPERMINE. Копирование и распространение без согласия правообладателя запрещено.</p>
+                    <p><strong>7.2.</strong> Инструкции по установке сторонних лаунчеров и утилит на мобильные устройства (Zalith, Mono, Amethyst, SideStore, StikDebug в разделах SyperUtilities и SyperFaq) носят исключительно справочно-ознакомительный характер. Пользователь самостоятельно принимает решение об их установке на свой страх и риск.</p>
+                    <p><strong>7.3.</strong> Проект SYPERMINE не является официальным продуктом Mojang AB или Microsoft Corporation и не поддерживается ими.</p>
+
+                    <h3>8. Заключительные положения и разрешение споров</h3>
+                    <p><strong>8.1.</strong> Все претензии, апелляции по блокировкам и обращения по техническим вопросам принимаются исключительно через официальные контакты поддержки проекта, указанные на портале.</p>
+                    <p><strong>8.2.</strong> Обращаясь в поддержку, пользователь обязан соблюдать деловой и уважительный тон. Оскорбления в адрес сотрудников поддержки являются основанием для отказа в рассмотрении заявки и продления блокировки.</p>
+                    <p><strong>8.3.</strong> Признание какого-либо пункта настоящей Оферты недействительным не влечёт недействительности остальных положений документа.</p>
+                    <p><strong>8.4.</strong> Настоящая редакция Правил и Публичной оферты вступает в силу с момента публикации на сайте и действует бессрочно до публикации новой редакции.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="privacy.html" class="back-btn">🛡️ Перейти к Политике конфиденциальности</a>
+            <a href="index.html" class="back-btn">⚡ Вернуться на портал</a>
         </div>
     </main>
 
     <footer>
         © 2026 SYPERMINE NETWORK. Не связано с Mojang AB.
     </footer>
+
+    <script>
+        function toggleLegal() {
+            const btn = document.getElementById('expand-btn');
+            const box = document.getElementById('legal-collapse');
+            const txt = document.getElementById('expand-text');
+            const isOpen = box.classList.toggle('open');
+            btn.classList.toggle('active', isOpen);
+            txt.textContent = isOpen ? 'Свернуть свод правил проекта' : 'Развернуть полный свод правил проекта (1.1 — 8.4)';
+        }
+    </script>
 </body>
 </html>
