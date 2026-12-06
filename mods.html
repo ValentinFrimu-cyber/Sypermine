@@ -1,907 +1,896 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SyperMods — Сборки и каталог модов SYPERMINE</title>
-  <style>
-    :root {
-      --bg: #0b0a10;
-      --card: #14121d;
-      --card-border: #252136;
-      --text: #f3f2f8;
-      --muted: #9c97b3;
-      --accent: #a855f7;
-      --accent-pink: #ec4899;
-      --badge-bg: #1e1b2e;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 32px 32px;
-      color: var(--text);
-      line-height: 1.5;
-      padding: 20px 16px 60px;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 14px;
-      margin-bottom: 18px;
-      transition: color 0.2s;
-    }
-
-    .back-link:hover {
-      color: var(--text);
-    }
-
-    .brand-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: #c084fc;
-      background: rgba(168, 85, 247, 0.14);
-      border: 1px solid rgba(168, 85, 247, 0.3);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      font-size: clamp(28px, 5vw, 40px);
-      font-weight: 800;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 680px;
-      margin-bottom: 22px;
-    }
-
-    /* Info Box */
-    .info-box {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      background: rgba(168, 85, 247, 0.08);
-      border: 1px solid rgba(168, 85, 247, 0.28);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 34px;
-      font-size: 14px;
-    }
-
-    .info-icon {
-      font-size: 18px;
-      line-height: 1.4;
-    }
-
-    .ip-copy {
-      color: #c084fc;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 600;
-      background: rgba(168, 85, 247, 0.15);
-      padding: 2px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-      border: none;
-      font-size: 13px;
-    }
-
-    .ip-copy:hover {
-      background: rgba(168, 85, 247, 0.28);
-    }
-
-    .section-title {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(90deg, #f3f2f8, #ec4899);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Builds Grid */
-    .builds-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      margin-bottom: 44px;
-    }
-
-    .build-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .build-badge {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 12px;
-      font-weight: 600;
-      color: #d8b4fe;
-      background: #211c33;
-      border: 1px solid #322a4d;
-      padding: 4px 11px;
-      border-radius: 999px;
-    }
-
-    .build-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 14px;
-      margin-bottom: 12px;
-    }
-
-    .build-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: #ffffff;
-    }
-
-    .build-icon svg {
-      width: 24px;
-      height: 24px;
-    }
-
-    .icon-fps {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
-    }
-
-    .icon-grief {
-      background: linear-gradient(135deg, #7c3aed, #5b21b6);
-      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.28);
-    }
-
-    .icon-shaders {
-      background: linear-gradient(135deg, #ec4899, #be185d);
-      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.28);
-    }
-
-    .build-header h3 {
-      font-size: 19px;
-      font-weight: 700;
-      line-height: 1.25;
-      margin: 0;
-    }
-
-    .build-desc {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 16px;
-    }
-
-    .tags-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .mod-pill {
-      font-size: 12px;
-      color: #cbd5e1;
-      background: #1b1926;
-      border: 1px solid #2b273b;
-      padding: 4px 9px;
-      border-radius: 8px;
-    }
-
-    .btn-gradient {
-      width: 100%;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      background: linear-gradient(90deg, #9333ea, #f43f5e);
-      transition: opacity 0.2s, transform 0.15s;
-    }
-
-    .btn-gradient:hover {
-      opacity: 0.92;
-    }
-
-    .build-details {
-      display: none;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--card-border);
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .build-details.open {
-      display: block;
-    }
-
-    .build-details ul {
-      padding-left: 18px;
-      margin-top: 6px;
-    }
-
-    .build-details li {
-      margin-bottom: 4px;
-    }
-
-    /* Modrinth Catalog Controls */
-    .catalog-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .catalog-count {
-      font-size: 13px;
-      color: #d8b4fe;
-      background: #211c33;
-      border: 1px solid #322a4d;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    .controls-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .search-input {
-      flex: 1;
-      min-width: 220px;
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 11px 14px;
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--accent);
-    }
-
-    .version-select {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 11px 14px;
-      color: var(--text);
-      font-size: 14px;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .categories {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .cat-btn {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      color: var(--muted);
-      padding: 8px 14px;
-      border-radius: 11px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .cat-btn:hover {
-      color: var(--text);
-      border-color: #3f385c;
-    }
-
-    .cat-btn.active {
-      background: rgba(168, 85, 247, 0.18);
-      border-color: #a855f7;
-      color: #f3e8ff;
-    }
-
-    /* Mods Grid */
-    .mods-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
-    }
-
-    .mod-card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.2s, transform 0.15s;
-    }
-
-    .mod-card:hover {
-      border-color: #3d3559;
-      transform: translateY(-2px);
-    }
-
-    .mod-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .mod-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      object-fit: cover;
-      background: #211d30;
-      flex-shrink: 0;
-    }
-
-    .mod-title-wrap {
-      min-width: 0;
-    }
-
-    .mod-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .mod-author {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .mod-desc {
-      font-size: 13px;
-      color: #b4afc9;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .mod-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .mod-stats {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .mod-link {
-      font-size: 12px;
-      font-weight: 700;
-      color: #d8b4fe;
-      text-decoration: none;
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      padding: 6px 11px;
-      border-radius: 8px;
-      transition: background 0.2s;
-    }
-
-    .mod-link:hover {
-      background: rgba(168, 85, 247, 0.3);
-    }
-
-    .load-more-wrap {
-      text-align: center;
-      margin-top: 26px;
-    }
-
-    .btn-load-more {
-      background: #1d192b;
-      border: 1px solid #352e4f;
-      color: var(--text);
-      padding: 12px 24px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .btn-load-more:hover:not(:disabled) {
-      background: #28223b;
-    }
-
-    .btn-load-more:disabled {
-      opacity: 0.5;
-      cursor: default;
-    }
-
-    .status-msg {
-      text-align: center;
-      color: var(--muted);
-      padding: 28px 12px;
-      font-size: 14px;
-      grid-column: 1 / -1;
-    }
-
-    footer {
-      margin-top: 48px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      border-top: 1px solid var(--card-border);
-      padding-top: 20px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #221d33;
-      border: 1px solid #a855f7;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s;
-      z-index: 100;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SyperMods — Сборки и каталог модов SYPERMINE</title>
+<style>
+  :root {
+    --bg: #0b0b12;
+    --bg-grid: rgba(255, 255, 255, 0.025);
+    --card: #13131f;
+    --card-hover: #181827;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f4f4f8;
+    --muted: #9ca3af;
+    --accent-purple: #8b5cf6;
+    --accent-pink: #ec4899;
+    --accent-blue: #38bdf8;
+    --accent-amber: #f59e0b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 18px;
+  }
+
+  /* Top nav */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .back-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .brand-badge {
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Hero */
+  .hero {
+    margin-bottom: 36px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 720px;
+    margin-bottom: 20px;
+  }
+
+  .notice-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.28);
+    border-left: 4px solid #a855f7;
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: 14.5px;
+    color: #e5e7eb;
+  }
+
+  .notice-icon {
+    font-size: 20px;
+    line-height: 1.3;
+  }
+
+  .ip-chip {
+    display: inline-block;
+    background: rgba(168, 85, 247, 0.2);
+    color: #d8b4fe;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    transition: 0.2s;
+  }
+
+  .ip-chip:hover {
+    background: rgba(168, 85, 247, 0.35);
+    color: #fff;
+  }
+
+  /* Section titles */
+  .section-title {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title span.grad {
+    background: linear-gradient(90deg, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Builds Grid */
+  .builds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 20px;
+    margin-bottom: 48px;
+  }
+
+  .build-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .build-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .build-pill {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 600;
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.14);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  /* Header with square rounded icon on the left */
+  .build-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .build-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ffffff;
+  }
+
+  .build-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .icon-fps {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28);
+  }
+
+  .icon-grief {
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
+  }
+
+  .icon-shaders {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.28);
+  }
+
+  .build-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .build-desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+    flex-grow: 1;
+  }
+
+  .mod-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .mod-tag {
+    font-size: 12px;
+    color: #d1d5db;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .build-btn {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(90deg, #9333ea, #f43f5e);
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .build-btn:hover {
+    opacity: 0.92;
+  }
+
+  .build-details {
+    display: none;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: #d1d5db;
+  }
+
+  .build-details.open {
+    display: block;
+  }
+
+  .build-details ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .build-details li::before {
+    content: "• ";
+    color: #a855f7;
+    font-weight: bold;
+  }
+
+  /* Modrinth Catalog Controls */
+  .catalog-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .total-counter {
+    font-size: 14px;
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .search-input {
+    flex: 1 1 260px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 16px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: #a855f7;
+  }
+
+  .version-select {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .categories-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .cat-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: #d1d5db;
+    padding: 8px 14px;
+    border-radius: 11px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .cat-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+  }
+
+  .cat-btn.active {
+    background: linear-gradient(90deg, rgba(147, 51, 234, 0.28), rgba(236, 72, 153, 0.28));
+    border-color: #a855f7;
+    color: #fff;
+  }
+
+  /* Mods Grid */
+  .mods-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .mod-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.18s, border-color 0.18s;
+  }
+
+  .mod-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(168, 85, 247, 0.4);
+  }
+
+  .mod-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .mod-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 11px;
+    object-fit: cover;
+    background: #1f1f2e;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+
+  .mod-meta {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .mod-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mod-author {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .mod-summary {
+    font-size: 13.5px;
+    color: #cbd5e1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-grow: 1;
+  }
+
+  .mod-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .mod-dl-link {
+    color: #c084fc;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: rgba(168, 85, 247, 0.14);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    transition: 0.2s;
+  }
+
+  .mod-dl-link:hover {
+    background: rgba(168, 85, 247, 0.28);
+    color: #fff;
+  }
+
+  .load-more-wrap {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .load-more-btn {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .load-more-btn:hover:not(:disabled) {
+    background: rgba(168, 85, 247, 0.22);
+    border-color: #a855f7;
+  }
+
+  .load-more-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  .status-msg {
+    text-align: center;
+    color: var(--muted);
+    padding: 32px 12px;
+    grid-column: 1 / -1;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #1e1b2e;
+    color: #fff;
+    border: 1px solid #a855f7;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.25s;
+    z-index: 100;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <a href="#" class="back-link">← На портал</a>
-    <div><span class="brand-tag">SYPERMODS</span></div>
-    <h1>Сборки и каталог модов</h1>
-    <p class="subtitle">
-      Готовые сборки для максимального FPS, красивой графики и комфортного грифа, а также живой каталог из тысяч проверенных модов Modrinth на Fabric 1.21.1 — 1.21.4.
-    </p>
 
-    <div class="info-box">
-      <div class="info-icon">💡</div>
+<div class="container">
+  <header class="topbar">
+    <a href="https://valentinfrimu-cyber.github.io/Sypermine/index.html" class="back-link">← На портал</a>
+    <div class="brand-badge">SYPERMODS</div>
+  </header>
+
+  <section class="hero">
+    <h1>Сборки и каталог модов</h1>
+    <p>Официальные сборки проекта и живой каталог из тысяч проверенных модов с Modrinth для максимального FPS, красивой графики и комфортного грифа на 1.21.1 — 1.21.4.</p>
+
+    <div class="notice-box">
+      <div class="notice-icon">💡</div>
       <div>
         <strong>Сборка ставится по желанию:</strong> на сервер
-        <button class="ip-copy" onclick="copyIP()" title="Нажмите, чтобы скопировать">sypermine.exaroton.me:56005</button>
+        <span class="ip-chip" onclick="copyIP()" title="Нажмите, чтобы скопировать IP">sypermine.exaroton.me:56005</span>
         можно зайти и с полностью чистого Minecraft без единого мода.
       </div>
     </div>
+  </section>
 
-    <!-- Готовые сборки проекта -->
-    <h2 class="section-title">🚀 Готовые сборки проекта</h2>
-    <div class="builds-grid">
-      <!-- Сборка 1 -->
-      <div class="build-card">
-        <div>
-          <span class="build-badge">Максимум FPS • Fabric 1.21.1</span>
-          <div class="build-header">
-            <div class="build-icon icon-fps">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-            </div>
-            <h3>Sypermine FPS &amp; Vulkan</h3>
-          </div>
-          <p class="build-desc">
-            Максимально легкая сборка для слабых ПК и телефонов (Zalith / Amethyst). Убирает лаги частиц, ускоряет рендер и повышает FPS в 3–4 раза.
-          </p>
-          <div class="tags-list">
-            <span class="mod-pill">Sodium</span>
-            <span class="mod-pill">Lithium</span>
-            <span class="mod-pill">VulkanMod</span>
-            <span class="mod-pill">FerriteCore</span>
-            <span class="mod-pill">NoFog</span>
-          </div>
+  <!-- Готовые сборки -->
+  <h2 class="section-title">🚀 <span class="grad">Готовые сборки проекта</span></h2>
+
+  <section class="builds-grid">
+    <!-- Сборка 1 -->
+    <article class="build-card">
+      <span class="build-pill">Максимум FPS • Fabric 1.21.1</span>
+      <div class="build-header">
+        <div class="build-icon icon-fps">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
         </div>
-        <div>
-          <button class="btn-gradient" onclick="toggleDetails('b1', this)">Посмотреть состав сборки ↓</button>
-          <div id="b1" class="build-details">
-            <strong>Полный состав (8 модов):</strong>
-            <ul>
-              <li>Fabric API — базовая библиотека модов</li>
-              <li>Sodium — полная переработка движка рендеринга</li>
-              <li>Lithium — оптимизация физики, тиков и ИИ мобов</li>
-              <li>VulkanMod — перевод графики на API Vulkan</li>
-              <li>FerriteCore — снижение потребления оперативной памяти</li>
-              <li>Entity Culling — скрытие невидимых за стенами сущностей</li>
-              <li>ImmediatelyFast — ускорение отрисовки интерфейса и текста</li>
-              <li>NoFog — отключение густого тумана</li>
-            </ul>
-          </div>
-        </div>
+        <h3>Sypermine FPS &amp; Vulkan</h3>
       </div>
-
-      <!-- Сборка 2 -->
-      <div class="build-card">
-        <div>
-          <span class="build-badge">Оптимальный выбор • Fabric 1.21.1</span>
-          <div class="build-header">
-            <div class="build-icon icon-grief">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <h3>Sypermine Grief Comfort</h3>
-          </div>
-          <p class="build-desc">
-            Лучший набор для гриферского выживания: голосовой чат, мини-карта, индикатор прочности брони и просмотр крафтов прямо в инвентаре.
-          </p>
-          <div class="tags-list">
-            <span class="mod-pill">Simple Voice Chat</span>
-            <span class="mod-pill">Xaero's Minimap</span>
-            <span class="mod-pill">ArmorHUD</span>
-            <span class="mod-pill">EMI</span>
-            <span class="mod-pill">AppleSkin</span>
-          </div>
-        </div>
-        <div>
-          <button class="btn-gradient" onclick="toggleDetails('b2', this)">Посмотреть состав сборки ↓</button>
-          <div id="b2" class="build-details">
-            <strong>Полный состав (9 модов):</strong>
-            <ul>
-              <li>Sodium + Lithium — стабильный FPS в замесах</li>
-              <li>Simple Voice Chat — голосовой чат поблизости на сервере</li>
-              <li>Xaero's Minimap &amp; World Map — удобная карта и метки баз</li>
-              <li>Uk's ArmorHUD — прочность брони и тотемов на экране</li>
-              <li>EMI — удобный просмотр всех рецептов крафта</li>
-              <li>AppleSkin — отображение сытости от еды</li>
-              <li>Mouse Tweaks — быстрая сортировка вещей в сундуках</li>
-              <li>Gamma Utils — встроенная яркость в шахтах</li>
-            </ul>
-          </div>
-        </div>
+      <p class="build-desc">Максимально лёгкая сборка для слабых ПК и телефонов (Zalith / Amethyst). Убирает лаги частиц, ускоряет рендер и повышает FPS в 3–4 раза.</p>
+      <div class="mod-tags">
+        <span class="mod-tag">Sodium</span>
+        <span class="mod-tag">Lithium</span>
+        <span class="mod-tag">VulkanMod</span>
+        <span class="mod-tag">FerriteCore</span>
+        <span class="mod-tag">NoFog</span>
       </div>
+      <button class="build-btn" onclick="toggleDetails('details-fps', this)">Посмотреть состав сборки ↓</button>
+      <div class="build-details" id="details-fps">
+        <ul>
+          <li><strong>Sodium &amp; VulkanMod</strong> — замена рендера для максимального прироста кадров.</li>
+          <li><strong>Lithium</strong> — оптимизация физики, тиков и ИИ мобов.</li>
+          <li><strong>FerriteCore &amp; ModernFix</strong> — снижение потребления оперативной памяти.</li>
+          <li><strong>EntityCulling &amp; NoFog</strong> — отсечение невидимых объектов и тумана.</li>
+        </ul>
+      </div>
+    </article>
 
-      <!-- Сборка 3 -->
-      <div class="build-card">
-        <div>
-          <span class="build-badge">Ультра-графика • Fabric 1.21.1</span>
-          <div class="build-header">
-            <div class="build-icon icon-shaders">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path>
-              </svg>
-            </div>
-            <h3>Sypermine Ultra Shaders</h3>
-          </div>
-          <p class="build-desc">
-            Сборка для красивой картинки: поддержка шейдеров Iris, 3D-скины, плавные анимации персонажа, динамическое освещение и прорисовка горизонтов.
-          </p>
-          <div class="tags-list">
-            <span class="mod-pill">Iris Shaders</span>
-            <span class="mod-pill">Distant Horizons</span>
-            <span class="mod-pill">3D Skin Layers</span>
-            <span class="mod-pill">LambDynamicLights</span>
-          </div>
+    <!-- Сборка 2 -->
+    <article class="build-card">
+      <span class="build-pill">Оптимальный выбор • Fabric 1.21.1</span>
+      <div class="build-header">
+        <div class="build-icon icon-grief">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
         </div>
-        <div>
-          <button class="btn-gradient" onclick="toggleDetails('b3', this)">Посмотреть состав сборки ↓</button>
-          <div id="b3" class="build-details">
-            <strong>Полный состав (8 модов):</strong>
-            <ul>
-              <li>Sodium + Iris Shaders — запуск шейдеров без потери FPS</li>
-              <li>Distant Horizons — сверхдальняя прорисовка чанков</li>
-              <li>3D Skin Layers — объемные детали скина игрока</li>
-              <li>Fresh Animations — живые анимации мобов</li>
-              <li>LambDynamicLights — факел светит прямо в руке</li>
-              <li>Sound Physics Remastered — реалистичное эхо в пещерах</li>
-              <li>Falling Leaves — падающая листва с деревьев</li>
-            </ul>
-          </div>
+        <h3>Sypermine Grief Comfort</h3>
+      </div>
+      <p class="build-desc">Лучший набор для гриферского выживания: голосовой чат, мини-карта, индикатор прочности брони и просмотр крафтов прямо в инвентаре.</p>
+      <div class="mod-tags">
+        <span class="mod-tag">Simple Voice Chat</span>
+        <span class="mod-tag">Xaero's Minimap</span>
+        <span class="mod-tag">ArmorHUD</span>
+        <span class="mod-tag">EMI</span>
+        <span class="mod-tag">AppleSkin</span>
+      </div>
+      <button class="build-btn" onclick="toggleDetails('details-grief', this)">Посмотреть состав сборки ↓</button>
+      <div class="build-details" id="details-grief">
+        <ul>
+          <li><strong>Simple Voice Chat</strong> — общение с игроками рядом по микрофону.</li>
+          <li><strong>Xaero's Minimap &amp; World Map</strong> — удобная карта и метки баз.</li>
+          <li><strong>EMI &amp; AppleSkin</strong> — рецепты крафтов и отображение насыщения еды.</li>
+          <li><strong>ArmorHUD &amp; Status Effect Bars</strong> — контроль прочности брони в PvP.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- Сборка 3 -->
+    <article class="build-card">
+      <span class="build-pill">Ультра-графика • Fabric 1.21.1</span>
+      <div class="build-header">
+        <div class="build-icon icon-shaders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path>
+          </svg>
         </div>
+        <h3>Sypermine Ultra Shaders</h3>
       </div>
-    </div>
-
-    <!-- Каталог модов Modrinth -->
-    <div class="catalog-header">
-      <h2 class="section-title" style="margin-bottom:0;">📦 Каталог модов Modrinth</h2>
-      <span id="totalCounter" class="catalog-count">Загрузка базы Modrinth...</span>
-    </div>
-
-    <div class="controls-bar">
-      <div class="search-row">
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="Поиск среди 10 000+ модов (например: Sodium, Minimap, Shaders, PvP)..."
-        />
-        <select id="versionSelect" class="version-select">
-          <option value="all">Все версии 1.21.1 – 1.21.4</option>
-          <option value="1.21.1">Fabric 1.21.1</option>
-          <option value="1.21.2">Fabric 1.21.2</option>
-          <option value="1.21.3">Fabric 1.21.3</option>
-          <option value="1.21.4">Fabric 1.21.4</option>
-        </select>
+      <p class="build-desc">Сборка для красивой картинки: поддержка шейдеров Iris, 3D-скины, плавные анимации персонажа, динамическое освещение и прорисовка горизонтов.</p>
+      <div class="mod-tags">
+        <span class="mod-tag">Iris Shaders</span>
+        <span class="mod-tag">Distant Horizons</span>
+        <span class="mod-tag">3D Skin Layers</span>
+        <span class="mod-tag">LambDynamicLights</span>
       </div>
-
-      <div class="categories" id="categoryButtons">
-        <button class="cat-btn active" data-cat="all">Все моды</button>
-        <button class="cat-btn" data-cat="optimization">⚡ FPS и Оптимизация</button>
-        <button class="cat-btn" data-cat="combat">⚔ Гриф и PvP</button>
-        <button class="cat-btn" data-cat="visuals">✨ Графика и Шейдеры</button>
-        <button class="cat-btn" data-cat="utility">🛠 Удобство и Карта</button>
-        <button class="cat-btn" data-cat="worldgen">🌍 Мир и Генерация</button>
-        <button class="cat-btn" data-cat="magic">🔮 Магия и RPG</button>
+      <button class="build-btn" onclick="toggleDetails('details-shaders', this)">Посмотреть состав сборки ↓</button>
+      <div class="build-details" id="details-shaders">
+        <ul>
+          <li><strong>Iris Shaders</strong> — запуск современных шейдеров вместе с Sodium.</li>
+          <li><strong>Distant Horizons</strong> — сверхдальняя прорисовка ландшафта без потери FPS.</li>
+          <li><strong>3D Skin Layers &amp; Not Enough Animations</strong> — объёмные скины и живые анимации.</li>
+          <li><strong>LambDynamicLights</strong> — свет от факелов и предметов в руке.</li>
+        </ul>
       </div>
-    </div>
+    </article>
+  </section>
 
-    <div id="modsGrid" class="mods-grid">
-      <div class="status-msg">Подключаемся к Modrinth API...</div>
-    </div>
-
-    <div class="load-more-wrap">
-      <button id="loadMoreBtn" class="btn-load-more" onclick="loadMoreMods()">Загрузить ещё моды ↓</button>
-    </div>
-
-    <footer>
-      © 2026 SYPERMINE NETWORK • Раздел SyperMods • Каталог синхронизирован с Modrinth API
-    </footer>
+  <!-- Каталог Modrinth -->
+  <div class="catalog-header">
+    <h2 class="section-title" style="margin-bottom:0;">📦 <span class="grad">Каталог модов Modrinth</span></h2>
+    <div class="total-counter" id="totalCounter">Найдено модов: загрузка...</div>
   </div>
 
-  <div id="toast" class="toast">IP sypermine.exaroton.me:56005 скопирован!</div>
+  <div class="controls-bar">
+    <input type="text" id="searchInput" class="search-input" placeholder="Поиск среди тысяч модов (например: Sodium, Minimap, Shaders, Voice)...">
+    <select id="versionSelect" class="version-select" title="Версия Minecraft">
+      <option value="all">Все версии 1.21.1 – 1.21.4</option>
+      <option value="1.21.1">Minecraft 1.21.1</option>
+      <option value="1.21.2">Minecraft 1.21.2</option>
+      <option value="1.21.3">Minecraft 1.21.3</option>
+      <option value="1.21.4">Minecraft 1.21.4</option>
+    </select>
+  </div>
 
-  <script>
-    const API_BASE = "https://api.modrinth.com/v2/search";
-    const PAGE_SIZE = 24;
+  <div class="categories-bar" id="categoriesBar">
+    <button class="cat-btn active" data-cat="all">Все моды</button>
+    <button class="cat-btn" data-cat="optimization">⚡ FPS и Оптимизация</button>
+    <button class="cat-btn" data-cat="equipment">⚔ Гриф и PvP</button>
+    <button class="cat-btn" data-cat="cursed">✨ Графика и Шейдеры</button>
+    <button class="cat-btn" data-cat="utility">🛠 Удобство и Карта</button>
+    <button class="cat-btn" data-cat="worldgen">🌍 Мир и Генерация</button>
+    <button class="cat-btn" data-cat="magic">🔮 Магия и RPG</button>
+  </div>
 
-    let currentCategory = "all";
-    let currentVersion = "all";
-    let currentQuery = "";
-    let currentOffset = 0;
-    let totalHits = 0;
-    let isLoading = false;
-    let searchTimeout = null;
+  <div class="mods-grid" id="modsGrid">
+    <div class="status-msg">Загружаем каталог модов с Modrinth...</div>
+  </div>
 
-    const categoryMap = {
-      all: null,
-      optimization: ["categories:optimization"],
-      combat: ["categories:equipment", "categories:adventure"],
-      visuals: ["categories:cursed", "categories:decoration", "categories:shaders"],
-      utility: ["categories:utility", "categories:storage", "categories:management"],
-      worldgen: ["categories:worldgen"],
-      magic: ["categories:magic"]
-    };
+  <div class="load-more-wrap">
+    <button class="load-more-btn" id="loadMoreBtn" onclick="loadMoreMods()">Загрузить ещё моды ↓</button>
+  </div>
 
-    function copyIP() {
-      navigator.clipboard.writeText("sypermine.exaroton.me:56005").catch(() => {});
-      const toast = document.getElementById("toast");
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2500);
+  <footer>
+    © 2026 SYPERMINE NETWORK • Раздел SyperMods • Данные каталога: Modrinth API
+  </footer>
+</div>
+
+<div class="toast" id="toast">IP sypermine.exaroton.me:56005 скопирован!</div>
+
+<script>
+  function copyIP() {
+    navigator.clipboard.writeText('sypermine.exaroton.me:56005').catch(() => {});
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  function toggleDetails(id, btn) {
+    const el = document.getElementById(id);
+    const isOpen = el.classList.toggle('open');
+    btn.textContent = isOpen ? 'Скрыть состав сборки ↑' : 'Посмотреть состав сборки ↓';
+  }
+
+  // Modrinth API Integration
+  const modsGrid = document.getElementById('modsGrid');
+  const totalCounter = document.getElementById('totalCounter');
+  const loadMoreBtn = document.getElementById('loadMoreBtn');
+  const searchInput = document.getElementById('searchInput');
+  const versionSelect = document.getElementById('versionSelect');
+  const catButtons = document.querySelectorAll('.cat-btn');
+
+  let currentCategory = 'all';
+  let currentVersion = 'all';
+  let currentQuery = '';
+  let offset = 0;
+  const limit = 24;
+  let totalHits = 0;
+  let isLoading = false;
+  let searchTimer = null;
+
+  function formatDownloads(num) {
+    if (num >= 1_000_000) return (num / 1_000_000).toFixed(1) + 'M';
+    if (num >= 1_000) return (num / 1_000).toFixed(1) + 'K';
+    return num.toString();
+  }
+
+  function buildFacets() {
+    const facets = [
+      ['project_type:mod'],
+      ['categories:fabric']
+    ];
+
+    if (currentVersion === 'all') {
+      facets.push([
+        'versions:1.21.1',
+        'versions:1.21.2',
+        'versions:1.21.3',
+        'versions:1.21.4'
+      ]);
+    } else {
+      facets.push([`versions:${currentVersion}`]);
     }
 
-    function toggleDetails(id, btn) {
-      const el = document.getElementById(id);
-      const isOpen = el.classList.toggle("open");
-      btn.textContent = isOpen ? "Скрыть состав сборки ↑" : "Посмотреть состав сборки ↓";
-    }
-
-    function formatDownloads(num) {
-      if (num >= 1_000_000) return (num / 1_000_000).toFixed(1) + "M скачиваний";
-      if (num >= 1_000) return Math.round(num / 1_000) + "K скачиваний";
-      return num + " скачиваний";
-    }
-
-    function buildFacets() {
-      const facets = [
-        ["project_type:mod"],
-        ["categories:fabric"]
-      ];
-
-      if (currentVersion === "all") {
-        facets.push([
-          "versions:1.21.1",
-          "versions:1.21.2",
-          "versions:1.21.3",
-          "versions:1.21.4"
-        ]);
+    if (currentCategory !== 'all') {
+      if (currentCategory === 'cursed') {
+        facets.push(['categories:decoration', 'categories:adventure', 'categories:client']);
       } else {
-        facets.push([`versions:${currentVersion}`]);
+        facets.push([`categories:${currentCategory}`]);
       }
-
-      if (categoryMap[currentCategory]) {
-        facets.push(categoryMap[currentCategory]);
-      }
-
-      return JSON.stringify(facets);
     }
 
-    async function fetchMods(reset = false) {
-      if (isLoading) return;
-      isLoading = true;
+    return JSON.stringify(facets);
+  }
 
-      const grid = document.getElementById("modsGrid");
-      const loadMoreBtn = document.getElementById("loadMoreBtn");
-      const counter = document.getElementById("totalCounter");
+  async function fetchMods(reset = false) {
+    if (isLoading) return;
+    isLoading = true;
+
+    if (reset) {
+      offset = 0;
+      modsGrid.innerHTML = '<div class="status-msg">Загружаем моды с Modrinth...</div>';
+      loadMoreBtn.disabled = true;
+    } else {
+      loadMoreBtn.textContent = 'Загрузка...';
+      loadMoreBtn.disabled = true;
+    }
+
+    const params = new URLSearchParams({
+      limit: limit.toString(),
+      offset: offset.toString(),
+      index: 'downloads',
+      facets: buildFacets()
+    });
+
+    if (currentQuery.trim() !== '') {
+      params.set('query', currentQuery.trim());
+    }
+
+    try {
+      const response = await fetch(`https://api.modrinth.com/v2/search?${params.toString()}`);
+      if (!response.ok) throw new Error('Ошибка сети');
+      const data = await response.json();
+
+      totalHits = data.total_hits || 0;
+      totalCounter.textContent = `Найдено модов: ${totalHits.toLocaleString('ru-RU')}`;
 
       if (reset) {
-        currentOffset = 0;
-        grid.innerHTML = '<div class="status-msg">Загружаем моды с Modrinth...</div>';
+        modsGrid.innerHTML = '';
       }
 
-      loadMoreBtn.disabled = true;
-      loadMoreBtn.textContent = "Загрузка...";
-
-      const params = new URLSearchParams({
-        limit: PAGE_SIZE,
-        offset: currentOffset,
-        index: currentQuery ? "relevance" : "downloads",
-        facets: buildFacets()
-      });
-
-      if (currentQuery.trim()) {
-        params.set("query", currentQuery.trim());
-      }
-
-      try {
-        const res = await fetch(`${API_BASE}?${params.toString()}`);
-        if (!res.ok) throw new Error("Ошибка сети Modrinth");
-        const data = await res.json();
-
-        totalHits = data.total_hits || 0;
-        counter.textContent = `Найдено: ${totalHits.toLocaleString("ru-RU")} модов`;
-
+      if (!data.hits || data.hits.length === 0) {
         if (reset) {
-          grid.innerHTML = "";
+          modsGrid.innerHTML = '<div class="status-msg">По вашему запросу моды не найдены. Попробуйте изменить фильтры.</div>';
         }
-
-        if (!data.hits || data.hits.length === 0) {
-          if (reset) {
-            grid.innerHTML = '<div class="status-msg">По вашему запросу моды не найдены. Попробуйте изменить фильтр.</div>';
-          }
-          loadMoreBtn.style.display = "none";
-          isLoading = false;
-          return;
-        }
-
-        const fallbackIcon = "data:image/svg+xml;utf8," + encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>'
-        );
-
-        data.hits.forEach(mod => {
-          const card = document.createElement("div");
-          card.className = "mod-card";
-
-          const iconUrl = mod.icon_url || fallbackIcon;
-          const modUrl = `https://modrinth.com/mod/${mod.slug}`;
-
-          card.innerHTML = `
-            <div>
-              <div class="mod-top">
-                <img class="mod-icon" src="${iconUrl}" alt="${mod.title}" loading="lazy" onerror="this.src='${fallbackIcon}'" />
-                <div class="mod-title-wrap">
-                  <div class="mod-title" title="${mod.title}">${mod.title}</div>
-                  <div class="mod-author">by ${mod.author || "Modrinth"}</div>
-                </div>
-              </div>
-              <p class="mod-desc" style="margin-top:10px;">${mod.description || "Описание отсутствует."}</p>
-            </div>
-            <div class="mod-footer">
-              <span class="mod-stats">⬇ ${formatDownloads(mod.downloads || 0)}</span>
-              <a class="mod-link" href="${modUrl}" target="_blank" rel="noopener">Скачать ↗</a>
-            </div>
-          `;
-          grid.appendChild(card);
-        });
-
-        currentOffset += data.hits.length;
-
-        if (currentOffset >= totalHits) {
-          loadMoreBtn.style.display = "none";
-        } else {
-          loadMoreBtn.style.display = "inline-block";
+        loadMoreBtn.style.display = 'none';
+      } else {
+        renderMods(data.hits);
+        offset += data.hits.length;
+        if (offset < totalHits) {
+          loadMoreBtn.style.display = 'inline-block';
+          loadMoreBtn.textContent = `Загрузить ещё моды (${offset} из ${totalHits.toLocaleString('ru-RU')}) ↓`;
           loadMoreBtn.disabled = false;
-          loadMoreBtn.textContent = `Загрузить ещё (показано ${currentOffset} из ${totalHits.toLocaleString("ru-RU")}) ↓`;
+        } else {
+          loadMoreBtn.style.display = 'none';
         }
-      } catch (err) {
-        if (reset) {
-          grid.innerHTML = '<div class="status-msg">Не удалось загрузить список модов с Modrinth. Проверьте подключение к интернету.</div>';
-        }
-        loadMoreBtn.disabled = false;
-        loadMoreBtn.textContent = "Повторить загрузку";
-      } finally {
-        isLoading = false;
       }
+    } catch (err) {
+      if (reset) {
+        modsGrid.innerHTML = '<div class="status-msg">Не удалось загрузить данные с Modrinth. Проверьте подключение к интернету.</div>';
+      }
+      loadMoreBtn.textContent = 'Повторить загрузку';
+      loadMoreBtn.disabled = false;
+    } finally {
+      isLoading = false;
     }
+  }
 
-    // Обработчики категорий
-    document.getElementById("categoryButtons").addEventListener("click", (e) => {
-      const btn = e.target.closest(".cat-btn");
-      if (!btn) return;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+  function renderMods(hits) {
+    const fragment = document.createDocumentFragment();
+    hits.forEach(mod => {
+      const card = document.createElement('article');
+      card.className = 'mod-card';
+
+      const iconUrl = mod.icon_url || 'https://cdn.modrinth.com/assets/unknown_server.png';
+      const modUrl = `https://modrinth.com/mod/${mod.slug}`;
+
+      card.innerHTML = `
+        <div class="mod-top">
+          <img class="mod-logo" src="${iconUrl}" alt="${mod.title}" loading="lazy">
+          <div class="mod-meta">
+            <div class="mod-title" title="${mod.title}">${mod.title}</div>
+            <div class="mod-author">Автор: ${mod.author}</div>
+          </div>
+        </div>
+        <p class="mod-summary">${mod.description || 'Описание отсутствует.'}</p>
+        <div class="mod-footer">
+          <span>⬇ ${formatDownloads(mod.downloads)} скачиваний</span>
+          <a href="${modUrl}" target="_blank" rel="noopener noreferrer" class="mod-dl-link">Скачать ↗</a>
+        </div>
+      `;
+      fragment.appendChild(card);
+    });
+    modsGrid.appendChild(fragment);
+  }
+
+  function loadMoreMods() {
+    fetchMods(false);
+  }
+
+  catButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      catButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
       currentCategory = btn.dataset.cat;
       fetchMods(true);
     });
+  });
 
-    // Обработчик версии
-    document.getElementById("versionSelect").addEventListener("change", (e) => {
-      currentVersion = e.target.value;
-      fetchMods(true);
-    });
-
-    // Обработчик поиска с задержкой
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      clearTimeout(searchTimeout);
-      searchTimeout = setTimeout(() => {
-        currentQuery = e.target.value;
-        fetchMods(true);
-      }, 400);
-    });
-
-    function loadMoreMods() {
-      fetchMods(false);
-    }
-
-    // Первый запуск при открытии страницы
+  versionSelect.addEventListener('change', (e) => {
+    currentVersion = e.target.value;
     fetchMods(true);
-  </script>
+  });
+
+  searchInput.addEventListener('input', (e) => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      currentQuery = e.target.value;
+      fetchMods(true);
+    }, 350);
+  });
+
+  // Initial load
+  fetchMods(true);
+</script>
 </body>
 </html>
