@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности — SYPERMINE</title>
+    <style>
+        :root {
+            --bg: #08070d;
+            --card: rgba(18, 15, 28, 0.88);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: rgba(168, 85, 247, 0.25);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .shader-wallpaper {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background: 
+                radial-gradient(circle at 50% 10%, rgba(236, 72, 153, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 20% 45%, rgba(147, 51, 234, 0.22) 0%, transparent 55%),
+                radial-gradient(circle at 80% 75%, rgba(239, 68, 68, 0.18) 0%, transparent 50%),
+                linear-gradient(180deg, #0d0818 0%, #140b24 45%, #08070d 100%);
+        }
+        .minecraft-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image: 
+                linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+        }
+        header {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand-tag {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(24, 18, 40, 0.92);
+            border: 1px solid rgba(236, 72, 153, 0.45);
+            color: #f8fafc;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .back-btn:hover {
+            border-color: #ec4899;
+            background: rgba(168, 85, 247, 0.2);
+            transform: translateY(-1px);
+        }
+        main {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 16px 20px 40px;
+        }
+        .hero-box {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .subtitle-top {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #d8b4fe;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: clamp(32px, 6vw, 52px);
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #f3e8ff, #f472b6, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 14px;
+        }
+        .hero-desc {
+            max-width: 660px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .meta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 6px 14px;
+            border-radius: 99px;
+            background: rgba(168, 85, 247, 0.14);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            font-size: 12px;
+            font-weight: 700;
+            color: #e9d5ff;
+        }
+        .doc-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .doc-card {
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px 26px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .doc-card:hover {
+            border-color: rgba(236, 72, 153, 0.5);
+        }
+        .doc-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .icon-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(168, 85, 247, 0.18);
+            border: 1px solid rgba(236, 72, 153, 0.4);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .doc-card h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #f8fafc;
+        }
+        .doc-card p {
+            color: var(--muted);
+            font-size: 14.5px;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+        .doc-card p:last-child {
+            margin-bottom: 0;
+        }
+        .doc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: 8px;
+        }
+        .doc-list li {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.55;
+            padding-left: 22px;
+            position: relative;
+        }
+        .doc-list li::before {
+            content: "⚡";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 12px;
+        }
+        .highlight-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 13px;
+            background: rgba(236, 72, 153, 0.1);
+            border: 1px solid rgba(236, 72, 153, 0.35);
+            color: #fce7f3;
+            font-size: 13.5px;
+            line-height: 1.55;
+        }
+        .nav-bottom {
+            margin-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        footer {
+            text-align: center;
+            padding: 24px 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="shader-wallpaper"></div>
+    <div class="minecraft-grid"></div>
+
+    <header>
+        <div class="brand-tag">🛡️ <span>SYPERMINE LEGAL</span></div>
+        <a href="index.html" class="back-btn">← На портал</a>
+    </header>
+
+    <main>
+        <div class="hero-box">
+            <div class="subtitle-top">Безопасность и конфиденциальность</div>
+            <h1>Политика конфиденциальности</h1>
+            <p class="hero-desc">
+                Настоящий документ определяет порядок сбора, хранения, защиты и использования технической и игровой информации пользователей экосистемы SYPERMINE NETWORK (сайт, игровой сервер mc.sypermine.qd.je, личный кабинет SyperHub и сопутствующие сервисы).
+            </p>
+            <div class="meta-pill">📅 Актуальная редакция: 2026 год • Версия 1.21.1+</div>
+        </div>
+
+        <div class="doc-grid">
+            <section class="doc-card">
+                <div class="doc-card-header">
+                    <div class="icon-badge">📋</div>
+                    <h2>1. Какие данные мы обрабатываем</h2>
+                </div>
+                <p>
+                    Администрация проекта SYPERMINE придерживается принципа минимизации данных. Для работы игровых серверов и сервисов сайта обрабатываются исключительно необходимые сведения:
+                </p>
+                <ul class="doc-list">
+                    <li><strong>Игровые данные:</strong> игровой никнейм, UUID профиля Minecraft, внутриигровой прогресс, уровень аккаунта SyperHub, баланс SyperCoins и история активации промокодов.</li>
+                    <li><strong>Технические сведения:</strong> IP-адрес подключения, версия игрового клиента, тип устройства и базовые журналы безопасности для защиты от DDoS-атак и обхода блокировок.</li>
+                    <li><strong>Данные авторизации:</strong> зашифрованный хэш пароля личного кабинета и параметры двухфакторной аутентификации (2FA).</li>
+                    <li><strong>Платёжные идентификаторы:</strong> номер транзакции и выбранная привилегия при оформлении автодоната через официальный магазин (данные банковских карт сайтом не собираются и не хранятся).</li>
+                </ul>
+            </section>
+
+            <section class="doc-card">
+                <div class="doc-card-header">
+                    <div class="icon-badge">⚙️</div>
+                    <h2>2. Цели сбора и использования информации</h2>
+                </div>
+                <p>
+                    Полученные технические и игровые данные используются исключительно для обеспечения стабильной работы проекта:
+                </p>
+                <ul class="doc-list">
+                    <li>Идентификация игрока на сервере <strong>mc.sypermine.qd.je</strong> и синхронизация прогресса с личным кабинетом SyperHub.</li>
+                    <li>Автоматическая выдача приобретённых привилегий, кейсов и игровых бонусов.</li>
+                    <li>Выявление и пресечение нарушений правил проекта (читерство, взломы, мошенничество, мультиаккаунты для обхода бана).</li>
+                    <li>Обработка обращений в службу поддержки и восстановление доступа к игровому аккаунту.</li>
+                </ul>
+            </section>
+
+            <section class="doc-card">
+                <div class="doc-card-header">
+                    <div class="icon-badge">🔐</div>
+                    <h2>3. Защита аккаунтов и хранение данных</h2>
+                </div>
+                <p>
+                    Мы применяем современные методы криптографического хэширования паролей и изоляции баз данных, чтобы исключить несанкционированный доступ третьих лиц.
+                </p>
+                <div class="highlight-box">
+                    <strong>🛡️ Рекомендация безопасности:</strong> никогда не используйте на сервере SYPERMINE пароли от вашей почты, ВКонтакте, Telegram или банковских приложений. Обязательно подключите двухфакторную защиту (2FA) в разделе <strong>SyperHub</strong> и скачивайте моды только с проверенных площадок (Modrinth или раздел <strong>SyperMods</strong>).
+                </div>
+            </section>
+
+            <section class="doc-card">
+                <div class="doc-card-header">
+                    <div class="icon-badge">🍪</div>
+                    <h2>4. Файлы Cookie и локальное хранилище браузера</h2>
+                </div>
+                <p>
+                    Сайт SYPERMINE использует локальное хранилище браузера (LocalStorage) и технические файлы Cookie для сохранения ваших пользовательских настроек: состояния визуальных эффектов, выбранных фильтров модов, сессии входа в SyperHub и параметров интерфейса.
+                </p>
+                <p>
+                    Вы можете в любой момент очистить файлы Cookie и LocalStorage в настройках своего браузера.
+                </p>
+            </section>
+
+            <section class="doc-card">
+                <div class="doc-card-header">
+                    <div class="icon-badge">🤝</div>
+                    <h2>5. Передача данных третьим лицам и права игрока</h2>
+                </div>
+                <p>
+                    Администрация SYPERMINE NETWORK не продаёт, не обменивает и не передаёт персональные или технические данные пользователей третьим лицам, за исключением случаев обработки платежей через сертифицированные платёжные шлюзы при покупке услуг в магазине.
+                </p>
+                <p>
+                    Игрок вправе запросить удаление своего веб-профиля SyperHub или сброс привязки 2FA, обратившись к администрации проекта через официальные каналы связи.
+                </p>
+            </section>
+        </div>
+
+        <div class="nav-bottom">
+            <a href="index.html" class="back-btn">← Вернуться на главную</a>
+            <a href="offer.html" class="back-btn">📜 Перейти к Публичной оферте →</a>
+        </div>
+    </main>
+
+    <footer>
+        © 2026 SYPERMINE NETWORK. Не связано с Mojang AB.
+    </footer>
+</body>
+</html>

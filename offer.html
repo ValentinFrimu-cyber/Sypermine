@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Публичная оферта — SYPERMINE</title>
+    <style>
+        :root {
+            --bg: #08070d;
+            --card: rgba(18, 15, 28, 0.88);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: rgba(168, 85, 247, 0.25);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .shader-wallpaper {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background: 
+                radial-gradient(circle at 50% 10%, rgba(236, 72, 153, 0.25) 0%, transparent 50%),
+                radial-gradient(circle at 20% 45%, rgba(147, 51, 234, 0.22) 0%, transparent 55%),
+                radial-gradient(circle at 80% 75%, rgba(239, 68, 68, 0.18) 0%, transparent 50%),
+                linear-gradient(180deg, #0d0818 0%, #140b24 45%, #08070d 100%);
+        }
+        .minecraft-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image: 
+                linear-gradient(rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+            background-size: 36px 36px;
+            pointer-events: none;
+        }
+        header {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand-tag {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(24, 18, 40, 0.92);
+            border: 1px solid rgba(236, 72, 153, 0.45);
+            color: #f8fafc;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .back-btn:hover {
+            border-color: #ec4899;
+            background: rgba(168, 85, 247, 0.2);
+            transform: translateY(-1px);
+        }
+        main {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 16px 20px 40px;
+        }
+        .hero-box {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .subtitle-top {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #d8b4fe;
+            margin-bottom: 10px;
+        }
+        h1 {
+            font-size: clamp(32px, 6vw, 52px);
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #f3e8ff, #f472b6, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 14px;
+        }
+        .hero-desc {
+            max-width: 680px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .meta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            padding: 6px 14px;
+            border-radius: 99px;
+            background: rgba(236, 72, 153, 0.15);
+            border: 1px solid rgba(236, 72, 153, 0.4);
+            font-size: 12px;
+            font-weight: 700;
+            color: #f9a8d4;
+        }
+        .doc-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .doc-card {
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 24px 26px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .doc-card:hover {
+            border-color: rgba(236, 72, 153, 0.5);
+        }
+        .doc-card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .icon-badge {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(168, 85, 247, 0.18);
+            border: 1px solid rgba(236, 72, 153, 0.4);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .doc-card h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #f8fafc;
+        }
+        .doc-card p {
+            color: var(--muted);
+            font-size: 14.5px;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+        .doc-card p:last-child {
+            margin-bottom: 0;
+        }
+        .doc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-top: 8px;
+        }
+        .doc-list li {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.55;
+            padding-left: 22px;
+            position: relative;
+        }
+        .doc-list li::before {
+            content: "💎";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 12px;
+        }
+        .warn-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 13px;
+            background: rgba(168, 85, 247, 0.14);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            color: #f3e8ff;
+            font-size: 13.5px;
+            line-height: 1.55;
+        }
+        .nav-bottom {
+            margin-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        footer {
+            text-align: center;
+            padding: 24px 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="shader-wallpaper"></div>
+    <div class="minecraft-grid"></div>
+
+    <header>
+        <div class="brand-tag">📜 <span>SYPERMINE TERMS</span></div>
+        <a href="index.html" class="back-btn">← На портал</a>
+    </header>
+
+    <main>
+        <div class="hero-box">
+            <div class="subtitle-top">Пользовательское соглашение</div>
+            <h1>Публичная оферта</h1>
+            <p class="hero-desc">
+                Настоящее соглашение регулирует порядок использования игрового сервера mc.sypermine.qd.je, веб-портала SYPERMINE NETWORK, а также условия приобретения внутриигровых привилегий, кейсов и цифровых услуг.
+            </p>
+            <div class="meta-pill">⚡ Акцепт оферты происходит при входе на сервер или оплате услуг</div>
+        </div>
+
+        <div class="doc-grid">
+            <section class="doc-card">
+                <div class="doc-card-header">
+                    <div class="icon-badge">📜</div>
+                    <h2>1. Общие положения и предмет соглашения</h2>
+                </div>
+                <p>
+                    Проект <strong>SYPERMINE NETWORK</strong> предоставляет пользователям доступ к игровому серверу Minecraft (версия 1.21.1+) и сопутствующим онлайн-сервисам на безвозмездной основе, а также предлагает дополнительные внутриигровые возможности (привилегии, косметические предметы, кейсы, валюту SyperCoins).
+                </p>
+                <p>
+                    Начиная игру на сервере <strong>mc.sypermine.qd.je</strong>, регистрируясь в личном кабинете <strong>SyperHub</strong> или совершая платёж в официальном магазине автодоната, Пользователь подтверждает полное согласие с условиями настоящей Оферты.
+                </p>
+            </section>
+
+            <section class="doc-card">
+                <div class="doc-card-header">
+                    <div class="icon-badge">💎</div>
+                    <h2>2. Порядок покупки и выдачи доната</h2>
+                </div>
+                <p>
+                    Все внутриигровые привилегии и виртуальные ценности являются цифровым контентом и предоставляются в автоматическом режиме после подтверждения оплаты платёжной системой:
+                </p>
+                <ul class="doc-list">
+                    <li>Перед оплатой Пользователь обязан внимательно проверить правильность написания своего игрового никнейма (с учётом регистра букв).</li>
+                    <li>Срок зачисления привилегии после успешного проведения платежа составляет от 1 до 5 минут при нахождении игрока на сервере или при следующем входе.</li>
+                    <li>Все добровольные пожертвования и платежи направляются на развитие проекта, оплату выделенных серверов, разработку обновлений и техническую поддержку.</li>
+                </ul>
+            </section>
+
+            <section class="doc-card">
+                <div class="doc-card-header">
+                    <div class="icon-badge">🔄</div>
+                    <h2>3. Условия возврата средств</h2>
+                </div>
+                <p>
+                    Поскольку внутриигровые привилегии, ключи от кейсов и валюта относятся к цифровым товарам с моментальным исполнением, после их активации на игровом аккаунте возврат денежных средств не производится.
+                </p>
+                <div class="warn-box">
+                    <strong>💡 Важно:</strong> если при оплате произошёл технический сбой, услуга не выдалась в течение 15 минут или вы ошиблись в одной букве никнейма при наличии чека об оплате, обратитесь в техническую поддержку SYPERMINE — администрация проверит транзакцию и перенесёт покупку на ваш аккаунт.
+                </div>
+            </section>
+
+            <section class="doc-card">
+                <div class="doc-card-header">
+                    <div class="icon-badge">⚔️</div>
+                    <h2>4. Правила игры и ответственность сторон</h2>
+                </div>
+                <p>
+                    Наличие платной привилегии не освобождает Пользователя от соблюдения общих правил сервера SYPERMINE:
+                </p>
+                <ul class="doc-list">
+                    <li>Запрещено использование читов, запрещённых модификаций, дюпов, багов сервера и стороннего ПО, дающего нечестное преимущество в PvP и грифе.</li>
+                    <li>Запрещены попытки взлома аккаунтов, продажа игровых ценностей за реальные деньги, реклама сторонних ресурсов и дестабилизация работы сервера.</li>
+                    <li>При грубом нарушении правил администрация вправе заблокировать игровой аккаунт без компенсации стоимости приобретённых привилегий.</li>
+                </ul>
+            </section>
+
+            <section class="doc-card">
+                <div class="doc-card-header">
+                    <div class="icon-badge">🌐</div>
+                    <h2>5. Отказ от аффилированности</h2>
+                </div>
+                <p>
+                    Проект SYPERMINE NETWORK является независимым игровым сообществом. Мы не связаны с Mojang AB или Microsoft Corporation, а все упоминания Minecraft используются исключительно для обозначения совместимости игрового сервера и модификаций.
+                </p>
+            </section>
+        </div>
+
+        <div class="nav-bottom">
+            <a href="privacy.html" class="back-btn">← 🛡️ Политика конфиденциальности</a>
+            <a href="index.html" class="back-btn">На главную портала →</a>
+        </div>
+    </main>
+
+    <footer>
+        © 2026 SYPERMINE NETWORK. Не связано с Mojang AB.
+    </footer>
+</body>
+</html>
