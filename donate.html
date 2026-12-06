@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sypermine Donate — Магазин привилегий SYPERMINE</title>
+    <title>Sypermine Donate — Привилегии и автодонат SYPERMINE</title>
     <style>
         :root {
             --bg: #08070d;
-            --card: rgba(18, 15, 28, 0.85);
-            --card-hover: rgba(28, 21, 44, 0.95);
+            --card: rgba(18, 15, 28, 0.88);
+            --card-hover: rgba(25, 20, 40, 0.96);
             --text: #f8fafc;
             --muted: #94a3b8;
-            --border: rgba(168, 85, 247, 0.25);
+            --border: rgba(168, 85, 247, 0.24);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
         body {
@@ -30,9 +30,9 @@
             inset: 0;
             z-index: -3;
             background: 
-                radial-gradient(circle at 50% 10%, rgba(236, 72, 153, 0.28) 0%, transparent 50%),
-                radial-gradient(circle at 20% 45%, rgba(147, 51, 234, 0.25) 0%, transparent 55%),
-                radial-gradient(circle at 80% 75%, rgba(239, 68, 68, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 50% 8%, rgba(236, 72, 153, 0.24) 0%, transparent 50%),
+                radial-gradient(circle at 18% 45%, rgba(147, 51, 234, 0.22) 0%, transparent 55%),
+                radial-gradient(circle at 82% 75%, rgba(239, 68, 68, 0.16) 0%, transparent 50%),
                 linear-gradient(180deg, #0d0818 0%, #140b24 45%, #08070d 100%);
         }
 
@@ -72,12 +72,6 @@
             100% { text-shadow: 0 0 12px rgba(239, 68, 68, 0.95), 0 0 34px rgba(220, 38, 38, 0.75); color: #fee2e2; }
         }
 
-        @keyframes btnShift {
-            0% { background: linear-gradient(135deg, #9333ea, #a855f7); }
-            50% { background: linear-gradient(135deg, #db2777, #ec4899); }
-            100% { background: linear-gradient(135deg, #dc2626, #ef4444); }
-        }
-
         header {
             width: 100%;
             max-width: 1080px;
@@ -90,7 +84,18 @@
             z-index: 20;
         }
 
-        .back-link {
+        .brand-tag {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
@@ -106,22 +111,10 @@
             transition: all 0.2s ease;
         }
 
-        .back-link:hover {
+        .back-btn:hover {
             border-color: #ec4899;
             transform: translateX(-2px);
             box-shadow: 0 0 22px rgba(236, 72, 153, 0.35);
-        }
-
-        .brand-pill {
-            font-size: 12px;
-            font-weight: 900;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #d8b4fe;
-            background: rgba(168, 85, 247, 0.14);
-            border: 1px solid rgba(168, 85, 247, 0.35);
-            padding: 8px 14px;
-            border-radius: 99px;
         }
 
         main {
@@ -133,15 +126,24 @@
             z-index: 5;
         }
 
-        .hero {
+        .hero-section {
             text-align: center;
             margin-bottom: 28px;
         }
 
+        .subtitle-top {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: #d8b4fe;
+            margin-bottom: 8px;
+        }
+
         .page-title {
-            font-size: clamp(32px, 6.5vw, 56px);
+            font-size: clamp(34px, 7vw, 62px);
             font-weight: 900;
-            letter-spacing: 1.5px;
+            letter-spacing: 2px;
             line-height: 1.1;
             margin-bottom: 14px;
             animation: neonText 8s ease-in-out infinite alternate;
@@ -151,33 +153,37 @@
             max-width: 680px;
             margin: 0 auto 24px;
             color: var(--muted);
-            font-size: 15.5px;
+            font-size: 15px;
             line-height: 1.6;
         }
 
-        /* Плашка-подсказка как в SyperMods */
-        .tip-box {
+        /* Инфо-плашка с левой цветной полосой как на скриншотах */
+        .info-banner {
             max-width: 820px;
             margin: 0 auto 28px;
-            background: rgba(168, 85, 247, 0.12);
-            border: 1px solid rgba(236, 72, 153, 0.35);
-            border-radius: 16px;
-            padding: 14px 20px;
+            background: rgba(20, 16, 34, 0.9);
+            border: 1px solid rgba(168, 85, 247, 0.28);
+            border-left: 4px solid #a855f7;
+            border-radius: 14px;
+            padding: 15px 20px;
             display: flex;
             align-items: center;
             gap: 14px;
             text-align: left;
             font-size: 14px;
-            color: #f3e8ff;
+            line-height: 1.55;
+            color: #e2e8f0;
             backdrop-filter: blur(10px);
         }
 
-        .tip-icon {
-            font-size: 22px;
+        .info-banner svg {
+            width: 22px;
+            height: 22px;
+            stroke: #c084fc;
             flex-shrink: 0;
         }
 
-        .ip-copy {
+        .ip-inline {
             font-family: 'Courier New', monospace;
             font-weight: 700;
             color: #f472b6;
@@ -186,37 +192,36 @@
         }
 
         /* Панель ника и промокода */
-        .player-bar {
+        .checkout-bar {
             background: var(--card);
             backdrop-filter: blur(14px);
-            border: 1px solid rgba(236, 72, 153, 0.35);
+            border: 1px solid rgba(168, 85, 247, 0.3);
             border-radius: 20px;
             padding: 18px 22px;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
             display: grid;
             grid-template-columns: 1.4fr 1fr auto;
             gap: 14px;
-            align-items: end;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+            align-items: center;
         }
 
-        .field-wrap {
+        .input-group {
             display: flex;
             flex-direction: column;
             gap: 6px;
         }
 
-        .field-label {
+        .input-label {
             font-size: 11px;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 1.2px;
-            color: #d8b4fe;
+            color: #cbd5e1;
         }
 
-        .field-input {
-            background: rgba(10, 8, 18, 0.92);
-            border: 1px solid rgba(168, 85, 247, 0.35);
+        .styled-input {
+            background: rgba(11, 9, 20, 0.92);
+            border: 1px solid rgba(168, 85, 247, 0.3);
             border-radius: 12px;
             padding: 11px 14px;
             color: #fff;
@@ -226,16 +231,17 @@
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        .field-input:focus {
+        .styled-input:focus {
             border-color: #ec4899;
-            box-shadow: 0 0 14px rgba(236, 72, 153, 0.3);
+            box-shadow: 0 0 14px rgba(236, 72, 153, 0.28);
         }
 
-        .promo-apply-btn {
-            background: rgba(168, 85, 247, 0.22);
-            border: 1px solid rgba(168, 85, 247, 0.45);
+        .promo-btn {
+            align-self: flex-end;
+            background: rgba(168, 85, 247, 0.18);
+            border: 1px solid rgba(168, 85, 247, 0.4);
             color: #f3e8ff;
-            padding: 11px 20px;
+            padding: 11px 18px;
             border-radius: 12px;
             font-size: 13px;
             font-weight: 800;
@@ -244,23 +250,26 @@
             height: 41px;
         }
 
-        .promo-apply-btn:hover {
+        .promo-btn:hover {
             background: linear-gradient(135deg, #9333ea, #ec4899);
             border-color: transparent;
         }
 
-        /* Фильтры категорий в стиле SyperMods */
-        .category-pills {
+        /* Фильтры как в SyperUtilities */
+        .filter-tabs {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 28px;
+            margin-bottom: 30px;
             justify-content: center;
         }
 
-        .cat-pill {
-            background: rgba(20, 16, 32, 0.85);
-            border: 1px solid rgba(168, 85, 247, 0.3);
+        .filter-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(18, 15, 28, 0.9);
+            border: 1px solid rgba(168, 85, 247, 0.25);
             color: #cbd5e1;
             padding: 9px 16px;
             border-radius: 12px;
@@ -268,27 +277,29 @@
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
         }
 
-        .cat-pill:hover {
+        .filter-tab svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+        }
+
+        .filter-tab:hover {
             border-color: #ec4899;
             color: #fff;
         }
 
-        .cat-pill.active {
+        .filter-tab.active {
             background: linear-gradient(135deg, #9333ea, #ec4899);
             border-color: transparent;
             color: #fff;
             box-shadow: 0 4px 18px rgba(236, 72, 153, 0.35);
         }
 
-        /* Заголовки секций как в SyperMods */
-        .section-title {
-            font-size: 22px;
-            font-weight: 900;
+        .section-heading {
+            font-size: 21px;
+            font-weight: 800;
             margin-bottom: 18px;
             display: flex;
             align-items: center;
@@ -296,143 +307,206 @@
             color: #f8fafc;
         }
 
-        /* Сетка карточек в стиле SyperMods */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(315px, 1fr));
-            gap: 18px;
-            margin-bottom: 36px;
+        .section-heading svg {
+            width: 22px;
+            height: 22px;
+            stroke: #c084fc;
         }
 
-        .item-card {
+        /* Сетка карточек в точном стиле со скриншотов */
+        .donate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .donate-card {
             background: var(--card);
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(14px);
             border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 22px 24px;
+            border-radius: 22px;
+            padding: 22px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
         }
 
-        .item-card:hover {
+        .donate-card:hover {
             transform: translateY(-4px);
-            border-color: #ec4899;
+            border-color: rgba(236, 72, 153, 0.55);
             background: var(--card-hover);
-            box-shadow: 0 14px 32px rgba(236, 72, 153, 0.22);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
         }
 
-        .item-card.featured {
-            border-color: rgba(236, 72, 153, 0.6);
-            box-shadow: 0 0 24px rgba(236, 72, 153, 0.16);
-        }
-
-        /* Верхний мета-тег карточки как в SyperMods (Максимум FPS • Fabric 1.21.1) */
-        .card-meta-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 800;
+        /* Верхняя капсула как "Максимум FPS • Fabric 1.21.1" */
+        .top-pill {
+            display: inline-block;
+            align-self: flex-start;
+            background: rgba(168, 85, 247, 0.16);
+            border: 1px solid rgba(168, 85, 247, 0.3);
             color: #d8b4fe;
-            margin-bottom: 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 99px;
+            margin-bottom: 16px;
         }
 
+        /* Строка с квадратной цветной иконкой + названием как на скринах */
         .card-title-row {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
+            gap: 14px;
+            margin-bottom: 14px;
         }
 
-        /* Квадратный неоновый бейдж иконки как на главной и в SyperMods */
-        .mc-badge-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
-            background: rgba(168, 85, 247, 0.16);
-            border: 1px solid rgba(236, 72, 153, 0.38);
-            display: grid;
-            place-items: center;
-            font-size: 20px;
+        .square-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
         }
 
-        .card-title {
-            font-size: 22px;
-            font-weight: 900;
-            color: #fff;
+        .square-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: #ffffff;
+            stroke-width: 2;
+            fill: none;
         }
 
-        .card-desc {
+        /* Цветовые заливки квадратных иконок 1-в-1 как на скринах */
+        .icon-amber {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+        }
+
+        .icon-purple {
+            background: linear-gradient(135deg, #9333ea, #6d28d9);
+            box-shadow: 0 6px 18px rgba(147, 51, 234, 0.38);
+        }
+
+        .icon-pink {
+            background: linear-gradient(135deg, #ec4899, #db2777);
+            box-shadow: 0 6px 18px rgba(236, 72, 153, 0.38);
+        }
+
+        .icon-cyan {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            box-shadow: 0 6px 18px rgba(6, 182, 212, 0.35);
+        }
+
+        .icon-rose {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            box-shadow: 0 6px 18px rgba(244, 63, 94, 0.35);
+        }
+
+        .card-name {
+            font-size: 21px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 0.2px;
+        }
+
+        /* Двойные цветные бейджи как на скрине Feather / AltStore */
+        .sub-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .badge-blue {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 7px;
+            background: rgba(56, 189, 248, 0.14);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .badge-pink {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 7px;
+            background: rgba(236, 72, 153, 0.16);
+            color: #f9a8d4;
+            border: 1px solid rgba(236, 72, 153, 0.32);
+        }
+
+        .item-desc {
             font-size: 14px;
-            color: var(--muted);
+            color: #cbd5e1;
             line-height: 1.55;
             margin-bottom: 14px;
         }
 
-        /* Теги-пилюли команд/бонусов как теги модов (Sodium Lithium VulkanMod...) */
-        .feature-tags {
+        /* Внутренняя врезка-подсказка с левой фиолетовой полосой (как на 1-м скрине) */
+        .note-callout {
+            background: rgba(11, 9, 20, 0.72);
+            border: 1px solid rgba(168, 85, 247, 0.16);
+            border-left: 3px solid #a855f7;
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        /* Тёмные теги команд/модов как "Sodium Lithium VulkanMod" на 2-м скрине */
+        .mod-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 14px;
+            gap: 7px;
+            margin-bottom: 16px;
         }
 
-        .f-tag {
-            font-size: 11.5px;
-            font-weight: 700;
-            padding: 4px 9px;
-            border-radius: 7px;
-            background: rgba(168, 85, 247, 0.14);
-            border: 1px solid rgba(168, 85, 247, 0.28);
-            color: #e9d5ff;
+        .mod-tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 8px;
         }
 
-        /* Спойлер состава привилегии как "Посмотреть состав сборки ↓" */
-        .spoiler-btn {
-            background: none;
-            border: none;
-            color: #f472b6;
-            font-size: 13.5px;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: left;
-            margin-bottom: 12px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 0;
-        }
-
-        .spoiler-btn:hover { text-decoration: underline; }
-
-        .spoiler-list {
+        /* Выпадающий список возможностей */
+        .perks-list {
             display: none;
             list-style: none;
-            background: rgba(10, 8, 18, 0.65);
+            background: rgba(10, 8, 18, 0.75);
             border: 1px solid rgba(168, 85, 247, 0.22);
             border-radius: 12px;
             padding: 12px 14px;
             margin-bottom: 16px;
             font-size: 13px;
-            color: #cbd5e1;
-            line-height: 1.5;
+            color: #e2e8f0;
         }
 
-        .spoiler-list.open { display: block; }
+        .perks-list.open { display: block; }
 
-        .spoiler-list li {
+        .perks-list li {
             margin-bottom: 6px;
             padding-left: 14px;
             position: relative;
         }
 
-        .spoiler-list li:last-child { margin-bottom: 0; }
+        .perks-list li:last-child { margin-bottom: 0; }
 
-        .spoiler-list li::before {
+        .perks-list li::before {
             content: "•";
             color: #ec4899;
             font-weight: 900;
@@ -440,53 +514,95 @@
             left: 0;
         }
 
-        .spoiler-list strong { color: #f8fafc; }
-
-        .card-bottom {
+        /* Кнопки карточек 1-в-1 как на скриншотах */
+        .card-actions {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 14px;
-            border-top: 1px solid rgba(168, 85, 247, 0.18);
+            flex-direction: column;
+            gap: 10px;
             margin-top: auto;
         }
 
-        .price-wrap {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .price-old {
-            font-size: 12px;
-            color: #64748b;
-            text-decoration: line-through;
-        }
-
-        .price-now {
-            font-size: 23px;
-            font-weight: 900;
-            color: #fff;
-        }
-
-        .buy-btn {
+        /* Градиентная кнопка во всю ширину (как "Посмотреть состав сборки ↓") */
+        .gradient-full-btn {
+            width: 100%;
             border: none;
-            color: #fff;
+            border-radius: 14px;
+            padding: 13px 18px;
+            font-size: 14px;
             font-weight: 800;
-            font-size: 13.5px;
-            padding: 11px 20px;
-            border-radius: 12px;
+            color: #fff;
+            background: linear-gradient(90deg, #9333ea 0%, #db2777 50%, #f43f5e 100%);
             cursor: pointer;
-            animation: btnShift 8s ease-in-out infinite alternate;
-            transition: transform 0.15s, box-shadow 0.2s;
+            transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
 
-        .buy-btn:hover {
-            transform: scale(1.03);
-            box-shadow: 0 0 20px rgba(236, 72, 153, 0.45);
+        .gradient-full-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(236, 72, 153, 0.4);
         }
 
-        /* Модальное окно покупки */
-        .modal-bg {
+        /* Тёмная фиолетовая кнопка с рамкой (как "Скачать Feather (GitHub)") */
+        .outline-full-btn {
+            width: 100%;
+            background: rgba(88, 28, 135, 0.24);
+            border: 1px solid rgba(168, 85, 247, 0.38);
+            border-radius: 14px;
+            padding: 11px 16px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #f3e8ff;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .outline-full-btn:hover {
+            background: rgba(147, 51, 234, 0.35);
+            border-color: #ec4899;
+            color: #fff;
+        }
+
+        /* Нижняя инструкция как в SyperUtilities */
+        .guide-box {
+            background: var(--card);
+            border: 1px solid rgba(168, 85, 247, 0.28);
+            border-radius: 22px;
+            padding: 24px;
+            margin-top: 8px;
+        }
+
+        .guide-box h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: #f3e8ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .guide-box h3 svg {
+            width: 20px;
+            height: 20px;
+            stroke: #c084fc;
+        }
+
+        .guide-steps {
+            padding-left: 20px;
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .guide-steps li { margin-bottom: 8px; }
+        .guide-steps strong { color: #fff; }
+
+        /* Модальное окно оформления */
+        .modal-overlay {
             position: fixed;
             inset: 0;
             background: rgba(5, 4, 10, 0.84);
@@ -498,16 +614,16 @@
             padding: 20px;
         }
 
-        .modal-bg.open { display: flex; }
+        .modal-overlay.open { display: flex; }
 
-        .modal-box {
+        .modal-card {
             background: #120e20;
-            border: 1px solid rgba(236, 72, 153, 0.5);
+            border: 1px solid rgba(236, 72, 153, 0.45);
             border-radius: 22px;
             width: 100%;
-            max-width: 430px;
+            max-width: 440px;
             padding: 24px;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(168, 85, 247, 0.3);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(168, 85, 247, 0.25);
             position: relative;
         }
 
@@ -524,19 +640,19 @@
 
         .modal-close:hover { color: #fff; }
 
-        .modal-h {
+        .modal-title {
             font-size: 21px;
             font-weight: 900;
             margin-bottom: 6px;
         }
 
-        .modal-p {
+        .modal-sub {
             font-size: 13px;
             color: var(--muted);
             margin-bottom: 18px;
         }
 
-        .order-line {
+        .summary-row {
             display: flex;
             justify-content: space-between;
             padding: 10px 0;
@@ -544,28 +660,13 @@
             font-size: 14px;
         }
 
-        .order-line.total {
+        .summary-row:last-of-type {
             border-bottom: none;
             font-size: 18px;
             font-weight: 900;
             color: #f472b6;
             margin-bottom: 14px;
         }
-
-        .confirm-pay-btn {
-            width: 100%;
-            border: none;
-            color: #fff;
-            font-size: 15px;
-            font-weight: 800;
-            padding: 14px;
-            border-radius: 14px;
-            cursor: pointer;
-            background: linear-gradient(135deg, #9333ea, #ec4899);
-            transition: opacity 0.2s;
-        }
-
-        .confirm-pay-btn:hover { opacity: 0.92; }
 
         footer {
             text-align: center;
@@ -600,8 +701,8 @@
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
         @media (max-width: 720px) {
-            .player-bar { grid-template-columns: 1fr; }
-            .promo-apply-btn { width: 100%; }
+            .checkout-bar { grid-template-columns: 1fr; }
+            .promo-btn { width: 100%; }
         }
     </style>
 </head>
@@ -611,481 +712,536 @@
     <div class="minecraft-grid"></div>
 
     <header>
-        <a href="index.html" class="back-link">← На портал</a>
-        <div class="brand-pill">SYPERMINE DONATE</div>
+        <div class="brand-tag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>SYPERMINE DONATE</span>
+        </div>
+        <a href="index.html" class="back-btn">← На портал</a>
     </header>
 
     <main>
-        <section class="hero">
-            <h1 class="page-title">Привилегии и магазин</h1>
+        <section class="hero-section">
+            <div class="subtitle-top">Магазин привилегий и автодонат</div>
+            <h1 class="page-title">SYPERMINE SHOP</h1>
             <p class="hero-desc">
-                Официальный автодонат гриферского сервера SYPERMINE на 1.21.1 — 1.21.4. Выдача привилегий, кейсов и донат-рублей происходит автоматически за 15 секунд.
+                Официальный магазин сервера для версии 1.21.1+: привилегии навсегда, донат-кейсы, игровая валюта и услуги. Автоматическая выдача срабатывает через 15 секунд после оплаты.
             </p>
 
-            <div class="tip-box">
-                <span class="tip-icon">💡</span>
+            <div class="info-banner">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 <div>
-                    <strong>Автовыдача работает 24/7:</strong> перед покупкой зайди на сервер <span class="ip-copy" onclick="copyIP('mc.sypermine.qd.je')">mc.sypermine.qd.je</span> или <span class="ip-copy" onclick="copyIP('sypermine.exaroton.me:56005')">sypermine.exaroton.me:56005</span> и введи свой ник с точным соблюдением регистра букв.
+                    <strong>Перед покупкой:</strong> укажи точный никнейм с учётом регистра. Донат работает на основном адресе <span class="ip-inline" onclick="copyIP()">mc.sypermine.qd.je</span> и резервном <span class="ip-inline" onclick="copyExaroton()">sypermine.exaroton.me:56005</span>.
                 </div>
             </div>
         </section>
 
-        <section class="player-bar">
-            <div class="field-wrap">
-                <label class="field-label" for="nick-input">Игровой никнейм</label>
-                <input type="text" id="nick-input" class="field-input" placeholder="Например: Steve_2026" maxlength="24">
+        <!-- Ввод ника и промокода -->
+        <section class="checkout-bar">
+            <div class="input-group">
+                <label class="input-label" for="player-nick">Твой игровой никнейм</label>
+                <input type="text" id="player-nick" class="styled-input" placeholder="Например: Steve_2026" maxlength="24">
             </div>
-            <div class="field-wrap">
-                <label class="field-label" for="promo-input">Промокод</label>
-                <input type="text" id="promo-input" class="field-input" placeholder="Введи SYPER15">
+            <div class="input-group">
+                <label class="input-label" for="promo-input">Промокод на скидку</label>
+                <input type="text" id="promo-input" class="styled-input" placeholder="Введи SYPER15">
             </div>
-            <button class="promo-apply-btn" onclick="applyPromo()">Применить</button>
+            <button class="promo-btn" onclick="applyPromo()">Применить</button>
         </section>
 
-        <div class="category-pills">
-            <button class="cat-pill active" onclick="filterSection('all', this)">Все товары</button>
-            <button class="cat-pill" onclick="filterSection('ranks', this)">⚡ Привилегии</button>
-            <button class="cat-pill" onclick="filterSection('cases', this)">⚔ Донат-кейсы и Рубли</button>
-            <button class="cat-pill" onclick="filterSection('services', this)">🛠 Услуги</button>
+        <!-- Фильтры категорий -->
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterItems('all', this)">Все товары (9)</button>
+            <button class="filter-tab" onclick="filterItems('ranks', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Привилегии (5)
+            </button>
+            <button class="filter-tab" onclick="filterItems('cases', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                Кейсы и Рубли (2)
+            </button>
+            <button class="filter-tab" onclick="filterItems('services', this)">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Услуги (2)
+            </button>
         </div>
 
-        <div class="shop-section" data-section="ranks">
-            <h2 class="section-title">🚀 Игровые привилегии</h2>
-            <div class="cards-grid">
-                <div class="item-card">
+        <!-- Раздел 1: Привилегии -->
+        <div class="category-block" data-cat="ranks">
+            <h2 class="section-heading">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Игровые привилегии
+            </h2>
+            <div class="donate-grid">
+
+                <!-- VIP -->
+                <div class="donate-card">
                     <div>
-                        <div class="card-meta-top">
-                            <span>Стартовый статус • Навсегда</span>
-                            <span>1.21.1+</span>
-                        </div>
+                        <span class="top-pill">Стартовый статус • Навсегда</span>
                         <div class="card-title-row">
-                            <span class="mc-badge-icon">⚡</span>
-                            <h3 class="card-title">VIP</h3>
+                            <div class="square-icon icon-amber">
+                                <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            </div>
+                            <div class="card-name">VIP</div>
                         </div>
-                        <p class="card-desc">Базовый набор возможностей для комфортного старта на гриферском сервере, сохранения опыта и быстрого крафта.</p>
-                        <div class="feature-tags">
-                            <span class="f-tag">/kit vip</span>
-                            <span class="f-tag">/craft</span>
-                            <span class="f-tag">3 дома</span>
-                            <span class="f-tag">Анти-дроп опыта</span>
+                        <div class="sub-badges">
+                            <span class="badge-blue">Навсегда</span>
+                            <span class="badge-pink">Старт</span>
                         </div>
-                        <button class="spoiler-btn" onclick="toggleSpoiler(this)">Посмотреть состав привилегии ↓</button>
-                        <ul class="spoiler-list">
-                            <li><strong>Префикс [VIP]</strong> — выделение ника в чате и списке игроков.</li>
-                            <li><strong>/kit vip</strong> — стартовый набор ресурсов раз в 24 часа.</li>
-                            <li><strong>/craft</strong> — виртуальный верстак в любой точке мира.</li>
-                            <li><strong>3 точки дома</strong> — установка нескольких баз через /sethome.</li>
+                        <p class="item-desc">Базовый набор возможностей для комфортного выживания на гриферском сервере и сохранения лута после смерти.</p>
+                        <div class="mod-tags">
+                            <span class="mod-tag">/kit vip</span>
+                            <span class="mod-tag">/craft</span>
+                            <span class="mod-tag">3 дома</span>
+                            <span class="mod-tag">Сохранение XP</span>
+                        </div>
+                        <ul class="perks-list">
+                            <li>Уникальный префикс <strong>[VIP]</strong> в чате и списке игроков</li>
+                            <li>Набор ресурсов <strong>/kit vip</strong> раз в 24 часа</li>
+                            <li>Доступ к 3 точкам дома (<strong>/sethome</strong>)</li>
+                            <li>Виртуальный верстак <strong>/craft</strong> в любом месте</li>
                         </ul>
                     </div>
-                    <div class="card-bottom">
-                        <div class="price-wrap">
-                            <span class="price-old">99 ₽</span>
-                            <span class="price-now" data-base="59">59 ₽</span>
-                        </div>
-                        <button class="buy-btn" onclick="openCheckout('Привилегия VIP', 59)">Купить</button>
+                    <div class="card-actions">
+                        <button class="outline-full-btn" onclick="togglePerks(this)">Посмотреть состав привилегии ↓</button>
+                        <button class="gradient-full-btn" onclick="openBuyModal('Привилегия VIP', 59)">
+                            <span>Купить за <span class="price-val" data-base="59">59</span> ₽</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="item-card">
+                <!-- PREMIUM -->
+                <div class="donate-card">
                     <div>
-                        <div class="card-meta-top">
-                            <span>Продвинутый гриф • Навсегда</span>
-                            <span>1.21.1+</span>
-                        </div>
+                        <span class="top-pill">Продвинутый выбор • Навсегда</span>
                         <div class="card-title-row">
-                            <span class="mc-badge-icon">⚔</span>
-                            <h3 class="card-title">PREMIUM</h3>
+                            <div class="square-icon icon-purple">
+                                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <div class="card-name">PREMIUM</div>
                         </div>
-                        <p class="card-desc">Расширенный приват, эндер-сундук по команде и алмазная экипировка для рейдов вражеских баз.</p>
-                        <div class="feature-tags">
-                            <span class="f-tag">/kit premium</span>
-                            <span class="f-tag">/ec</span>
-                            <span class="f-tag">/repair</span>
-                            <span class="f-tag">5 домов</span>
+                        <div class="sub-badges">
+                            <span class="badge-blue">Навсегда</span>
+                            <span class="badge-pink">Выживание</span>
                         </div>
-                        <button class="spoiler-btn" onclick="toggleSpoiler(this)">Посмотреть состав привилегии ↓</button>
-                        <ul class="spoiler-list">
-                            <li><strong>Все права VIP</strong> — полный доступ к командам предыдущего ранга.</li>
-                            <li><strong>/kit premium</strong> — алмазная броня, инструменты и зелья.</li>
-                            <li><strong>/ec и /repair</strong> — эндер-сундук и починка предмета в руке.</li>
-                            <li><strong>5 точек дома</strong> — расширенный лимит приватов и домов.</li>
+                        <p class="item-desc">Расширенный приват, доступ к эндер-сундуку по команде и улучшенная алмазная экипировка для рейдов.</p>
+                        <div class="mod-tags">
+                            <span class="mod-tag">/kit premium</span>
+                            <span class="mod-tag">/ec</span>
+                            <span class="mod-tag">/repair</span>
+                            <span class="mod-tag">5 домов</span>
+                        </div>
+                        <ul class="perks-list">
+                            <li>Все возможности статуса <strong>VIP</strong></li>
+                            <li>Набор <strong>/kit premium</strong> (алмазная броня и зелья)</li>
+                            <li>Эндер-сундук командой <strong>/ec</strong> в любой точке мира</li>
+                            <li>Починка предмета в руке <strong>/repair</strong> (раз в 10 мин)</li>
                         </ul>
                     </div>
-                    <div class="card-bottom">
-                        <div class="price-wrap">
-                            <span class="price-old">199 ₽</span>
-                            <span class="price-now" data-base="129">129 ₽</span>
-                        </div>
-                        <button class="buy-btn" onclick="openCheckout('Привилегия PREMIUM', 129)">Купить</button>
+                    <div class="card-actions">
+                        <button class="outline-full-btn" onclick="togglePerks(this)">Посмотреть состав привилегии ↓</button>
+                        <button class="gradient-full-btn" onclick="openBuyModal('Привилегия PREMIUM', 129)">
+                            <span>Купить за <span class="price-val" data-base="129">129</span> ₽</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="item-card featured">
+                <!-- DRAGON -->
+                <div class="donate-card">
                     <div>
-                        <div class="card-meta-top">
-                            <span>Оптимальный выбор • Навсегда</span>
-                            <span>ХИТ</span>
-                        </div>
+                        <span class="top-pill">Оптимальный выбор • Хит продаж</span>
                         <div class="card-title-row">
-                            <span class="mc-badge-icon">✨</span>
-                            <h3 class="card-title">DRAGON</h3>
+                            <div class="square-icon icon-pink">
+                                <svg viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+                            </div>
+                            <div class="card-name">DRAGON</div>
                         </div>
-                        <p class="card-desc">Лучший выбор для активного PvP и грифа: режим полёта, незеритовый кит, починка всего инвентаря и вход без очереди.</p>
-                        <div class="feature-tags">
-                            <span class="f-tag">/fly</span>
-                            <span class="f-tag">/kit dragon</span>
-                            <span class="f-tag">/repair all</span>
-                            <span class="f-tag">Без очереди</span>
+                        <div class="sub-badges">
+                            <span class="badge-blue">Навсегда</span>
+                            <span class="badge-pink">Популярно</span>
                         </div>
-                        <button class="spoiler-btn" onclick="toggleSpoiler(this)">Посмотреть состав привилегии ↓</button>
-                        <ul class="spoiler-list">
-                            <li><strong>/fly</strong> — свободный полёт в мирном мире и на спавне.</li>
-                            <li><strong>/kit dragon</strong> — топовая незеритовая броня и тотемы бессмертия.</li>
-                            <li><strong>/repair all</strong> — мгновенная починка всей брони и инвентаря.</li>
-                            <li><strong>Приоритетный вход</strong> — заход даже на заполненный сервер.</li>
+                        <p class="item-desc">Мощная привилегия для активного PvP и грифа: режим полёта, незеритовый кит и полная починка брони.</p>
+                        <div class="mod-tags">
+                            <span class="mod-tag">/fly</span>
+                            <span class="mod-tag">/kit dragon</span>
+                            <span class="mod-tag">/repair all</span>
+                            <span class="mod-tag">Без очереди</span>
+                        </div>
+                        <ul class="perks-list">
+                            <li>Все возможности статуса <strong>PREMIUM</strong></li>
+                            <li>Режим полёта <strong>/fly</strong> в мирном мире и на спавне</li>
+                            <li>Набор <strong>/kit dragon</strong> (незеритовая броня и тотемы)</li>
+                            <li>Починка всего инвентаря <strong>/repair all</strong></li>
                         </ul>
                     </div>
-                    <div class="card-bottom">
-                        <div class="price-wrap">
-                            <span class="price-old">399 ₽</span>
-                            <span class="price-now" data-base="249">249 ₽</span>
-                        </div>
-                        <button class="buy-btn" onclick="openCheckout('Привилегия DRAGON', 249)">Купить</button>
+                    <div class="card-actions">
+                        <button class="outline-full-btn" onclick="togglePerks(this)">Посмотреть состав привилегии ↓</button>
+                        <button class="gradient-full-btn" onclick="openBuyModal('Привилегия DRAGON', 249)">
+                            <span>Купить за <span class="price-val" data-base="249">249</span> ₽</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="item-card">
+                <!-- OVERLORD -->
+                <div class="donate-card">
                     <div>
-                        <div class="card-meta-top">
-                            <span>Властелин мира • Навсегда</span>
-                            <span>1.21.1+</span>
-                        </div>
+                        <span class="top-pill">Максимальный гриф • Навсегда</span>
                         <div class="card-title-row">
-                            <span class="mc-badge-icon">🌍</span>
-                            <h3 class="card-title">OVERLORD</h3>
+                            <div class="square-icon icon-cyan">
+                                <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                            </div>
+                            <div class="card-name">OVERLORD</div>
                         </div>
-                        <p class="card-desc">Максимальное преимущество в сражениях, мгновенная телепортация без задержки и создание личного варпа.</p>
-                        <div class="feature-tags">
-                            <span class="f-tag">/setwarp</span>
-                            <span class="f-tag">/invsee</span>
-                            <span class="f-tag">ТП без КД</span>
-                            <span class="f-tag">/kit overlord</span>
+                        <div class="sub-badges">
+                            <span class="badge-blue">Навсегда</span>
+                            <span class="badge-pink">Топ статус</span>
                         </div>
-                        <button class="spoiler-btn" onclick="toggleSpoiler(this)">Посмотреть состав привилегии ↓</button>
-                        <ul class="spoiler-list">
-                            <li><strong>Мгновенный ТП</strong> — телепортация без 3-секундной задержки.</li>
-                            <li><strong>/setwarp</strong> — создание собственной публичной точки варпа.</li>
-                            <li><strong>/invsee</strong> — просмотр инвентаря других игроков.</li>
-                            <li><strong>/kit overlord</strong> — зачарованные яблоки, кристаллы и незерит.</li>
+                        <p class="item-desc">Преимущество в сражениях, телепортация без задержки, личный варп и просмотр инвентаря игроков.</p>
+                        <div class="mod-tags">
+                            <span class="mod-tag">/setwarp</span>
+                            <span class="mod-tag">/invsee</span>
+                            <span class="mod-tag">ТП без КД</span>
+                            <span class="mod-tag">/kit overlord</span>
+                        </div>
+                        <ul class="perks-list">
+                            <li>Все возможности статуса <strong>DRAGON</strong></li>
+                            <li>Мгновенная телепортация без задержки 3 секунды</li>
+                            <li>Создание личного варпа <strong>/setwarp</strong></li>
+                            <li>Просмотр инвентаря игроков <strong>/invsee</strong></li>
                         </ul>
                     </div>
-                    <div class="card-bottom">
-                        <div class="price-wrap">
-                            <span class="price-old">699 ₽</span>
-                            <span class="price-now" data-base="449">449 ₽</span>
-                        </div>
-                        <button class="buy-btn" onclick="openCheckout('Привилегия OVERLORD', 449)">Купить</button>
+                    <div class="card-actions">
+                        <button class="outline-full-btn" onclick="togglePerks(this)">Посмотреть состав привилегии ↓</button>
+                        <button class="gradient-full-btn" onclick="openBuyModal('Привилегия OVERLORD', 449)">
+                            <span>Купить за <span class="price-val" data-base="449">449</span> ₽</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="item-card featured">
+                <!-- SYPER -->
+                <div class="donate-card">
                     <div>
-                        <div class="card-meta-top">
-                            <span>Максимум возможностей • Навсегда</span>
-                            <span>ТОП</span>
-                        </div>
+                        <span class="top-pill">Легендарный титул • Максимум</span>
                         <div class="card-title-row">
-                            <span class="mc-badge-icon">🔮</span>
-                            <h3 class="card-title">SYPER</h3>
+                            <div class="square-icon icon-rose">
+                                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </div>
+                            <div class="card-name">SYPER</div>
                         </div>
-                        <p class="card-desc">Легендарный статус экосистемы SYPERMINE: собственный цветной префикс, режим бессмертия вне PvP и +500 рубинов в подарок.</p>
-                        <div class="feature-tags">
-                            <span class="f-tag">/prefix</span>
-                            <span class="f-tag">/god</span>
-                            <span class="f-tag">+500 Рубинов</span>
-                            <span class="f-tag">Все киты</span>
+                        <div class="sub-badges">
+                            <span class="badge-blue">Навсегда</span>
+                            <span class="badge-pink">Легенда</span>
                         </div>
-                        <button class="spoiler-btn" onclick="toggleSpoiler(this)">Посмотреть состав привилегии ↓</button>
-                        <ul class="spoiler-list">
-                            <li><strong>Все команды сервера</strong> — полный доступ ко всем функциям предыдущих рангов.</li>
-                            <li><strong>/prefix</strong> — установка любого кастомного префикса с градиентом.</li>
-                            <li><strong>/god</strong> — режим бессмертия при строительстве и исследовании мира.</li>
-                            <li><strong>Бонус +500 рубинов</strong> — мгновенное зачисление на игровой счёт.</li>
+                        <p class="item-desc">Высшая привилегия экосистемы SYPERMINE со своим префиксом, режимом /god и бонусом донат-рублей.</p>
+                        <div class="mod-tags">
+                            <span class="mod-tag">/prefix</span>
+                            <span class="mod-tag">/god</span>
+                            <span class="mod-tag">+500 Рублей</span>
+                            <span class="mod-tag">Все киты</span>
+                        </div>
+                        <ul class="perks-list">
+                            <li>Абсолютно все команды предыдущих привилегий</li>
+                            <li>Свой кастомный префикс <strong>/prefix</strong> любого цвета</li>
+                            <li>Доступ к <strong>/god</strong> (бессмертие вне зоны PvP)</li>
+                            <li>Бонус <strong>+500 донат-рублей</strong> на игровой счёт</li>
                         </ul>
                     </div>
-                    <div class="card-bottom">
-                        <div class="price-wrap">
-                            <span class="price-old">1190 ₽</span>
-                            <span class="price-now" data-base="790">790 ₽</span>
-                        </div>
-                        <button class="buy-btn" onclick="openCheckout('Привилегия SYPER', 790)">Купить</button>
+                    <div class="card-actions">
+                        <button class="outline-full-btn" onclick="togglePerks(this)">Посмотреть состав привилегии ↓</button>
+                        <button class="gradient-full-btn" onclick="openBuyModal('Привилегия SYPER', 790)">
+                            <span>Купить за <span class="price-val" data-base="790">790</span> ₽</span>
+                        </button>
                     </div>
                 </div>
+
             </div>
         </div>
 
-        <div class="shop-section" data-section="cases">
-            <h2 class="section-title">📦 Донат-кейсы и валюта</h2>
-            <div class="cards-grid">
-                <div class="item-card">
+        <!-- Раздел 2: Кейсы и валюта -->
+        <div class="category-block" data-cat="cases">
+            <h2 class="section-heading">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                Донат-кейсы и валюта
+            </h2>
+            <div class="donate-grid">
+
+                <div class="donate-card">
                     <div>
-                        <div class="card-meta-top">
-                            <span>Испытай удачу • 3 ключа</span>
-                            <span>/warp case</span>
-                        </div>
+                        <span class="top-pill">Испытай удачу • 3 ключа</span>
                         <div class="card-title-row">
-                            <span class="mc-badge-icon">📦</span>
-                            <h3 class="card-title">Кейс с Привилегией</h3>
+                            <div class="square-icon icon-purple">
+                                <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                            </div>
+                            <div class="card-name">Кейс с Привилегией</div>
                         </div>
-                        <p class="card-desc">Гарантированное выпадение привилегии от VIP до легендарного статуса SYPER. Ключи выдаются сразу после оплаты.</p>
-                        <div class="feature-tags">
-                            <span class="f-tag">3 ключа</span>
-                            <span class="f-tag">Шанс на SYPER</span>
-                            <span class="f-tag">Компенсация дублей</span>
+                        <div class="sub-badges">
+                            <span class="badge-blue">3 ключа</span>
+                            <span class="badge-pink">Шанс на SYPER</span>
                         </div>
-                        <button class="spoiler-btn" onclick="toggleSpoiler(this)">Посмотреть состав кейса ↓</button>
-                        <ul class="spoiler-list">
-                            <li><strong>3 ключа</strong> — активация у сундука на /warp case.</li>
-                            <li><strong>Повышенный шанс</strong> — высокая вероятность выпадения DRAGON и OVERLORD.</li>
-                            <li><strong>Защита от дубликатов</strong> — если выпадет ранг ниже текущего, начислятся рубины.</li>
-                        </ul>
+                        <p class="item-desc">Гарантированное выпадение привилегии от VIP до легендарного статуса SYPER на спавне сервера.</p>
+                        <div class="note-callout">
+                            Открывается на <strong>/warp case</strong>. Если выпадет привилегия ниже текущей, начисляются донат-рубли.
+                        </div>
                     </div>
-                    <div class="card-bottom">
-                        <div class="price-wrap">
-                            <span class="price-old">150 ₽</span>
-                            <span class="price-now" data-base="99">99 ₽</span>
-                        </div>
-                        <button class="buy-btn" onclick="openCheckout('3 Кейса с Привилегией', 99)">Купить</button>
+                    <div class="card-actions">
+                        <button class="gradient-full-btn" onclick="openBuyModal('3 Кейса с Привилегией', 99)">
+                            <span>Купить за <span class="price-val" data-base="99">99</span> ₽</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="item-card">
+                <div class="donate-card">
                     <div>
-                        <div class="card-meta-top">
-                            <span>Внутриигровая валюта • /shop</span>
-                            <span>Бонус +100</span>
-                        </div>
+                        <span class="top-pill">Внутриигровой счёт • Бонус +100</span>
                         <div class="card-title-row">
-                            <span class="mc-badge-icon">💎</span>
-                            <h3 class="card-title">500 Донат-Рубинов</h3>
+                            <div class="square-icon icon-amber">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                            </div>
+                            <div class="card-name">500 Донат-Рублей</div>
                         </div>
-                        <p class="card-desc">Универсальная валюта для покупки спавнеров, талисманов, сфер и редких рейдовых предметов в меню /shop.</p>
-                        <div class="feature-tags">
-                            <span class="f-tag">/shop</span>
-                            <span class="f-tag">Спавнеры</span>
-                            <span class="f-tag">Талисманы</span>
+                        <div class="sub-badges">
+                            <span class="badge-blue">/shop</span>
+                            <span class="badge-pink">Мгновенно</span>
                         </div>
-                        <button class="spoiler-btn" onclick="toggleSpoiler(this)">На что можно потратить ↓</button>
-                        <ul class="spoiler-list">
-                            <li><strong>Спавнеры мобов</strong> — создание собственных ферм опыта и ресурсов.</li>
-                            <li><strong>Талисманы и сферы</strong> — уникальные PvP-артефакты в левую руку.</li>
-                            <li><strong>Передача игрокам</strong> — можно обменивать или дарить другим игрокам.</li>
-                        </ul>
+                        <p class="item-desc">Валюта для покупки талисманов, сфер, спавнеров и уникальных зачарований в магазине сервера.</p>
+                        <div class="note-callout">
+                            Зачисляется на баланс <strong>/balance</strong> сразу после оплаты. Можно передавать другим игрокам.
+                        </div>
                     </div>
-                    <div class="card-bottom">
-                        <div class="price-wrap">
-                            <span class="price-old">250 ₽</span>
-                            <span class="price-now" data-base="190">190 ₽</span>
-                        </div>
-                        <button class="buy-btn" onclick="openCheckout('500 Донат-Рубинов', 190)">Купить</button>
+                    <div class="card-actions">
+                        <button class="gradient-full-btn" onclick="openBuyModal('500 Донат-Рублей', 190)">
+                            <span>Купить за <span class="price-val" data-base="190">190</span> ₽</span>
+                        </button>
                     </div>
                 </div>
+
             </div>
         </div>
 
-        <div class="shop-section" data-section="services">
-            <h2 class="section-title">🛠 Дополнительные услуги</h2>
-            <div class="cards-grid">
-                <div class="item-card">
+        <!-- Раздел 3: Услуги -->
+        <div class="category-block" data-cat="services">
+            <h2 class="section-heading">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Дополнительные услуги
+            </h2>
+            <div class="donate-grid">
+
+                <div class="donate-card">
                     <div>
-                        <div class="card-meta-top">
-                            <span>Мгновенное снятие • 15 сек</span>
-                            <span>Аккаунт</span>
-                        </div>
+                        <span class="top-pill">Снятие блокировки</span>
                         <div class="card-title-row">
-                            <span class="mc-badge-icon">🛠</span>
-                            <h3 class="card-title">Разбан аккаунта</h3>
+                            <div class="square-icon icon-cyan">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                            </div>
+                            <div class="card-name">Разбан аккаунта</div>
                         </div>
-                        <p class="card-desc">Автоматическое снятие блокировки аккаунта на сервере. Не распространяется на блокировки за вред проекту и дюп.</p>
-                        <div class="feature-tags">
-                            <span class="f-tag">Автоснятие</span>
-                            <span class="f-tag">Без ожидания</span>
+                        <div class="sub-badges">
+                            <span class="badge-blue">Автоснятие</span>
+                            <span class="badge-pink">15 секунд</span>
+                        </div>
+                        <p class="item-desc">Автоматическое снятие блокировки игрового аккаунта на сервере после оплаты.</p>
+                        <div class="note-callout">
+                            Не распространяется на блокировки за прямой вред проекту и дюп.
                         </div>
                     </div>
-                    <div class="card-bottom">
-                        <div class="price-wrap">
-                            <span class="price-now" data-base="149">149 ₽</span>
-                        </div>
-                        <button class="buy-btn" onclick="openCheckout('Разбан аккаунта', 149)">Купить</button>
+                    <div class="card-actions">
+                        <button class="gradient-full-btn" onclick="openBuyModal('Разбан аккаунта', 149)">
+                            <span>Купить за <span class="price-val" data-base="149">149</span> ₽</span>
+                        </button>
                     </div>
                 </div>
 
-                <div class="item-card">
+                <div class="donate-card">
                     <div>
-                        <div class="card-meta-top">
-                            <span>Мгновенное снятие • 15 сек</span>
-                            <span>Чат и Голос</span>
-                        </div>
+                        <span class="top-pill">Снятие ограничений чата</span>
                         <div class="card-title-row">
-                            <span class="mc-badge-icon">🛡</span>
-                            <h3 class="card-title">Размут в чате</h3>
+                            <div class="square-icon icon-pink">
+                                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            </div>
+                            <div class="card-name">Размут в чате</div>
                         </div>
-                        <p class="card-desc">Снимает действующее ограничение на отправку сообщений в общий чат и общение в Simple Voice Chat.</p>
-                        <div class="feature-tags">
-                            <span class="f-tag">Общий чат</span>
-                            <span class="f-tag">Voice Chat</span>
+                        <div class="sub-badges">
+                            <span class="badge-blue">Автоснятие</span>
+                            <span class="badge-pink">Чат + Voice</span>
+                        </div>
+                        <p class="item-desc">Снимает действующую блокировку текстового чата и голосового канала Simple Voice Chat.</p>
+                        <div class="note-callout">
+                            Убедись, что находишься онлайн или перезайди на сервер через 15 секунд.
                         </div>
                     </div>
-                    <div class="card-bottom">
-                        <div class="price-wrap">
-                            <span class="price-now" data-base="49">49 ₽</span>
-                        </div>
-                        <button class="buy-btn" onclick="openCheckout('Размут в чате', 49)">Купить</button>
+                    <div class="card-actions">
+                        <button class="gradient-full-btn" onclick="openBuyModal('Размут в чате', 49)">
+                            <span>Купить за <span class="price-val" data-base="49">49</span> ₽</span>
+                        </button>
                     </div>
                 </div>
+
             </div>
         </div>
+
+        <!-- Инструкция в стиле SyperUtilities -->
+        <section class="guide-box">
+            <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                Как получить донат после оплаты
+            </h3>
+            <ol class="guide-steps">
+                <li><strong>Укажи точный никнейм:</strong> впиши свой ник в Minecraft в поле сверху (соблюдай большие и маленькие буквы).</li>
+                <li><strong>Выбери товар и оплати:</strong> нажми на градиентную кнопку покупки, проверь данные и перейди к оплате.</li>
+                <li><strong>Зайди на сервер:</strong> подключись по адресу <strong>mc.sypermine.qd.je</strong> или <strong>sypermine.exaroton.me:56005</strong> — товар выдастся автоматически.</li>
+            </ol>
+        </section>
     </main>
 
     <footer>
         © 2026 SYPERMINE NETWORK • Раздел Sypermine Donate • <a href="offer.html">Оферта</a> • <a href="privacy.html">Политика</a>
     </footer>
 
-    <div class="modal-bg" id="checkout-modal" onclick="closeModalOutside(event)">
-        <div class="modal-box">
-            <button class="modal-close" onclick="closeCheckout()">×</button>
-            <div class="modal-h">Подтверждение покупки</div>
-            <div class="modal-p">Убедись, что никнейм указан точно как в лаунчере</div>
+    <!-- Модальное окно оформления -->
+    <div class="modal-overlay" id="buy-modal" onclick="closeModalOnBg(event)">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeBuyModal()">×</button>
+            <div class="modal-title">Оформление заказа</div>
+            <div class="modal-sub">Проверь никнейм перед переходом на страницу оплаты</div>
 
-            <div class="field-wrap" style="margin-bottom: 16px;">
-                <label class="field-label" for="modal-nick-input">Твой ник в Minecraft</label>
-                <input type="text" id="modal-nick-input" class="field-input" placeholder="Введи игровой ник">
+            <div class="input-group" style="margin-bottom: 16px;">
+                <label class="input-label" for="modal-nick">Игровой никнейм</label>
+                <input type="text" id="modal-nick" class="styled-input" placeholder="Введи свой ник в Minecraft">
             </div>
 
-            <div class="order-line">
-                <span style="color: var(--muted);">Выбранный товар:</span>
-                <strong id="m-item">—</strong>
+            <div class="summary-row">
+                <span style="color: var(--muted);">Товар:</span>
+                <strong id="modal-item-name">—</strong>
             </div>
-            <div class="order-line">
+            <div class="summary-row">
                 <span style="color: var(--muted);">Скидка по промокоду:</span>
-                <strong id="m-promo" style="color: #22c55e;">0%</strong>
+                <strong id="modal-discount" style="color: #22c55e;">0%</strong>
             </div>
-            <div class="order-line total">
+            <div class="summary-row">
                 <span>Итого к оплате:</span>
-                <span id="m-price">0 ₽</span>
+                <span id="modal-final-price">0 ₽</span>
             </div>
 
-            <button class="confirm-pay-btn" onclick="goPay()">Перейти к оплате →</button>
+            <button class="gradient-full-btn" onclick="proceedToPayment()">Перейти к оплате →</button>
         </div>
     </div>
 
-    <div class="toast" id="toast">Скопировано!</div>
+    <div class="toast" id="toast">Уведомление</div>
 
     <script>
-        let currentDiscount = 0;
-        let activeItem = "";
-        let activeBasePrice = 0;
+        let discountPercent = 0;
 
         function showToast(msg) {
-            const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 2600);
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2800);
         }
 
-        function copyIP(ip) {
+        function copyText(text) {
             if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(ip);
+                navigator.clipboard.writeText(text);
             } else {
                 const inp = document.createElement('input');
-                inp.value = ip;
+                inp.value = text;
                 document.body.appendChild(inp);
                 inp.select();
                 document.execCommand('copy');
                 document.body.removeChild(inp);
             }
-            showToast(`IP ${ip} скопирован!`);
         }
 
-        function toggleSpoiler(btn) {
-            const list = btn.nextElementSibling;
-            const opened = list.classList.toggle('open');
-            btn.textContent = opened ? "Скрыть состав ↑" : btn.textContent.replace("↑", "↓");
+        function copyIP() {
+            copyText("mc.sypermine.qd.je");
+            showToast("IP mc.sypermine.qd.je скопирован!");
         }
 
-        function filterSection(sec, btn) {
-            document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
-            btn.classList.add('active');
-            document.querySelectorAll('.shop-section').forEach(s => {
-                s.style.display = (sec === 'all' || s.dataset.section === sec) ? 'block' : 'none';
+        function copyExaroton() {
+            copyText("sypermine.exaroton.me:56005");
+            showToast("IP sypermine.exaroton.me:56005 скопирован!");
+        }
+
+        function togglePerks(btn) {
+            const card = btn.closest('.donate-card');
+            const list = card.querySelector('.perks-list');
+            const isOpen = list.classList.toggle('open');
+            btn.textContent = isOpen ? "Скрыть состав привилегии ↑" : "Посмотреть состав привилегии ↓";
+        }
+
+        function filterItems(category, tabBtn) {
+            document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+            tabBtn.classList.add('active');
+
+            document.querySelectorAll('.category-block').forEach(block => {
+                if (category === 'all' || block.dataset.cat === category) {
+                    block.style.display = 'block';
+                } else {
+                    block.style.display = 'none';
+                }
             });
         }
 
         function applyPromo() {
-            const val = document.getElementById('promo-input').value.trim().toUpperCase();
-            if (!val) {
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+            if (!code) {
                 showToast("Введи промокод!");
                 return;
             }
-            if (val === "SYPER15" || val === "SYPERMINE") {
-                currentDiscount = 15;
-                recalcPrices();
-                showToast("Промокод активирован! Скидка 15% применена.");
+            if (code === "SYPER15" || code === "SYPERMINE") {
+                discountPercent = 15;
+                updateDisplayedPrices();
+                showToast("Промокод активирован! Скидка 15% на все товары.");
             } else {
-                currentDiscount = 0;
-                recalcPrices();
+                discountPercent = 0;
+                updateDisplayedPrices();
                 showToast("Промокод не найден. Попробуй SYPER15");
             }
         }
 
-        function recalcPrices() {
-            document.querySelectorAll('.price-now').forEach(el => {
+        function updateDisplayedPrices() {
+            document.querySelectorAll('.price-val').forEach(el => {
                 const base = Number(el.dataset.base);
-                const final = Math.round(base * (1 - currentDiscount / 100));
-                el.textContent = `${final} ₽`;
+                const finalPrice = Math.round(base * (1 - discountPercent / 100));
+                el.textContent = finalPrice;
             });
         }
 
-        function openCheckout(title, basePrice) {
-            activeItem = title;
-            activeBasePrice = basePrice;
+        function openBuyModal(itemName, basePrice) {
+            const topNick = document.getElementById('player-nick').value.trim();
+            document.getElementById('modal-nick').value = topNick;
+            document.getElementById('modal-item-name').textContent = itemName;
+            document.getElementById('modal-discount').textContent = `${discountPercent}%`;
 
-            const topNick = document.getElementById('nick-input').value.trim();
-            document.getElementById('modal-nick-input').value = topNick;
-            document.getElementById('m-item').textContent = title;
-            document.getElementById('m-promo').textContent = `${currentDiscount}%`;
+            const finalPrice = Math.round(basePrice * (1 - discountPercent / 100));
+            document.getElementById('modal-final-price').textContent = `${finalPrice} ₽`;
 
-            const final = Math.round(basePrice * (1 - currentDiscount / 100));
-            document.getElementById('m-price').textContent = `${final} ₽`;
-
-            document.getElementById('checkout-modal').classList.add('open');
+            document.getElementById('buy-modal').classList.add('open');
         }
 
-        function closeCheckout() {
-            document.getElementById('checkout-modal').classList.remove('open');
+        function closeBuyModal() {
+            document.getElementById('buy-modal').classList.remove('open');
         }
 
-        function closeModalOutside(e) {
-            if (e.target.id === 'checkout-modal') closeCheckout();
+        function closeModalOnBg(e) {
+            if (e.target.id === 'buy-modal') closeBuyModal();
         }
 
-        function goPay() {
-            const nick = document.getElementById('modal-nick-input').value.trim();
+        function proceedToPayment() {
+            const nick = document.getElementById('modal-nick').value.trim();
             if (!nick || nick.length < 3) {
-                showToast("Введи корректный никнейм!");
-                document.getElementById('modal-nick-input').focus();
+                showToast("Укажи корректный игровой никнейм!");
+                document.getElementById('modal-nick').focus();
                 return;
             }
-            document.getElementById('nick-input').value = nick;
+            document.getElementById('player-nick').value = nick;
             showToast(`Переходим к оплате для ${nick}...`);
             setTimeout(() => {
                 window.open("https://sypermineshop.millida.trade/", "_blank", "noopener,noreferrer");
-                closeCheckout();
+                closeBuyModal();
             }, 850);
         }
 
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape') closeCheckout();
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeBuyModal();
         });
     </script>
 </body>
