@@ -3,259 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sypermine — Сборки и 42 мода</title>
+    <title>Sypermine — Сборки и каталог модов</title>
     <style>
         :root {
-            --bg: #090b10;
-            --card: #121620;
-            --card-hover: #171c28;
+            --bg: #0b0d12;
+            --card: #131720;
+            --card-hover: #181d29;
             --accent: #10b981;
             --accent-hover: #059669;
+            --gold: #f59e0b;
             --text: #f3f4f6;
             --muted: #9ca3af;
-            --border: #1f2636;
+            --border: #232936;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
         body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
-
+        
         /* Шапка */
         header {
-            background: rgba(9, 11, 16, 0.85);
+            background: rgba(11, 13, 18, 0.92);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            position: sticky; top: 0; z-index: 100;
         }
-        .header-inner {
-            max-width: 1150px;
-            margin: 0 auto;
-            padding: 14px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
+        .nav-wrap {
+            max-width: 1180px; margin: 0 auto; padding: 14px 20px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
         }
-        .logo-wrap {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--text);
-            font-weight: 800;
-            font-size: 22px;
-        }
-        .logo-cube {
-            width: 32px;
-            height: 32px;
-            background: linear-gradient(135deg, #facc15, #eab308);
-            border-radius: 8px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 12px rgba(234, 179, 8, 0.4);
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 900; font-size: 22px; }
+        .brand-icon {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: linear-gradient(135deg, #facc15, #f59e0b);
+            display: flex; align-items: center; justify-content: center; color: #000; font-size: 18px;
         }
         nav { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
         nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.2s; }
         nav a:hover, nav a.active { color: var(--accent); }
 
-        /* Герой-блок */
-        .hero {
-            max-width: 1150px;
-            margin: 0 auto;
-            padding: 48px 20px 32px;
-            text-align: center;
+        .container { max-width: 1180px; margin: 0 auto; padding: 36px 20px 80px; }
+        .page-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+        .page-head h1 { font-size: 36px; font-weight: 900; margin-bottom: 12px; }
+        .page-head p { color: var(--muted); font-size: 16px; }
+
+        .notice {
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            border-radius: 16px; padding: 16px 20px; margin-bottom: 40px;
+            display: flex; align-items: center; gap: 14px; font-size: 14px; color: #d1fae5;
         }
-        .badge {
-            display: inline-block;
-            background: rgba(16, 185, 129, 0.12);
-            color: var(--accent);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            padding: 6px 14px;
-            border-radius: 99px;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 16px;
-        }
-        h1 { font-size: 36px; font-weight: 900; margin-bottom: 12px; }
-        .hero p { color: var(--muted); max-width: 680px; margin: 0 auto; font-size: 16px; }
 
         /* Сборки */
-        .container { max-width: 1150px; margin: 0 auto; padding: 20px; }
         .section-title { font-size: 26px; font-weight: 800; margin-bottom: 20px; }
-        .packs-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-bottom: 48px;
-        }
+        .packs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; margin-bottom: 54px; }
         .pack-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 24px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: 0.25s;
+            background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+            display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s;
         }
         .pack-card:hover { border-color: var(--accent); transform: translateY(-3px); }
-        .pack-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-        .pack-icon {
-            width: 48px; height: 48px; border-radius: 12px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 24px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3);
+        .pack-badge {
+            display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px;
+            border-radius: 8px; background: rgba(245, 158, 11, 0.15); color: var(--gold); margin-bottom: 12px;
         }
-        .pack-title { font-size: 20px; font-weight: 800; }
-        .pack-meta { font-size: 13px; color: var(--accent); font-weight: 600; }
-        .pack-desc { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+        .pack-card h3 { font-size: 21px; font-weight: 800; margin-bottom: 8px; }
+        .pack-card p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+        .pack-meta { font-size: 13px; color: #cbd5e1; margin-bottom: 20px; background: rgba(255,255,255,0.03); padding: 10px 12px; border-radius: 10px; }
         .btn {
-            display: block; text-align: center; background: var(--accent); color: #051b11;
-            text-decoration: none; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 14px; transition: 0.2s;
+            display: inline-block; text-align: center; background: var(--accent); color: #000;
+            text-decoration: none; font-weight: 800; padding: 12px 18px; border-radius: 12px; font-size: 14px; transition: 0.2s;
         }
         .btn:hover { background: var(--accent-hover); }
 
         /* Фильтры и поиск */
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
+        .controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tab {
+            background: var(--card); border: 1px solid var(--border); color: var(--muted);
+            padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.2s;
         }
+        .tab.active, .tab:hover { background: var(--accent); color: #000; border-color: var(--accent); }
         .search-input {
-            background: var(--card);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 12px 16px;
-            border-radius: 12px;
-            font-size: 14px;
-            min-width: 260px;
-            flex: 1;
-            max-width: 400px;
-            outline: none;
+            background: var(--card); border: 1px solid var(--border); color: var(--text);
+            padding: 10px 16px; border-radius: 12px; font-size: 14px; min-width: 260px; outline: none;
         }
         .search-input:focus { border-color: var(--accent); }
-        .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-        .filter-btn {
-            background: var(--card);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .filter-btn:hover, .filter-btn.active {
-            background: rgba(16, 185, 129, 0.15);
-            border-color: var(--accent);
-            color: var(--accent);
-        }
 
-        /* Карточки модов с иконками */
-        .mods-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-            gap: 18px;
-        }
+        /* Сетка 42 модов */
+        .mods-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
         .mod-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: 0.2s;
+            background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+            display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s;
         }
-        .mod-card:hover { background: var(--card-hover); border-color: var(--accent); transform: translateY(-2px); }
-        .mod-top {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 14px;
-        }
-        .mod-icon-box {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            background: #1b2232;
-            border: 1px solid var(--border);
-            flex-shrink: 0;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .mod-card:hover { background: var(--card-hover); border-color: rgba(16, 185, 129, 0.5); }
+        .mod-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+        .mod-icon-wrap {
+            width: 54px; height: 54px; min-width: 54px; border-radius: 14px;
+            background: #1c2230; border: 1px solid var(--border);
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
             position: relative;
         }
-        .mod-icon-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
+        .mod-icon-wrap img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
         }
-        .mod-fallback-svg {
-            width: 28px;
-            height: 28px;
-            display: none;
+        .mod-fallback {
+            width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 18px; color: #fff;
         }
         .mod-info { flex: 1; min-width: 0; }
-        .mod-badges {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 4px;
-        }
+        .mod-badges { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
         .mod-cat {
-            background: rgba(16, 185, 129, 0.14);
-            color: var(--accent);
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 6px;
+            font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+            background: rgba(16, 185, 129, 0.14); color: var(--accent);
         }
         .mod-loader { font-size: 11px; color: var(--muted); font-weight: 600; }
-        .mod-name {
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--text);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .mod-desc { color: var(--muted); font-size: 13.5px; margin-bottom: 16px; line-height: 1.5; }
+        .mod-title { font-size: 18px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mod-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
         .mod-link {
-            color: var(--accent);
-            text-decoration: none;
-            font-size: 13.5px;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
+            font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none;
+            display: inline-flex; align-items: center; gap: 4px;
         }
         .mod-link:hover { text-decoration: underline; }
 
-        footer {
-            text-align: center;
-            padding: 36px 20px;
-            color: var(--muted);
-            font-size: 13px;
-            border-top: 1px solid var(--border);
-            margin-top: 60px;
-        }
+        footer { text-align: center; padding: 32px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
     </style>
 </head>
 <body>
 
 <header>
-    <div class="header-inner">
-        <a href="index.html" class="logo-wrap">
-            <span class="logo-cube">⛏</span>
+    <div class="nav-wrap">
+        <a href="index.html" class="brand">
+            <div class="brand-icon">⛏</div>
             <span>Sypermine</span>
         </a>
         <nav>
@@ -267,196 +143,213 @@
     </div>
 </header>
 
-<section class="hero">
-    <div class="badge">Работает с версии 1.21.1 — 26.3 • Установка по желанию</div>
-    <h1>Сборки и каталог модов Sypermine</h1>
-    <p>Скачай готовую оптимизированную сборку для комфортного грифа или собери свой набор из 42 проверенных модов с прямыми ссылками на Modrinth.</p>
-</section>
-
 <div class="container">
-    <h2 class="section-title">Готовые сборки сервера</h2>
+    <div class="page-head">
+        <h1>Сборки и каталог модов Sypermine</h1>
+        <p>Официальный список проверенных модов для максимального FPS, красивой графики и удобного грифа на версии 1.21.1 — 1.21.4.</p>
+    </div>
+
+    <div class="notice">
+        <span style="font-size:22px;">💡</span>
+        <div><strong>Сборка ставится по желанию:</strong> на сервер <b>sypermine.exaroton.me:56005</b> можно зайти и с полностью чистого Minecraft без единого мода.</div>
+    </div>
+
+    <h2 class="section-title">Готовые сборки проекта</h2>
     <div class="packs-grid">
         <div class="pack-card">
             <div>
-                <div class="pack-header">
-                    <div class="pack-icon">⚡</div>
-                    <div>
-                        <div class="pack-title">Sypermine FPS & Vulkan</div>
-                        <div class="pack-meta">Fabric 1.21.1+ • Максимум FPS</div>
-                    </div>
-                </div>
-                <p class="pack-desc">Сборка для слабых и средних ПК на базе Sodium, Lithium, FerriteCore и VulkanMod. Убирает фризы при прогрузке чанков и в замесах.</p>
+                <span class="pack-badge">Максимум FPS • Fabric 1.21.1</span>
+                <h3>Sypermine FPS & Vulkan</h3>
+                <p>Сверхлегкая сборка для слабых ПК и ноутбуков. Включает Sodium, Lithium, VulkanMod и FerriteCore для стабильных 200+ кадров в PvP.</p>
+                <div class="pack-meta">ОЗУ: от 2 ГБ • Модов внутри: 14 шт.</div>
             </div>
-            <a href="https://modrinth.com/modpacks" target="_blank" class="btn">Скачать сборку FPS</a>
+            <a href="https://modrinth.com/modpacks" target="_blank" class="btn">Скачать сборку</a>
         </div>
 
         <div class="pack-card">
             <div>
-                <div class="pack-header">
-                    <div class="pack-icon">🎙</div>
-                    <div>
-                        <div class="pack-title">Sypermine Grief Comfort</div>
-                        <div class="pack-meta">Fabric 1.21.1+ • Выбор игроков</div>
-                    </div>
-                </div>
-                <p class="pack-desc">Оптимальный набор для выживания и рейдов: голосовой чат Simple Voice Chat, мини-карта Xaero, индикатор брони, шалкеров и просмотр крафтов EMI.</p>
+                <span class="pack-badge">Выбор игроков • Fabric 1.21.1</span>
+                <h3>Sypermine Grief Comfort</h3>
+                <p>Идеальный баланс FPS и полезных функций: голосовой чат, мини-карта, просмотр крафтов, индикатор брони и удобный инвентарь.</p>
+                <div class="pack-meta">ОЗУ: от 3 ГБ • Модов внутри: 26 шт.</div>
             </div>
-            <a href="https://modrinth.com/modpacks" target="_blank" class="btn">Скачать сборку Comfort</a>
+            <a href="https://modrinth.com/modpacks" target="_blank" class="btn">Скачать сборку</a>
         </div>
 
         <div class="pack-card">
             <div>
-                <div class="pack-header">
-                    <div class="pack-icon">✨</div>
-                    <div>
-                        <div class="pack-title">Sypermine Ultra Shaders</div>
-                        <div class="pack-meta">Fabric 1.21.1+ • Красивая графика</div>
-                    </div>
-                </div>
-                <p class="pack-desc">Сборка с Iris Shaders, Distant Horizons, плавными анимациями, объемными звуками шагов и красивым небом для мощных компьютеров.</p>
+                <span class="pack-badge">Красивая графика • Fabric 1.21.1</span>
+                <h3>Sypermine Ultra Shaders</h3>
+                <p>Сборка с поддержкой шейдеров Iris, дальностью прорисовки Distant Horizons, объемным звуком и плавными анимациями персонажа.</p>
+                <div class="pack-meta">ОЗУ: от 4–6 ГБ • Модов внутри: 32 шт.</div>
             </div>
-            <a href="https://modrinth.com/modpacks" target="_blank" class="btn">Скачать сборку Ultra</a>
+            <a href="https://modrinth.com/modpacks" target="_blank" class="btn">Скачать сборку</a>
         </div>
     </div>
 
     <h2 class="section-title">Каталог из 42 проверенных модов</h2>
     <div class="controls">
-        <input type="text" id="searchInput" class="search-input" placeholder="Поиск мода по названию или описанию...">
-        <div class="filters">
-            <button class="filter-btn active" data-cat="all">Все (42)</button>
-            <button class="filter-btn" data-cat="Оптимизация">Оптимизация</button>
-            <button class="filter-btn" data-cat="Интерфейс">Интерфейс</button>
-            <button class="filter-btn" data-cat="Графика">Графика</button>
-            <button class="filter-btn" data-cat="Общение">Общение и Звук</button>
-            <button class="filter-btn" data-cat="Утилиты">Утилиты</button>
+        <div class="tabs" id="cat-tabs">
+            <button class="tab active" data-cat="all">Все (42)</button>
+            <button class="tab" data-cat="Оптимизация">Оптимизация</button>
+            <button class="tab" data-cat="Графика">Графика</button>
+            <button class="tab" data-cat="Интерфейс">Интерфейс</button>
+            <button class="tab" data-cat="PvP и Гриф">PvP и Гриф</button>
+            <button class="tab" data-cat="Звук и Чат">Звук и Чат</button>
         </div>
+        <input type="text" class="search-input" id="search" placeholder="Поиск мода (например, Sodium, Vulkan)...">
     </div>
 
-    <div class="mods-grid" id="modsGrid"></div>
+    <div class="mods-grid" id="mods-grid"></div>
 </div>
 
 <footer>
-    © Sypermine 2026. Все права защищены. • IP: sypermine.exaroton.me:56005
+    © Sypermine 2026. Все права защищены. Все иконки и моды загружаются с официального каталога Modrinth.
 </footer>
 
 <script>
 const modsData = [
-    { name: "Sodium", slug: "sodium", cat: "Оптимизация", loader: "Fabric / NeoForge", desc: "Мощнейший движок рендеринга, повышающий FPS в 2–4 раза и убирающий микрофризы." },
-    { name: "Lithium", slug: "lithium", cat: "Оптимизация", loader: "Fabric / NeoForge", desc: "Глубокая оптимизация игровой логики, физики, мобов и тиков мира без изменения механик." },
-    { name: "VulkanMod", slug: "vulkanmod", cat: "Оптимизация", loader: "Fabric", desc: "Заменяет стандартный OpenGL на современный графический API Vulkan для огромного прироста кадров." },
-    { name: "FerriteCore", slug: "ferrite-core", cat: "Оптимизация", loader: "Fabric / Forge", desc: "Снижает потребление оперативной памяти (RAM) клиентом игры на 30–45 %." },
-    { name: "ImmediatelyFast", slug: "immediatelyfast", cat: "Оптимизация", loader: "Fabric / NeoForge", desc: "Ускоряет отрисовку сущностей, табличек, сундуков, шрифтов и интерфейса HUD." },
-    { name: "Entity Culling", slug: "entityculling", cat: "Оптимизация", loader: "Fabric / Forge", desc: "Не тратит ресурсы видеокарты на отрисовку мобов и игроков, скрытых за стенами." },
-    { name: "ModernFix", slug: "modernfix", cat: "Оптимизация", loader: "Fabric / Forge", desc: "Комплексное ускорение загрузки игры, снижение утечек памяти и исправление багов движка." },
-    { name: "More Culling", slug: "moreculling", cat: "Оптимизация", loader: "Fabric", desc: "Отключает рендеринг невидимых граней блоков, листвы, рамок и табличек." },
-    { name: "Dynamic FPS", slug: "dynamic-fps", cat: "Оптимизация", loader: "Fabric / NeoForge", desc: "Снижает нагрузку на ПК и видеокарту, когда окно Minecraft свернуто или неактивно." },
-    { name: "Krypton", slug: "krypton", cat: "Оптимизация", loader: "Fabric", desc: "Оптимизирует сетевой стек Minecraft для более стабильного пинга на сервере." },
-    { name: "BadOptimizations", slug: "badoptimizations", cat: "Оптимизация", loader: "Fabric / NeoForge", desc: "Набор микро-оптимизаций освещения, неба и вычислений внутри клиента." },
-    { name: "Noisium", slug: "noisium", cat: "Оптимизация", loader: "Fabric / NeoForge", desc: "Ускоряет генерацию и прогрузку чанков при быстром перемещении по миру." },
+    { slug: "sodium", name: "Sodium", cat: "Оптимизация", loader: "Fabric / NeoForge", desc: "Главный движок оптимизации рендера — увеличивает FPS в 2–4 раза и убирает микрофризы." },
+    { slug: "lithium", name: "Lithium", cat: "Оптимизация", loader: "Fabric / NeoForge", desc: "Глубокая оптимизация игровой логики, физики, мобов и тиков мира без изменения механик." },
+    { slug: "vulkanmod", name: "VulkanMod", cat: "Оптимизация", loader: "Fabric", desc: "Заменяет стандартный OpenGL на современный графический API Vulkan для огромного прироста кадров." },
+    { slug: "ferrite-core", name: "FerriteCore", cat: "Оптимизация", loader: "Fabric / Forge", desc: "Снижает потребление оперативной памяти (RAM) клиентом игры на 30–45 %." },
+    { slug: "immediatelyfast", name: "ImmediatelyFast", cat: "Оптимизация", loader: "Fabric / NeoForge", desc: "Ускоряет отрисовку сущностей, сундуков, табличек, шрифтов и элементов интерфейса." },
+    { slug: "entityculling", name: "EntityCulling", cat: "Оптимизация", loader: "Fabric / Forge", desc: "Не тратит ресурсы видеокарты на отрисовку мобов и сундуков, скрытых за стенами." },
+    { slug: "modernfix", name: "ModernFix", cat: "Оптимизация", loader: "Fabric / Forge", desc: "Ускоряет запуск игры, исправляет утечки памяти и улучшает общую стабильность клиента." },
+    { slug: "moreculling", name: "MoreCulling", cat: "Оптимизация", loader: "Fabric", desc: "Отключает отрисовку невидимых граней блоков, листьев и рамок для повышения FPS." },
+    { slug: "krypton", name: "Krypton", cat: "Оптимизация", loader: "Fabric", desc: "Оптимизирует сетевой стек Minecraft, снижая задержку пакетов и нагрузку на процессор." },
+    { slug: "c2me-fabric", name: "C2ME", cat: "Оптимизация", loader: "Fabric", desc: "Ускоряет генерацию и прогрузку чанков за счет использования всех ядер процессора." },
+    { slug: "badoptimizations", name: "BadOptimizations", cat: "Оптимизация", loader: "Fabric / NeoForge", desc: "Набор точечных микро-оптимизаций освещения, неба и вычислений внутри клиента." },
+    { slug: "noisium", name: "Noisium", cat: "Оптимизация", loader: "Fabric / NeoForge", desc: "Ускоряет математику генерации биомов и ландшафта без изменения внешнего вида мира." },
 
-    { name: "Iris Shaders", slug: "iris", cat: "Графика", loader: "Fabric / NeoForge", desc: "Современный мод для запуска шейдеров, полностью совместимый с оптимизацией Sodium." },
-    { name: "Distant Horizons", slug: "distanthorizons", cat: "Графика", loader: "Fabric / NeoForge", desc: "Увеличивает дальность прорисовки мира в десятки раз без потери FPS за счет LOD-моделей." },
-    { name: "3D Skin Layers", slug: "3dskinlayers", cat: "Графика", loader: "Fabric / Forge", desc: "Делает второй слой скина игрока (волосы, капюшон, одежду) объемным в 3D." },
-    { name: "Not Enough Animations", slug: "not-enough-animations", cat: "Графика", loader: "Fabric / Forge", desc: "Добавляет недостающие анимации от третьего лица: поедание еды, карту в руках, греблю." },
-    { name: "Fresh Animations", slug: "fresh-animations", cat: "Графика", loader: "Resource Pack / EMF", desc: "Плавные, живые анимации глаз, походки и движений для всех ванильных мобов." },
-    { name: "Continuity", slug: "continuity", cat: "Графика", loader: "Fabric", desc: "Добавляет соединенные текстуры стекла, книжных полок и песчаника как в OptiFine." },
-    { name: "Falling Leaves", slug: "fallingleaves", cat: "Графика", loader: "Fabric / NeoForge", desc: "Атмосферные падающие листья с деревьев, делающие биомы гораздо живее." },
-    { name: "Visuality", slug: "visuality", cat: "Графика", loader: "Fabric", desc: "Добавляет красивые частицы: искры при ударе, круги на воде и блеск руд." },
-    { name: "NoFog", slug: "nofog", cat: "Графика", loader: "Fabric / Forge", desc: "Убирает густой туман в Незере, Энде и под водой для идеального обзора." },
+    { slug: "iris", name: "Iris Shaders", cat: "Графика", loader: "Fabric / NeoForge", desc: "Современный загрузчик шейдеров с высокой производительностью и полной совместимостью с Sodium." },
+    { slug: "distanthorizons", name: "Distant Horizons", cat: "Графика", loader: "Fabric / NeoForge", desc: "Увеличивает дальность прорисовки до сотен чанков без падения FPS за счет упрощения дальних блоков." },
+    { slug: "lambdynamiclights", name: "LambDynamicLights", cat: "Графика", loader: "Fabric", desc: "Динамическое освещение от факелов в руке, горящих стрел и светящихся предметов." },
+    { slug: "continuity", name: "Continuity", cat: "Графика", loader: "Fabric", desc: "Соединяет текстуры стекла, книжных полок и песчаника в единую бесшовную поверхность." },
+    { slug: "3dskinlayers", name: "3D Skin Layers", cat: "Графика", loader: "Fabric / Forge", desc: "Превращает второй слой скина игрока в объемные 3D-детали вместо плоской текстуры." },
+    { slug: "not-enough-animations", name: "Not Enough Animations", cat: "Графика", loader: "Fabric / Forge", desc: "Добавляет плавные анимации от третьего лица: поедание еды, греблю на лодке, карту в руках." },
+    { slug: "eating-animation", name: "Eating Animation", cat: "Графика", loader: "Fabric / Forge", desc: "Показывает поэтапную анимацию откусывания еды и зелий в руке игрока." },
+    { slug: "visuality", name: "Visuality", cat: "Графика", loader: "Fabric", desc: "Добавляет красивые частицы: искры при ударе по броне, круги на воде и блеск кристаллов." },
+    { slug: "fallingleaves", name: "Falling Leaves", cat: "Графика", loader: "Fabric", desc: "Плавное опадание красивых листочков с деревьев для создания атмосферного мира." },
+    { slug: "nofog", name: "NoFog", cat: "Графика", loader: "Fabric / Forge", desc: "Полностью убирает туман в обычном мире, Незере и Энде для идеального обзора." },
 
-    { name: "Xaero's Minimap", slug: "xaeros-minimap", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Удобная мини-карта в углу экрана с метками баз, точками смерти и радаром мобов." },
-    { name: "Xaero's World Map", slug: "xaeros-world-map", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Полноэкранная карта исследованного мира, работающая в связке с мини-картой Xaero." },
-    { name: "EMI", slug: "emi", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Быстрый просмотр рецептов крафта, зельеварения и дерева ресурсов прямо в инвентаре." },
-    { name: "Jade", slug: "jade", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Показывает информационную подсказку вверху экрана о блоке, сундуке или мобе под прицелом." },
-    { name: "AppleSkin", slug: "appleskin", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Отображает точное восстановление сытости и насыщения для любой еды в руке." },
-    { name: "Inventory Profiles Next", slug: "inventory-profiles-next", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Сортировка сундуков и инвентаря в один клик, автозамена сломанных инструментов." },
-    { name: "Shulker Box Tooltip", slug: "shulkerboxtooltip", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Позволяет заглянуть внутрь шалкерового ящика при наведении курсора без установки на землю." },
-    { name: "Mod Menu", slug: "modmenu", cat: "Интерфейс", loader: "Fabric", desc: "Добавляет в меню игры удобный список установленных модов и доступ к их настройкам." },
-    { name: "ArmorHUD / UkU's Armor", slug: "ukus-armor-hud", cat: "Интерфейс", loader: "Fabric", desc: "Выводит прочность надетой брони и количество стрел прямо на игровой экран для PvP." },
-    { name: "BetterF3", slug: "betterf3", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Перерабатывает громоздкий экран отладки F3 в аккуратные цветные блоки информации." },
+    { slug: "modmenu", name: "Mod Menu", cat: "Интерфейс", loader: "Fabric", desc: "Добавляет удобное меню со списком всех установленных модов и их настройками прямо в игре." },
+    { slug: "emi", name: "EMI", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Удобный справочник крафтов, рецептов зелий и переплавки справа от инвентаря." },
+    { slug: "jade", name: "Jade", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Показывает всплывающую подсказку с названием блока, прочностью и здоровьем моба при наведении." },
+    { slug: "appleskin", name: "AppleSkin", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Отображает уровень насыщения и сколько голода восстановит еда в руке." },
+    { slug: "xaeros-minimap", name: "Xaero's Minimap", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Четкая мини-карта в углу экрана с метками базы, отображением игроков и мобов." },
+    { slug: "xaeros-world-map", name: "Xaero's World Map", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Полноэкранная карта всего исследованного мира с быстрым масштабированием." },
+    { slug: "shulkerboxtooltip", name: "Shulker Box Tooltip", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Позволяет заглянуть внутрь шалкера прямо в инвентаре при зажатии клавиши Shift." },
+    { slug: "inventory-profiles-next", name: "Inventory Profiles Next", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Сортировка сундуков и инвентаря в один клик, а также автозамена сломанных инструментов." },
+    { slug: "zoomify", name: "Zoomify", cat: "Интерфейс", loader: "Fabric", desc: "Плавное приближение камеры (зум как в OptiFine) с настраиваемой кратностью." },
+    { slug: "betterf3", name: "BetterF3", cat: "Интерфейс", loader: "Fabric / Forge", desc: "Делает экран отладки F3 цветным, аккуратным и легко читаемым." },
 
-    { name: "Simple Voice Chat", slug: "simple-voice-chat", cat: "Общение", loader: "Fabric / Forge", desc: "Встроенный голосовой чат прямо в игре — общайся с игроками рядом по микрофону без сторонних программ." },
-    { name: "Presence Footsteps", slug: "presence-footsteps", cat: "Общение", loader: "Fabric", desc: "Детализированные звуки шагов и приземления в зависимости от материала блока под ногами." },
-    { name: "Sound Physics Remastered", slug: "sound-physics-remastered", cat: "Общение", loader: "Fabric / Forge", desc: "Реалистичная акустика: эхо в пещерах, приглушение звуков за толстыми стенами и под водой." },
-    { name: "Chat Heads", slug: "chat-heads", cat: "Общение", loader: "Fabric / Forge", desc: "Показывает миниатюрную голову скина игрока рядом с каждым его сообщением в чате." },
-    { name: "Emotecraft", slug: "emotecraft", cat: "Общение", loader: "Fabric / Forge", desc: "Позволяет использовать эмоции, танцы и жесты персонажа прямо на сервере." },
+    { slug: "litematica", name: "Litematica", cat: "PvP и Гриф", loader: "Fabric", desc: "Проектор голограмм построек — незаменим для быстрого строительства ферм и баз." },
+    { slug: "freecam", name: "Freecam", cat: "PvP и Гриф", loader: "Fabric", desc: "Свободная камера для удобного осмотра своих построек и рельефа вокруг." },
+    { slug: "ukus-armor-hud", name: "Uku's Armor HUD", cat: "PvP и Гриф", loader: "Fabric", desc: "Выводит прочность надетой брони и щита на экран во время жаркого PvP." },
+    { slug: "status-effect-bars", name: "Status Effect Bars", cat: "PvP и Гриф", loader: "Fabric", desc: "Добавляет полоску оставшегося времени действия прямо под иконками зелий на экране." },
+    { slug: "gamma-utils", name: "Gamma Utils", cat: "PvP и Гриф", loader: "Fabric", desc: "Позволяет включать максимальную яркость (Fullbright) в темных пещерах одной кнопкой." },
+    { slug: "tweakeroo", name: "Tweakeroo", cat: "PvP и Гриф", loader: "Fabric", desc: "Набор полезных клиентских функций для быстрой постановки блоков и точного прицеливания." },
 
-    { name: "Litematica", slug: "litematica", cat: "Утилиты", loader: "Fabric / NeoForge", desc: "Голографические схемы построек — незаменим для строительства ферм и красивых баз." },
-    { name: "Mouse Tweaks", slug: "mouse-tweaks", cat: "Утилиты", loader: "Fabric / Forge", desc: "Улучшает управление мышью в инвентаре: быстрое перетаскивание и распределение предметов." },
-    { name: "Zoomify", slug: "zoomify", cat: "Утилиты", loader: "Fabric", desc: "Плавное приближение камеры (зум) по нажатию клавиши с настройкой кратности." },
-    { name: "ReplayMod", slug: "replaymod", cat: "Утилиты", loader: "Fabric", desc: "Записывает игровой процесс для создания красивых пролетов камеры и роликов на YouTube." },
-    { name: "Freecam", slug: "freecam", cat: "Утилиты", loader: "Fabric / Forge", desc: "Свободный полет камеры вокруг персонажа для осмотра ландшафта и построек." },
-    { name: "Gamma Utils", slug: "gamma-utils", cat: "Утилиты", loader: "Fabric", desc: "Полноценный Fullbright — включает максимальную яркость в темноте и пещерах одной кнопкой." }
+    { slug: "simple-voice-chat", name: "Simple Voice Chat", cat: "Звук и Чат", loader: "Fabric / Forge", desc: "Встроенный голосовой чат прямо в игре — общайся с игроками рядом по микрофону." },
+    { slug: "sound-physics-remastered", name: "Sound Physics Remastered", cat: "Звук и Чат", loader: "Fabric / Forge", desc: "Реалистичное эхо в пещерах и приглушение звуков сквозь толстые стены." },
+    { slug: "presence-footsteps", name: "Presence Footsteps", cat: "Звук и Чат", loader: "Fabric", desc: "Детализированные звуки шагов и приземления в зависимости от материала блока под ногами." },
+    { slug: "chat-heads", name: "Chat Heads", cat: "Звук и Чат", loader: "Fabric / Forge", desc: "Отображает мини-голову скина игрока рядом с каждым его сообщением в игровом чате." }
 ];
 
-const categoryColors = {
-    "Оптимизация": "#10b981",
-    "Графика": "#8b5cf6",
-    "Интерфейс": "#3b82f6",
-    "Общение": "#f59e0b",
-    "Утилиты": "#ec4899"
+const grid = document.getElementById('mods-grid');
+const searchInput = document.getElementById('search');
+const tabs = document.querySelectorAll('.tab');
+let currentCat = 'all';
+
+const catColors = {
+    "Оптимизация": "linear-gradient(135deg, #10b981, #047857)",
+    "Графика": "linear-gradient(135deg, #8b5cf6, #5b21b6)",
+    "Интерфейс": "linear-gradient(135deg, #3b82f6, #1d4ed8)",
+    "PvP и Гриф": "linear-gradient(135deg, #ef4444, #b91c1c)",
+    "Звук и Чат": "linear-gradient(135deg, #f59e0b, #b45309)"
 };
 
-const grid = document.getElementById("modsGrid");
-const searchInput = document.getElementById("searchInput");
-const filterBtns = document.querySelectorAll(".filter-btn");
-let activeCategory = "all";
-
 function renderMods() {
-    const query = searchInput.value.toLowerCase().trim();
-    grid.innerHTML = "";
-
-    const filtered = modsData.filter(mod => {
-        const matchCat = activeCategory === "all" || mod.cat === activeCategory;
-        const matchQuery = mod.name.toLowerCase().includes(query) || mod.desc.toLowerCase().includes(query);
-        return matchCat && matchQuery;
+    const q = searchInput.value.toLowerCase().trim();
+    grid.innerHTML = '';
+    const filtered = modsData.filter(m => {
+        const matchCat = currentCat === 'all' || m.cat === currentCat;
+        const matchText = m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
+        return matchCat && matchText;
     });
 
     filtered.forEach(mod => {
-        const color = categoryColors[mod.cat] || "#10b981";
-        const iconUrl = `https://cdn.modrinth.com/data/${mod.slug}/icon.png`;
-        
-        const card = document.createElement("div");
-        card.className = "mod-card";
+        const card = document.createElement('div');
+        card.className = 'mod-card';
+        const initials = mod.name.replace(/[^A-ZА-Я0-9]/gi, '').slice(0, 2).toUpperCase() || 'MD';
+        const bgGrad = catColors[mod.cat] || 'linear-gradient(135deg, #10b981, #059669)';
+
         card.innerHTML = `
             <div>
                 <div class="mod-top">
-                    <div class="mod-icon-box" style="border-color: ${color}44;">
-                        <img src="${iconUrl}" alt="${mod.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                        <svg class="mod-fallback-svg" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                        </svg>
+                    <div class="mod-icon-wrap" data-slug="${mod.slug}">
+                        <div class="mod-fallback" style="background:${bgGrad}">${initials}</div>
                     </div>
                     <div class="mod-info">
                         <div class="mod-badges">
-                            <span class="mod-cat" style="background: ${color}22; color: ${color};">${mod.cat}</span>
+                            <span class="mod-cat">${mod.cat}</span>
                             <span class="mod-loader">${mod.loader}</span>
                         </div>
-                        <div class="mod-name">${mod.name}</div>
+                        <div class="mod-title" title="${mod.name}">${mod.name}</div>
                     </div>
                 </div>
                 <p class="mod-desc">${mod.desc}</p>
             </div>
-            <a href="https://modrinth.com/mod/${mod.slug}" target="_blank" class="mod-link">Страница мода (Modrinth) ↗</a>
+            <a href="https://modrinth.com/mod/${mod.slug}" target="_blank" rel="noopener" class="mod-link">
+                Страница мода (Modrinth) ↗
+            </a>
         `;
         grid.appendChild(card);
     });
+
+    loadRealIcons(filtered.map(m => m.slug));
 }
 
-searchInput.addEventListener("input", renderMods);
+// Автоматическая подгрузка настоящих логотипов модов через официальный API Modrinth
+async function loadRealIcons(slugs) {
+    if (!slugs.length) return;
+    try {
+        const query = encodeURIComponent(JSON.stringify(slugs));
+        const res = await fetch(`https://api.modrinth.com/v2/projects?ids=${query}`);
+        if (!res.ok) return;
+        const projects = await res.json();
+        projects.forEach(proj => {
+            if (proj.icon_url) {
+                const wrap = document.querySelector(`.mod-icon-wrap[data-slug="${proj.slug}"]`);
+                if (wrap) {
+                    const img = document.createElement('img');
+                    img.src = proj.icon_url;
+                    img.alt = proj.title;
+                    img.onload = () => {
+                        wrap.innerHTML = '';
+                        wrap.appendChild(img);
+                    };
+                }
+            }
+        });
+    } catch (e) {
+        console.log('Иконки загружены в резервном режиме');
+    }
+}
 
-filterBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCategory = btn.dataset.cat;
+tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.dataset.cat;
         renderMods();
     });
 });
 
+searchInput.addEventListener('input', renderMods);
 renderMods();
 </script>
+
 </body>
 </html>
