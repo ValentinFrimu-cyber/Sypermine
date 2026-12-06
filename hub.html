@@ -13,63 +13,48 @@
             --card-inner: rgba(12, 10, 20, 0.75);
             --text: #f8fafc;
             --muted: #94a3b8;
-            --border: rgba(168, 85, 247, 0.25);
+            --border: rgba(168, 85, 247, 0.28);
         }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            letter-spacing: 0.2px;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
         body {
             background-color: var(--bg);
             color: var(--text);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            align-items: center;
             background-image: 
                 linear-gradient(rgba(168, 85, 247, 0.04) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
             background-size: 36px 36px;
-            overflow-x: hidden;
+            padding: 16px;
             position: relative;
+            overflow-x: hidden;
         }
-
         .ambient-glow {
             position: fixed;
             top: -150px;
             left: 50%;
             transform: translateX(-50%);
-            width: 650px;
-            height: 420px;
+            width: 600px;
+            height: 400px;
             border-radius: 50%;
-            filter: blur(115px);
+            filter: blur(110px);
             opacity: 0.35;
             z-index: -1;
             animation: glowShift 8s ease-in-out infinite alternate;
             pointer-events: none;
         }
-
         @keyframes glowShift {
             0% { background: #9333ea; }
             50% { background: #db2777; }
             100% { background: #ef4444; }
         }
-
-        @keyframes neonText {
-            0% { text-shadow: 0 0 12px rgba(168, 85, 247, 0.85), 0 0 30px rgba(147, 51, 234, 0.6); color: #f3e8ff; }
-            50% { text-shadow: 0 0 12px rgba(236, 72, 153, 0.9), 0 0 30px rgba(219, 39, 119, 0.65); color: #fce7f3; }
-            100% { text-shadow: 0 0 12px rgba(239, 68, 68, 0.9), 0 0 30px rgba(220, 38, 38, 0.65); color: #fee2e2; }
-        }
-
         @keyframes borderShift {
-            0% { border-color: rgba(168, 85, 247, 0.35); box-shadow: 0 0 20px rgba(168, 85, 247, 0.12); }
-            50% { border-color: rgba(236, 72, 153, 0.4); box-shadow: 0 0 20px rgba(236, 72, 153, 0.15); }
-            100% { border-color: rgba(239, 68, 68, 0.35); box-shadow: 0 0 20px rgba(239, 68, 68, 0.12); }
+            0% { border-color: rgba(168, 85, 247, 0.35); box-shadow: 0 8px 25px rgba(168, 85, 247, 0.12); }
+            50% { border-color: rgba(236, 72, 153, 0.4); box-shadow: 0 8px 25px rgba(236, 72, 153, 0.15); }
+            100% { border-color: rgba(239, 68, 68, 0.35); box-shadow: 0 8px 25px rgba(239, 68, 68, 0.12); }
         }
-
         @keyframes btnShift {
             0% { background: linear-gradient(135deg, #9333ea, #a855f7); }
             50% { background: linear-gradient(135deg, #db2777, #ec4899); }
@@ -78,498 +63,431 @@
 
         header {
             width: 100%;
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 20px;
+            max-width: 820px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 14px 0 24px;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+            margin-bottom: 28px;
         }
-        .brand-tag {
-            font-size: 13px;
+        .brand {
+            font-size: 14px;
             font-weight: 800;
             letter-spacing: 2px;
-            color: #f8fafc;
+            color: #fff;
             text-decoration: none;
             text-transform: uppercase;
         }
         .back-link {
-            background: rgba(20, 16, 32, 0.85);
-            border: 1px solid rgba(168, 85, 247, 0.35);
-            padding: 8px 16px;
-            border-radius: 99px;
             font-size: 13px;
             font-weight: 600;
-            color: #e9d5ff;
+            color: var(--muted);
             text-decoration: none;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 7px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             transition: 0.2s;
         }
-        .back-link:hover {
-            border-color: #ec4899;
-            color: #fff;
-        }
+        .back-link:hover { color: #fff; border-color: #a855f7; }
 
-        main {
+        .container {
             width: 100%;
-            max-width: 960px;
-            margin: 0 auto;
-            padding: 10px 20px 30px;
+            max-width: 820px;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        .hub-header {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-        .hub-sub {
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: #d8b4fe;
-            margin-bottom: 6px;
-        }
-        .hub-title {
-            font-size: clamp(32px, 6vw, 48px);
-            font-weight: 900;
-            letter-spacing: 3px;
-            animation: neonText 8s ease-in-out infinite alternate;
-        }
-
-        /* Карточка авторизации */
-        .auth-container {
+        .glass-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
             width: 100%;
             max-width: 440px;
-            background: var(--card);
-            border: 1px solid rgba(168, 85, 247, 0.35);
-            border-radius: 22px;
-            padding: 30px;
             animation: borderShift 8s ease-in-out infinite alternate;
-            margin-bottom: 28px;
+            backdrop-filter: blur(12px);
         }
-        .form-label {
+
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 99px;
+            background: rgba(168, 85, 247, 0.16);
+            color: #d8b4fe;
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .sub-text {
+            font-size: 14px;
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .field-group { margin-bottom: 14px; text-align: left; }
+        .field-label {
             display: block;
             font-size: 12px;
             font-weight: 700;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
-            letter-spacing: 1px;
             color: #cbd5e1;
             margin-bottom: 6px;
-            text-align: left;
-        }
-        .input-group {
-            margin-bottom: 16px;
         }
         input {
             width: 100%;
-            padding: 14px 16px;
+            padding: 13px 15px;
             border-radius: 12px;
-            border: 1px solid rgba(168, 85, 247, 0.3);
+            border: 1px solid rgba(168, 85, 247, 0.25);
             background: var(--card-inner);
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: 500;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        input::placeholder {
-            color: #64748b;
-        }
-        input:focus {
-            border-color: #ec4899;
-            box-shadow: 0 0 12px rgba(236, 72, 153, 0.25);
-        }
-        .btn-main {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 12px;
             color: #fff;
             font-size: 15px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            animation: btnShift 8s ease-in-out infinite alternate;
-            transition: transform 0.15s;
-            margin-top: 4px;
-        }
-        .btn-main:active { transform: scale(0.98); }
-        .btn-sec {
-            width: 100%;
-            padding: 13px;
-            border-radius: 12px;
-            border: 1px solid rgba(168, 85, 247, 0.3);
-            background: rgba(255, 255, 255, 0.04);
-            color: #e2e8f0;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 10px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            outline: none;
             transition: 0.2s;
         }
-        .btn-sec:hover {
-            background: rgba(168, 85, 247, 0.15);
-            border-color: #c084fc;
+        input:focus { border-color: #ec4899; box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15); }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.15s, opacity 0.2s;
+            margin-top: 8px;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-neon { color: #fff; animation: btnShift 8s ease-in-out infinite alternate; }
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.04);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.09); }
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
         }
 
-        /* Сетка табличек с фактами */
         .facts-grid {
             width: 100%;
-            max-width: 860px;
+            max-width: 820px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-top: 24px;
         }
         .fact-card {
             background: var(--card);
-            border: 1px solid rgba(168, 85, 247, 0.22);
-            border-radius: 18px;
-            padding: 20px;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-        .fact-card:hover {
-            transform: translateY(-3px);
-            border-color: #ec4899;
-        }
-        .fact-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: rgba(168, 85, 247, 0.16);
-            border: 1px solid rgba(168, 85, 247, 0.35);
-            font-size: 18px;
-            margin-bottom: 12px;
-        }
-        .fact-title {
-            font-size: 16px;
-            font-weight: 800;
-            color: #f8fafc;
-            margin-bottom: 6px;
-        }
-        .fact-text {
-            font-size: 13px;
-            color: var(--muted);
-            line-height: 1.55;
-        }
-
-        /* ЛИЧНЫЙ КАБИНЕТ (ПОСЛЕ ВХОДА) */
-        .dashboard {
-            width: 100%;
-            max-width: 860px;
-        }
-        .nav-tabs {
-            display: flex;
-            gap: 10px;
-            background: var(--card);
-            border: 1px solid rgba(168, 85, 247, 0.25);
-            padding: 6px;
+            border: 1px solid rgba(168, 85, 247, 0.2);
             border-radius: 16px;
+            padding: 18px;
+            text-align: left;
+        }
+        .fact-icon { font-size: 20px; margin-bottom: 8px; display: block; }
+        .fact-title { font-size: 15px; font-weight: 800; color: #f3e8ff; margin-bottom: 6px; }
+        .fact-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+        .hub-wrapper { width: 100%; max-width: 820px; }
+        .tabs-bar {
+            display: flex;
+            gap: 8px;
+            background: var(--card);
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid rgba(168, 85, 247, 0.25);
             margin-bottom: 20px;
             overflow-x: auto;
         }
         .tab-btn {
             flex: 1;
-            padding: 11px 16px;
+            padding: 11px 14px;
             border: none;
-            border-radius: 11px;
+            border-radius: 10px;
             background: transparent;
             color: var(--muted);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
+            letter-spacing: 0.5px;
             cursor: pointer;
             white-space: nowrap;
             transition: 0.2s;
         }
         .tab-btn.active {
-            background: linear-gradient(135deg, rgba(147, 51, 234, 0.35), rgba(236, 72, 153, 0.35));
+            background: rgba(168, 85, 247, 0.22);
             color: #fff;
-            border: 1px solid rgba(236, 72, 153, 0.45);
+            border: 1px solid rgba(168, 85, 247, 0.4);
         }
 
-        .profile-layout {
+        .profile-grid {
             display: grid;
-            grid-template-columns: 260px 1fr;
+            grid-template-columns: 220px 1fr;
             gap: 20px;
         }
-        @media (max-width: 720px) {
-            .profile-layout { grid-template-columns: 1fr; }
+        @media (max-width: 680px) {
+            .profile-grid { grid-template-columns: 1fr; }
         }
-
         .skin-panel {
             background: var(--card);
-            border: 1px solid rgba(168, 85, 247, 0.35);
+            border: 1px solid var(--border);
             border-radius: 20px;
-            padding: 24px;
-            text-align: center;
+            padding: 24px 16px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            animation: borderShift 8s ease-in-out infinite alternate;
+            text-align: center;
         }
-        .skin-render {
-            width: 130px;
-            height: 210px;
+        .skin-3d {
+            height: 185px;
             object-fit: contain;
-            filter: drop-shadow(0 12px 18px rgba(147, 51, 234, 0.45));
+            filter: drop-shadow(0 10px 18px rgba(168, 85, 247, 0.35));
             margin-bottom: 14px;
         }
-        .rank-badge {
-            background: rgba(168, 85, 247, 0.2);
-            color: #e9d5ff;
-            border: 1px solid rgba(168, 85, 247, 0.4);
-            padding: 4px 12px;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-        .player-nick {
-            font-size: 24px;
-            font-weight: 900;
-            color: #fff;
-        }
-
         .info-panel {
             background: var(--card);
-            border: 1px solid rgba(168, 85, 247, 0.25);
+            border: 1px solid var(--border);
             border-radius: 20px;
             padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
-        .stats-cards {
+        .stats-boxes {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 12px;
-            margin-bottom: 20px;
+            margin: 18px 0;
         }
         .stat-box {
             background: var(--card-inner);
-            border: 1px solid rgba(168, 85, 247, 0.2);
+            border: 1px solid rgba(168, 85, 247, 0.18);
             border-radius: 14px;
-            padding: 16px;
+            padding: 14px;
         }
-        .stat-name {
-            font-size: 12px;
-            color: var(--muted);
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-        .stat-num {
-            font-size: 20px;
-            font-weight: 800;
-            color: #fff;
-        }
+        .stat-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 700; }
+        .stat-num { font-size: 18px; font-weight: 800; margin-top: 4px; color: #fff; }
 
-        .xp-wrap {
+        .xp-bar-wrap { margin-top: 8px; }
+        .xp-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+        .xp-track { width: 100%; height: 8px; background: #161324; border-radius: 99px; overflow: hidden; }
+        .xp-fill { width: 15%; height: 100%; background: linear-gradient(90deg, #9333ea, #ec4899); border-radius: 99px; }
+
+        .qr-box {
+            margin-top: 16px;
+            text-align: center;
             background: var(--card-inner);
-            border: 1px solid rgba(168, 85, 247, 0.2);
+            padding: 18px;
             border-radius: 14px;
-            padding: 16px;
-            margin-bottom: 18px;
+            border: 1px solid rgba(168, 85, 247, 0.3);
         }
-        .xp-top {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-        .xp-bar {
-            width: 100%;
-            height: 10px;
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 99px;
-            overflow: hidden;
-        }
-        .xp-fill {
-            width: 15%;
-            height: 100%;
-            background: linear-gradient(90deg, #9333ea, #ec4899);
-            border-radius: 99px;
-        }
-
-        .btn-danger {
-            width: 100%;
-            padding: 13px;
+        .qr-img {
+            width: 170px;
+            height: 170px;
+            background: #fff;
+            padding: 8px;
             border-radius: 12px;
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            background: rgba(239, 68, 68, 0.14);
-            color: #fca5a5;
-            font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .btn-danger:hover {
-            background: rgba(239, 68, 68, 0.25);
-            color: #fff;
+            margin: 10px auto 14px;
+            display: block;
         }
 
         .hidden { display: none !important; }
-
-        footer {
-            text-align: center;
-            padding: 24px 20px;
-            color: #64748b;
-            font-size: 13px;
-        }
     </style>
 </head>
 <body>
     <div class="ambient-glow"></div>
 
     <header>
-        <a href="index.html" class="brand-tag">⚡ SYPERMINE NETWORK</a>
+        <a href="index.html" class="brand">⚡ SYPERMINE HUB</a>
         <a href="index.html" class="back-link">← На главную</a>
     </header>
 
-    <main>
-        <div class="hub-header">
-            <div class="hub-sub">Единый аккаунт игрока</div>
-            <h1 class="hub-title">SYPERHUB</h1>
-        </div>
+    <div class="container">
+        <div id="auth-screen" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+            <div class="glass-card">
+                <div style="text-align: center;">
+                    <span class="badge">SYPERHUB ID</span>
+                </div>
+                <h1>Вход в кабинет</h1>
+                <p class="sub-text">Единый профиль игрока для сервера, статистики и бонусов SYPERMINE</p>
 
-        <!-- ЭКРАН 1: АВТОРИЗАЦИЯ И ТАБЛИЧКИ С ФАКТАМИ -->
-        <div id="auth-view" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
-            <div class="auth-container">
-                <div class="input-group">
-                    <label class="form-label" for="nick">Игровой никнейм</label>
-                    <input type="text" id="nick" placeholder="Например: Mrhellomine" autocomplete="off">
+                <div id="login-step-1">
+                    <div class="field-group">
+                        <label class="field-label">Игровой никнейм</label>
+                        <input type="text" id="nick" placeholder="Например: Mrhellomine" autocomplete="username">
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label">Пароль аккаунта</label>
+                        <input type="password" id="pass" placeholder="Минимум 6 символов" autocomplete="current-password">
+                    </div>
+
+                    <button class="btn btn-neon" onclick="loginPlayer()">Войти в аккаунт</button>
+                    <button class="btn btn-outline" onclick="registerPlayer()">Создать новый профиль</button>
                 </div>
-                <div class="input-group">
-                    <label class="form-label" for="pass">Пароль от аккаунта</label>
-                    <input type="password" id="pass" placeholder="Минимум 6 символов">
+
+                <div id="login-step-2" class="hidden">
+                    <div class="field-group">
+                        <label class="field-label">Код подтверждения 2FA (6 цифр)</label>
+                        <input type="text" id="login-2fa-code" placeholder="000000" maxlength="6" style="text-align: center; letter-spacing: 6px; font-size: 20px; font-weight: 800;">
+                    </div>
+                    <button class="btn btn-neon" onclick="verifyLogin2FA()">Подтвердить вход</button>
+                    <button class="btn btn-outline" onclick="cancelLogin2FA()">Назад</button>
                 </div>
-                <button class="btn-main" onclick="loginPlayer()">Войти в SyperHub</button>
-                <button class="btn-sec" onclick="registerPlayer()">Создать новый профиль</button>
             </div>
 
-            <!-- КРАСИВЫЕ ТАБЛИЧКИ С ФАКТАМИ ПОД ЛОГИНОМ -->
             <div class="facts-grid">
                 <div class="fact-card">
-                    <div class="fact-icon">🛡️</div>
+                    <span class="fact-icon">🛡️</span>
                     <div class="fact-title">Зачем нужна защита и 2FA?</div>
-                    <div class="fact-text">Двухфакторная защита и сложный уникальный пароль спасают твой донат, ресурсы и прогресс от взлома, даже если кто-то узнает твой ник на сервере.</div>
+                    <div class="fact-desc">Никогда не ставь пароль от почты или лицензии. Привязка профиля и двухфакторная защита спасают донат и ресурсы от взлома.</div>
                 </div>
                 <div class="fact-card">
-                    <div class="fact-icon">⚡</div>
+                    <span class="fact-icon">⚡</span>
                     <div class="fact-title">Единая экосистема</div>
-                    <div class="fact-text">Один аккаунт SyperHub связывает сайт, статистику гриферского сервера 1.21.1+ и будущий фирменный лаунчер проекта.</div>
+                    <div class="fact-desc">Один аккаунт для сайта, будущего лаунчера SyperLauncher и отслеживания места в таблице лидеров сервера 1.21.1+.</div>
                 </div>
                 <div class="fact-card">
-                    <div class="fact-icon">💎</div>
-                    <div class="fact-title">Бонусы и статистика</div>
-                    <div class="fact-text">Отслеживай уровень аккаунта, баланс монет, статус привилегии и свой 3D-скин прямо из браузера на телефоне или ПК.</div>
+                    <span class="fact-icon">🎁</span>
+                    <div class="fact-title">Уровни и награды</div>
+                    <div class="fact-desc">За активность на сервере и участие в ивентах начисляется опыт аккаунта, открывающий уникальные префиксы и кейсы.</div>
                 </div>
             </div>
         </div>
 
-        <!-- ЭКРАН 2: ЛИЧНЫЙ КАБИНЕТ ПОСЛЕ ВХОДА -->
-        <div id="dashboard-view" class="dashboard hidden">
-            <div class="nav-tabs">
-                <button class="tab-btn active" onclick="switchTab('profile', this)">👤 Профиль</button>
-                <button class="tab-btn" onclick="switchTab('facts', this)">📚 Инфо и 2FA</button>
-                <button class="tab-btn" onclick="switchTab('security', this)">🔐 Безопасность</button>
+        <div id="profile-screen" class="hub-wrapper hidden">
+            <div class="tabs-bar">
+                <button class="tab-btn active" onclick="switchTab('main', this)">👤 Мой профиль</button>
+                <button class="tab-btn" onclick="switchTab('facts', this)">🛡️ Защита и 2FA</button>
+                <button class="tab-btn" onclick="switchTab('security', this)">⚙️ Настройки и 2FA</button>
             </div>
 
-            <!-- ВКЛАДКА 1: ПРОФИЛЬ -->
-            <div id="tab-profile" class="profile-layout">
+            <div id="tab-main" class="profile-grid">
                 <div class="skin-panel">
-                    <img id="player-skin" class="skin-render" src="" alt="3D Скин">
-                    <span class="rank-badge">ИГРОК</span>
-                    <div id="player-name" class="player-nick">Никнейм</div>
+                    <img id="player-skin-3d" class="skin-3d" src="" alt="3D Скин">
+                    <span class="badge" style="margin-bottom: 4px;">ONLINE ID</span>
+                    <div style="font-size: 12px; color: var(--muted);">3D-модель скина</div>
                 </div>
 
                 <div class="info-panel">
                     <div>
-                        <div class="stats-cards">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                            <h2 id="player-name" style="font-size: 26px; font-weight: 900;">Игрок</h2>
+                            <span class="badge" style="margin: 0;">SYPERMINE 1.21.1+</span>
+                        </div>
+                        <p style="font-size: 13px; color: var(--muted); margin-top: 4px;">Официальный паспорт участника проекта</p>
+
+                        <div class="stats-boxes">
                             <div class="stat-box">
-                                <div class="stat-name">Баланс монет</div>
-                                <div class="stat-num" style="color: #f472b6;">0 🪙</div>
+                                <div class="stat-lbl">Привилегия</div>
+                                <div class="stat-num" style="color: #d8b4fe;">Игрок</div>
                             </div>
                             <div class="stat-box">
-                                <div class="stat-name">Текущий уровень</div>
-                                <div class="stat-num" style="color: #c084fc;">1 LVL</div>
+                                <div class="stat-lbl">Баланс монет</div>
+                                <div class="stat-num">0 🪙</div>
                             </div>
                             <div class="stat-box">
-                                <div class="stat-name">Статус защиты</div>
-                                <div class="stat-num" style="color: #34d399; font-size: 16px;">Активна ✓</div>
+                                <div class="stat-lbl">Статус защиты</div>
+                                <div id="security-status" class="stat-num" style="color: #fbbf24;">Базовый</div>
                             </div>
                             <div class="stat-box">
-                                <div class="stat-name">Версия сервера</div>
-                                <div class="stat-num" style="font-size: 16px;">1.21.1+</div>
+                                <div class="stat-lbl">IP Сервера</div>
+                                <div class="stat-num" style="font-size: 13px; color: #34d399; cursor: pointer;" onclick="copyServerIP()">sypermine.exaroton.me 📋</div>
                             </div>
                         </div>
 
-                        <div class="xp-wrap">
+                        <div class="xp-bar-wrap">
                             <div class="xp-top">
-                                <span>Прогресс до 2 LVL</span>
-                                <span style="color: #d8b4fe;">150 / 1000 XP</span>
+                                <span>Уровень аккаунта: 1 LVL</span>
+                                <span>15 / 100 XP</span>
                             </div>
-                            <div class="xp-bar">
+                            <div class="xp-track">
                                 <div class="xp-fill"></div>
                             </div>
                         </div>
                     </div>
 
-                    <button class="btn-sec" onclick="copyServerIP()">📋 Скопировать IP: sypermine.exaroton.me:56005</button>
+                    <button class="btn btn-danger" style="margin-top: 22px;" onclick="logoutPlayer()">Выйти из аккаунта</button>
                 </div>
             </div>
 
-            <!-- ВКЛАДКА 2: ТАБЛИЧКИ С ФАКТАМИ -->
-            <div id="tab-facts" class="facts-grid hidden">
+            <div id="tab-facts" class="facts-grid hidden" style="margin-top: 0;">
                 <div class="fact-card">
-                    <div class="fact-icon">🛡️</div>
-                    <div class="fact-title">Как работает 2FA защита?</div>
-                    <div class="fact-text">При включённой двухфакторной проверке вход в аккаунт с нового устройства требует подтверждения. Это полностью блокирует угон аккаунта по слитым базам.</div>
+                    <span class="fact-icon">🔐</span>
+                    <div class="fact-title">Что такое 2FA (Двухфакторка)?</div>
+                    <div class="fact-desc">Это второй замок на твоём аккаунте. Даже если злоумышленник узнает пароль, он не сможет зайти без подтверждения с твоего телефона.</div>
                 </div>
                 <div class="fact-card">
-                    <div class="fact-icon">🔑</div>
-                    <div class="fact-title">Правило разных паролей</div>
-                    <div class="fact-text">Никогда не ставь на игровых серверах такой же пароль, как от своей почты или ВК. Для SyperHub используй отдельный пароль от 8 символов.</div>
+                    <span class="fact-icon">🚫</span>
+                    <div class="fact-title">Защита от стиллеров в модах</div>
+                    <div class="fact-desc">Качай моды только с Modrinth или из раздела SyperMods. Левые сборки с YouTube часто воруют сессии и пароли от серверов.</div>
                 </div>
                 <div class="fact-card">
-                    <div class="fact-icon">🚀</div>
-                    <div class="fact-title">Прокачка уровня</div>
-                    <div class="fact-text">За игру на сервере и участие в ивентах начисляется опыт (XP), который открывает новые значки в профиле и доступ к закрытым тестам лаунчера.</div>
+                    <span class="fact-icon">🔑</span>
+                    <div class="fact-title">Уникальный пароль</div>
+                    <div class="fact-desc">Используй для SYPERMINE отдельный пароль из букв и цифр, который не совпадает с твоим паролем от ВКонтакте, Discord или почты.</div>
                 </div>
             </div>
 
-            <!-- ВКЛАДКА 3: БЕЗОПАСНОСТЬ -->
-            <div id="tab-security" class="auth-container hidden" style="max-width: 100%; margin-bottom: 0;">
-                <h3 style="margin-bottom: 6px; font-size: 18px;">Управление безопасностью</h3>
-                <p style="color: var(--muted); font-size: 13px; margin-bottom: 18px;">Здесь ты можешь обновить пароль от своего профиля или завершить текущую сессию.</p>
-                
-                <div class="input-group">
-                    <label class="form-label" for="new-pass">Новый пароль</label>
-                    <input type="password" id="new-pass" placeholder="Введи новый пароль (от 6 символов)">
+            <div id="tab-security" class="glass-card hidden" style="margin: 0 auto;">
+                <h2 style="font-size: 20px; margin-bottom: 6px;">Безопасность и 2FA</h2>
+                <p class="sub-text" style="text-align: left; margin-bottom: 18px;">Управляй паролем и двухфакторной защитой аккаунта</p>
+
+                <div class="field-group">
+                    <label class="field-label">Новый пароль</label>
+                    <input type="password" id="new-pass" placeholder="Минимум 6 символов">
                 </div>
-                <button class="btn-main" onclick="changePassword()">Обновить пароль</button>
-                <button class="btn-danger" onclick="logoutPlayer()">Выйти из аккаунта</button>
+                <button class="btn btn-neon" onclick="changePassword()">Сохранить новый пароль</button>
+
+                <hr style="border: 0; border-top: 1px solid rgba(168, 85, 247, 0.2); margin: 22px 0;">
+
+                <h3 style="font-size: 16px; margin-bottom: 6px;">Двухфакторная защита (2FA)</h3>
+                <p id="mfa-desc" style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">Привяжи Google Authenticator, Яндекс Ключ или Пароли iPhone для защиты входа.</p>
+
+                <button id="btn-start-2fa" class="btn btn-outline" onclick="start2FA()">🛡️ Подключить 2FA</button>
+
+                <div id="qr-2fa-box" class="qr-box hidden">
+                    <p style="font-size: 12px; color: #cbd5e1;">Отсканируй QR-код в приложении-аутентификаторе и введи 6 цифр:</p>
+                    <img id="qr-2fa-img" class="qr-img" src="" alt="QR код 2FA">
+                    <input type="text" id="code-2fa" placeholder="000000" maxlength="6" style="text-align: center; letter-spacing: 5px; font-weight: 800; margin-bottom: 10px;">
+                    <button class="btn btn-neon" onclick="confirm2FA()">Подтвердить 2FA</button>
+                </div>
             </div>
         </div>
-    </main>
-
-    <footer>
-        © 2026 SYPERMINE NETWORK. Не связано с Mojang AB.
-    </footer>
+    </div>
 
     <script>
+        let enrollFactorId = null;
+        let loginFactorId = null;
+
         function switchTab(tabName, btn) {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
 
-            document.getElementById('tab-profile').classList.add('hidden');
+            document.getElementById('tab-main').classList.add('hidden');
             document.getElementById('tab-facts').classList.add('hidden');
             document.getElementById('tab-security').classList.add('hidden');
 
@@ -584,19 +502,51 @@
         async function checkUser() {
             const { data: { user } } = await db.auth.getUser();
             if (user) {
+                const { data: aalData } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
+                if (aalData && aalData.nextLevel === 'aal2' && aalData.currentLevel !== 'aal2') {
+                    const { data: factors } = await db.auth.mfa.listFactors();
+                    const totpFactor = factors.totp.find(f => f.status === 'verified');
+                    if (totpFactor) {
+                        loginFactorId = totpFactor.id;
+                        document.getElementById('login-step-1').classList.add('hidden');
+                        document.getElementById('login-step-2').classList.remove('hidden');
+                        return;
+                    }
+                }
+
                 const nickname = user.user_metadata.username || 'Игрок';
-                document.getElementById('auth-view').classList.add('hidden');
-                document.getElementById('dashboard-view').classList.remove('hidden');
+                document.getElementById('auth-screen').classList.add('hidden');
+                document.getElementById('profile-screen').classList.remove('hidden');
                 document.getElementById('player-name').innerText = nickname;
-                // Загрузка 3D-скина в полный рост с запасным вариантом
-                const skinImg = document.getElementById('player-skin');
-                skinImg.src = `https://visage.surgeplay.com/full/384/${nickname}`;
-                skinImg.onerror = () => {
-                    skinImg.src = `https://minotar.net/armor/body/${nickname}/150.png`;
-                };
+                document.getElementById('player-skin-3d').src = `https://visage.surgeplay.com/full/256/${nickname}`;
+
+                update2FAStatus();
             } else {
-                document.getElementById('auth-view').classList.remove('hidden');
-                document.getElementById('dashboard-view').classList.add('hidden');
+                document.getElementById('auth-screen').classList.remove('hidden');
+                document.getElementById('profile-screen').classList.add('hidden');
+                document.getElementById('login-step-1').classList.remove('hidden');
+                document.getElementById('login-step-2').classList.add('hidden');
+            }
+        }
+
+        async function update2FAStatus() {
+            const { data: factors } = await db.auth.mfa.listFactors();
+            const isVerified = factors && factors.totp && factors.totp.some(f => f.status === 'verified');
+            const statusEl = document.getElementById('security-status');
+            const btnStart = document.getElementById('btn-start-2fa');
+            const mfaDesc = document.getElementById('mfa-desc');
+
+            if (isVerified) {
+                statusEl.innerText = '2FA Включена 🛡️';
+                statusEl.style.color = '#34d399';
+                btnStart.innerText = '✅ 2FA уже активна';
+                btnStart.disabled = true;
+                mfaDesc.innerText = 'Твой аккаунт надёжно защищён двухфакторной аутентификацией.';
+            } else {
+                statusEl.innerText = 'Базовый';
+                statusEl.style.color = '#fbbf24';
+                btnStart.innerText = '🛡️ Подключить 2FA';
+                btnStart.disabled = false;
             }
         }
 
@@ -616,7 +566,7 @@
             if (error) {
                 alert('Ошибка регистрации: ' + error.message);
             } else {
-                alert('✅ Аккаунт создан! Добро пожаловать в SyperHub.');
+                alert('✅ Профиль создан! Добро пожаловать в SYPERMINE.');
                 checkUser();
             }
         }
@@ -637,16 +587,76 @@
             }
         }
 
+        async function verifyLogin2FA() {
+            const code = document.getElementById('login-2fa-code').value.trim();
+            if (code.length !== 6) return alert('Введи 6 цифр из приложения!');
+
+            const { data: challengeData, error: challengeError } = await db.auth.mfa.challenge({ factorId: loginFactorId });
+            if (challengeError) return alert('Ошибка: ' + challengeError.message);
+
+            const { error: verifyError } = await db.auth.mfa.verify({
+                factorId: loginFactorId,
+                challengeId: challengeData.id,
+                code: code
+            });
+
+            if (verifyError) {
+                alert('❌ Неверный код 2FA!');
+            } else {
+                document.getElementById('login-2fa-code').value = '';
+                checkUser();
+            }
+        }
+
+        async function cancelLogin2FA() {
+            await db.auth.signOut();
+            checkUser();
+        }
+
+        async function start2FA() {
+            const { data, error } = await db.auth.mfa.enroll({ factorType: 'totp' });
+            if (error) {
+                return alert('Ошибка запуска 2FA: ' + error.message);
+            }
+            enrollFactorId = data.id;
+            document.getElementById('qr-2fa-img').src = data.totp.qr_code;
+            document.getElementById('qr-2fa-box').classList.remove('hidden');
+            document.getElementById('btn-start-2fa').classList.add('hidden');
+        }
+
+        async function confirm2FA() {
+            const code = document.getElementById('code-2fa').value.trim();
+            if (code.length !== 6) return alert('Введи ровно 6 цифр из приложения!');
+
+            const { data: challengeData, error: challengeError } = await db.auth.mfa.challenge({ factorId: enrollFactorId });
+            if (challengeError) return alert('Ошибка: ' + challengeError.message);
+
+            const { error: verifyError } = await db.auth.mfa.verify({
+                factorId: enrollFactorId,
+                challengeId: challengeData.id,
+                code: code
+            });
+
+            if (verifyError) {
+                alert('❌ Неверный код! Попробуй ещё раз.');
+            } else {
+                alert('✅ Двухфакторная защита (2FA) успешно включена!');
+                document.getElementById('qr-2fa-box').classList.add('hidden');
+                update2FAStatus();
+            }
+        }
+
         async function changePassword() {
             const newPassword = document.getElementById('new-pass').value;
             if (newPassword.length < 6) {
                 return alert('Новый пароль должен быть не короче 6 символов!');
             }
+
             const { error } = await db.auth.updateUser({ password: newPassword });
             if (error) {
                 alert('Ошибка смены пароля: ' + error.message);
             } else {
-                alert('✅ Пароль успешно изменён!');
+                alert('✅ Пароль успешно обновлён!');
                 document.getElementById('new-pass').value = '';
             }
         }
