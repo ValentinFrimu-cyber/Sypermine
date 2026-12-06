@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYCRAFT — Игровой сервер Minecraft</title>
+    <style>
+        :root {
+            --bg: #0d0f14;
+            --card: #161a23;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --border: #262c3a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        /* Шапка */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1100px; margin: 0 auto; padding: 20px;
+        }
+        .logo { font-size: 24px; font-weight: 800; letter-spacing: 1px; color: var(--accent); }
+        nav a { color: var(--muted); text-decoration: none; margin-left: 24px; font-weight: 500; transition: 0.2s; }
+        nav a:hover { color: var(--text); }
+
+        /* Главный экран */
+        .hero {
+            text-align: center; padding: 80px 20px 60px; max-width: 800px; margin: 0 auto;
+        }
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 6px 16px; border-radius: 99px; font-size: 14px; color: var(--accent); margin-bottom: 24px;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+        .dot.offline { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+        h1 { font-size: 48px; font-weight: 900; margin-bottom: 16px; line-height: 1.1; }
+        .hero p { color: var(--muted); font-size: 18px; margin-bottom: 32px; }
+
+        /* Кнопка IP */
+        .ip-box {
+            display: inline-flex; align-items: center; gap: 16px;
+            background: var(--card); border: 1px solid var(--border);
+            padding: 12px 16px 12px 24px; border-radius: 14px; cursor: pointer; transition: 0.2s;
+        }
+        .ip-box:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .ip-text { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; }
+        .copy-btn {
+            background: var(--accent); color: #000; border: none; padding: 10px 18px;
+            border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.2s;
+        }
+        .copy-btn:hover { background: var(--accent-hover); }
+
+        /* Секция Доната */
+        .section { max-width: 1100px; margin: 40px auto; padding: 20px; }
+        .section-title { font-size: 32px; font-weight: 800; text-align: center; margin-bottom: 40px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .card {
+            background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+            padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+            transition: 0.25s;
+        }
+        .card:hover { border-color: var(--accent); transform: translateY(-4px); }
+        .rank-name { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+        .price { font-size: 32px; font-weight: 900; color: var(--accent); margin-bottom: 20px; }
+        .features { list-style: none; color: var(--muted); margin-bottom: 28px; }
+        .features li { margin-bottom: 10px; padding-left: 20px; position: relative; }
+        .features li::before { content: "✓"; color: var(--accent); position: absolute; left: 0; font-weight: bold; }
+        .buy-btn {
+            display: block; text-align: center; background: var(--accent); color: #000;
+            text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 800; transition: 0.2s;
+        }
+        .buy-btn:hover { background: var(--accent-hover); }
+
+        /* Уведомление */
+        .toast {
+            position: fixed; bottom: 24px; right: 24px; background: var(--accent); color: #000;
+            padding: 12px 24px; border-radius: 12px; font-weight: 700; opacity: 0;
+            pointer-events: none; transition: 0.3s; transform: translateY(10px);
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); margin-top: 60px; }
+        @media (max-width: 600px) { h1 { font-size: 34px; } nav { display: none; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">MYCRAFT</div>
+    <nav>
+        <a href="#donate">Донат</a>
+        <a href="#rules">Правила</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="status-badge">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Готов к игре (укажите IP в коде)</span>
+    </div>
+    <h1>Твоё лучшее выживание без вайпов</h1>
+    <p>Уникальные механики, честная администрация и стабильный TPS. Заходи прямо сейчас с версии 1.16.5 — 1.21.4!</p>
+    
+    <div class="ip-box" onclick="copyIP()">
+        <span class="ip-text" id="server-ip">твойсервер.exaroton.me</span>
+        <button class="copy-btn">Скопировать IP</button>
+    </div>
+</section>
+
+<section class="section" id="donate">
+    <h2 class="section-title">Привилегии сервера</h2>
+    <div class="grid">
+        <!-- Карточка 1 -->
+        <div class="card">
+            <div>
+                <div class="rank-name">VIP</div>
+                <div class="price">99 ₽</div>
+                <ul class="features">
+                    <li>Префикс [VIP] в чате и табе</li>
+                    <li>Доступ к команде /fly в лобби</li>
+                    <li>3 точки дома (/sethome)</li>
+                    <li>Уникальный набор /kit vip</li>
+                </ul>
+            </div>
+            <a href="#donate" class="buy-btn">Купить VIP</a>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="card">
+            <div>
+                <div class="rank-name">PREMIUM</div>
+                <div class="price">249 ₽</div>
+                <ul class="features">
+                    <li>Все возможности VIP</li>
+                    <li>Починка предметов /repair</li>
+                    <li>5 точек дома (/sethome)</li>
+                    <li>Набор брони и ресурсов /kit premium</li>
+                </ul>
+            </div>
+            <a href="#donate" class="buy-btn">Купить PREMIUM</a>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="card">
+            <div>
+                <div class="rank-name">LEGEND</div>
+                <div class="price">499 ₽</div>
+                <ul class="features">
+                    <li>Все возможности PREMIUM</li>
+                    <li>Креатив-доступ к гардеробу</li>
+                    <li>10 точек дома и сохранение инвентаря</li>
+                    <li>Топовый набор /kit legend</li>
+                </ul>
+            </div>
+            <a href="#donate" class="buy-btn">Купить LEGEND</a>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="rules">
+    <h2 class="section-title">Основные правила</h2>
+    <div class="card">
+        <ul class="features">
+            <li>Запрещено использование читов, X-Ray и стороннего ПО, дающего преимущество.</li>
+            <li>Запрещены оскорбления игроков и администрации в общем чате.</li>
+            <li>Запрещено намеренно создавать лаг-машины для нагрузки на сервер.</li>
+        </ul>
+    </div>
+</section>
+
+<footer id="contacts">
+    © 2026 MYCRAFT. Сервер не связан с Mojang AB.
+</footer>
+
+<div class="toast" id="toast">IP-адрес скопирован в буфер обмена!</div>
+
+<script>
+    const serverIP = "твойсервер.exaroton.me"; // Впиши сюда свой IP от exaroton
+
+    function copyIP() {
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(serverIP);
+        }
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+</script>
+
+</body>
+</html>
