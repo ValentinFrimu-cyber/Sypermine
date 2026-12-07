@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="heleket" content="1a1ff9f3" />
     <title>SYPERMINE — Единая игровая экосистема</title>
     <style>
         :root {
@@ -24,7 +25,6 @@
             position: relative;
         }
 
-        /* Шейдерные обои Minecraft */
         .shader-wallpaper {
             position: fixed;
             inset: 0;
@@ -36,7 +36,6 @@
                 linear-gradient(180deg, #0d0818 0%, #140b24 45%, #08070d 100%);
         }
 
-        /* Лучи солнца как в BSL Shaders */
         .god-rays {
             position: fixed;
             top: -120px;
@@ -113,7 +112,6 @@
             50% { transform: translateY(-10px) rotate(4deg); }
         }
 
-        /* Верхняя панель */
         header {
             width: 100%;
             max-width: 1020px;
@@ -137,7 +135,6 @@
             gap: 8px;
         }
 
-        /* Правый верхний угол: Онлайн + Кнопка меню (как в топ-проектах) */
         .header-right {
             display: flex;
             align-items: center;
@@ -168,7 +165,6 @@
         }
         .dot.off { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
 
-        /* Кнопка бургер-меню в правом верхнем углу */
         .menu-trigger {
             display: inline-flex;
             align-items: center;
@@ -218,7 +214,6 @@
             transform: translateY(-5.5px) rotate(-45deg);
         }
 
-        /* Выпадающая шторка-меню в правом верхнем углу */
         .top-drawer {
             position: fixed;
             top: 72px;
@@ -334,7 +329,6 @@
             color: #fff;
         }
 
-        /* Главный блок */
         main {
             width: 100%;
             max-width: 1020px;
@@ -345,7 +339,6 @@
             z-index: 5;
         }
 
-        /* 3D Сцена Minecraft: Скин + 3D Блок + Зачарованная Кирка */
         .mc-3d-showcase {
             display: flex;
             align-items: center;
@@ -355,7 +348,6 @@
             perspective: 900px;
         }
 
-        /* 3D Голова Скина Minecraft */
         .mc-skin-head {
             width: 58px;
             height: 58px;
@@ -376,11 +368,8 @@
         .skin-front {
             transform: rotateY(0deg) translateZ(29px);
             background: 
-                /* Волосы сверху */
                 linear-gradient(180deg, #2e1065 0%, #2e1065 26%, transparent 26%),
-                /* Левый глаз */
                 radial-gradient(circle at 28% 54%, #ec4899 10%, #ffffff 11%, #ffffff 18%, transparent 19%),
-                /* Правый глаз */
                 radial-gradient(circle at 72% 54%, #ec4899 10%, #ffffff 11%, #ffffff 18%, transparent 19%),
                 #e0aa84;
             box-shadow: 0 0 18px rgba(236, 72, 153, 0.45);
@@ -391,7 +380,6 @@
         .skin-top    { transform: rotateX(90deg) translateZ(29px); background: #3b0764; }
         .skin-bottom { transform: rotateX(-90deg) translateZ(29px); background: #b58360; }
 
-        /* Центральный 3D Куб Логотипа */
         .cube-3d {
             width: 66px;
             height: 66px;
@@ -423,7 +411,6 @@
         .face-top    { transform: rotateX(90deg) translateZ(33px); }
         .face-bottom { transform: rotateX(-90deg) translateZ(33px); }
 
-        /* Зачарованная 3D Пиксельная Кирка */
         .mc-pickaxe-3d {
             width: 62px;
             height: 62px;
@@ -458,7 +445,6 @@
             line-height: 1.6;
         }
 
-        /* Блок IP */
         .ip-bar {
             display: inline-flex;
             align-items: center;
@@ -499,7 +485,6 @@
 
         .copy-btn:active { transform: scale(0.96); }
 
-        /* Сетка кнопок субпроектов */
         .portal-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -613,6 +598,11 @@
             z-index: 5;
         }
 
+        footer a {
+            color: #c084fc;
+            text-decoration: none;
+        }
+
         .toast {
             position: fixed;
             bottom: 24px;
@@ -654,7 +644,6 @@
                 <span id="status-text">Онлайн: 0 / 100</span>
             </div>
 
-            <!-- Кнопка меню в правом верхнем углу -->
             <button class="menu-trigger" id="menu-btn" onclick="toggleDrawer()" aria-label="Открыть меню">
                 <div class="hamburger-bars">
                     <span></span>
@@ -666,7 +655,6 @@
         </div>
     </header>
 
-    <!-- Выпадающее меню в правом верхнем углу -->
     <aside class="top-drawer" id="top-drawer">
         <div class="drawer-header">
             <span class="drawer-title">Навигация SYPERMINE</span>
@@ -713,9 +701,7 @@
     </aside>
 
     <main>
-        <!-- 3D Сцена Minecraft: Скин + 3D Куб + Зачарованная Кирка -->
         <div class="mc-3d-showcase">
-            <!-- 3D Скин игрока -->
             <div class="mc-skin-head" title="3D Скин игрока">
                 <div class="skin-face skin-front"></div>
                 <div class="skin-face skin-back"></div>
@@ -725,7 +711,6 @@
                 <div class="skin-face skin-bottom"></div>
             </div>
 
-            <!-- 3D Куб логотип -->
             <div class="cube-3d" title="SYPERMINE Core">
                 <div class="cube-face face-front">S</div>
                 <div class="cube-face face-back">M</div>
@@ -735,7 +720,6 @@
                 <div class="cube-face face-bottom">M</div>
             </div>
 
-            <!-- Зачарованная пиксельная кирка SVG -->
             <svg class="mc-pickaxe-3d" viewBox="0 0 16 16" shape-rendering="crispEdges" title="Зачарованная кирка">
                 <rect x="4" y="2" width="6" height="2" fill="#ec4899"/>
                 <rect x="10" y="3" width="2" height="2" fill="#c084fc"/>
@@ -879,7 +863,8 @@
     </main>
 
     <footer>
-        © 2026 SYPERMINE NETWORK. Не связано с Mojang AB.
+        <p>© 2026 SYPERMINE NETWORK. Не связано с Mojang AB.</p>
+        <p style="margin-top: 6px;">Поддержка: <a href="mailto:support@sypermine.ru">support@sypermine.ru</a> | <a href="offer.html">Публичная оферта</a> | <a href="privacy.html">Политика конфиденциальности</a></p>
     </footer>
 
     <div class="toast" id="toast">IP скопирован в буфер обмена!</div>
@@ -913,7 +898,6 @@
             showToast(msg);
         }
 
-        /* Управление выпадающим меню в правом верхнем углу */
         const menuBtn = document.getElementById('menu-btn');
         const topDrawer = document.getElementById('top-drawer');
 
@@ -929,7 +913,6 @@
             }
         });
 
-        /* Мониторинг сервера */
         async function updateOnline() {
             const dot = document.getElementById('status-dot');
             const txt = document.getElementById('status-text');
@@ -950,7 +933,6 @@
         }
         updateOnline();
 
-        /* 3D-наклон карточек при наведении */
         document.querySelectorAll('.tilt-card').forEach(card => {
             card.addEventListener('mousemove', e => {
                 const rect = card.getBoundingClientRect();
@@ -965,7 +947,6 @@
             });
         });
 
-        /* Пиксельный снег + шейдерные искры + след за мышкой */
         const canvas = document.getElementById('fx-canvas');
         const ctx = canvas.getContext('2d');
         let w, h, fxEnabled = true;
