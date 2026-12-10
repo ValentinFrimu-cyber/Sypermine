@@ -476,6 +476,116 @@
             color: #ffffff;
         }
 
+
+        .server-control-section {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+            min-height: 245px;
+            margin: 30px 0 34px;
+            padding: 30px 34px;
+            overflow: hidden;
+            color: #fff;
+            text-decoration: none;
+            background:
+                linear-gradient(115deg, rgba(80, 8, 17, .18), transparent 58%),
+                linear-gradient(135deg, #ef3434 0%, #c91f2c 54%, #8f1425 100%);
+            border: 4px solid #080609;
+            box-shadow: inset 4px 4px 0 rgba(255,255,255,.22),
+                        inset -4px -4px 0 rgba(50,0,8,.35),
+                        0 7px 0 #050507;
+            transition: transform .18s ease, filter .18s ease;
+            isolation: isolate;
+        }
+        .server-control-section::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 2px solid rgba(255,255,255,.16);
+            pointer-events: none;
+            z-index: -1;
+        }
+        .server-control-section::after {
+            content: "S";
+            position: absolute;
+            right: 175px;
+            top: 50%;
+            transform: translateY(-56%) rotate(-9deg);
+            color: rgba(255,255,255,.09);
+            font-size: clamp(150px, 24vw, 260px);
+            line-height: 1;
+            font-weight: 1000;
+            text-shadow: 8px 8px 0 rgba(60,0,0,.12);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .server-control-section:hover { transform: translateY(-4px); filter: brightness(1.06); }
+        .server-control-section:active { transform: translateY(2px); }
+        .server-control-copy { position: relative; z-index: 2; max-width: 570px; }
+        .server-control-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 13px;
+            padding: 6px 10px;
+            color: #fff;
+            background: rgba(65,0,8,.32);
+            border: 2px solid rgba(30,0,0,.55);
+            font-size: 10px;
+            font-weight: 950;
+            letter-spacing: 1.4px;
+        }
+        .server-control-kicker i {
+            width: 8px; height: 8px; background: #7dff5c;
+            border: 1px solid #163b0d; box-shadow: 0 0 8px #7dff5c;
+        }
+        .server-control-title {
+            margin: 0 0 10px;
+            font-size: clamp(27px, 5vw, 42px);
+            line-height: 1.05;
+            font-weight: 1000;
+            letter-spacing: -.5px;
+            text-shadow: 0 4px 0 rgba(65,0,0,.35);
+        }
+        .server-control-desc {
+            max-width: 510px;
+            color: rgba(255,255,255,.94);
+            font-size: 15px;
+            font-weight: 650;
+            line-height: 1.5;
+            text-shadow: 0 2px 0 rgba(65,0,0,.2);
+        }
+        .server-control-meta {
+            display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px;
+        }
+        .server-control-meta span {
+            padding: 7px 10px;
+            background: rgba(68,0,8,.3);
+            border: 1px solid rgba(30,0,0,.45);
+            font-size: 11px; font-weight: 850;
+        }
+        .server-control-action {
+            position: relative; z-index: 2;
+            flex: 0 0 auto;
+            display: grid; place-items: center;
+            width: 76px; height: 76px;
+            color: #7e1420;
+            background: #fff;
+            border: 4px solid #26060a;
+            box-shadow: inset 4px 4px 0 #ffe2e2, inset -4px -4px 0 #d9b4b8, 0 6px 0 rgba(40,0,0,.55);
+            font-size: 38px; font-weight: 1000;
+            transition: transform .18s ease;
+        }
+        .server-control-section:hover .server-control-action { transform: translateX(6px); }
+        @media (max-width: 650px) {
+            .server-control-section { min-height: 0; padding: 24px 20px; gap: 14px; }
+            .server-control-section::after { right: 30px; top: 35%; }
+            .server-control-action { width: 54px; height: 54px; font-size: 28px; border-width: 3px; }
+            .server-control-desc { font-size: 13px; }
+        }
+
         footer {
             text-align: center;
             padding: 20px 16px 88px;
@@ -900,7 +1010,21 @@
 
         </div>
 
-        <footer>
+        <a href="servers.html" class="server-control-section" aria-label="Открыть управление серверами SYPERMINE">
+            <div class="server-control-copy">
+                <div class="server-control-kicker"><i></i> SYPERMINE / SERVER CONTROL</div>
+                <div class="server-control-title">Управление сервером</div>
+                <div class="server-control-desc">Центр управления игровым миром: онлайн игроков, состояние сервера, версия и инструменты администратора — всё в одном месте.</div>
+                <div class="server-control-meta">
+                    <span>● МОНИТОРИНГ ОНЛАЙНА</span>
+                    <span>JAVA EDITION</span>
+                    <span>mc.sypermine.qd.je</span>
+                </div>
+            </div>
+            <div class="server-control-action" aria-hidden="true">➜</div>
+        </a>
+
+<footer>
             <p>© 2026 SYPERMINE NETWORK. Не связано с Mojang AB.</p>
             <p style="margin-top: 6px;">Поддержка: <a href="mailto:support@sypermine.ru">support@sypermine.ru</a> | <a href="offer.html">Оферта</a> | <a href="privacy.html">Политика</a></p>
         </footer>
