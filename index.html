@@ -146,6 +146,56 @@
             display: block;
         }
 
+        .steve-avatar-btn { padding: 0; }
+        .profile-backdrop {
+            position: fixed; inset: 0; z-index: 80;
+            background: rgba(0,0,0,.72); opacity: 0; visibility: hidden;
+            transition: opacity .22s ease, visibility .22s ease;
+        }
+        .profile-backdrop.open { opacity: 1; visibility: visible; }
+        .profile-sheet {
+            position: fixed; z-index: 81; left: 0; right: 0; bottom: 0;
+            width: 100%; max-width: 760px; margin: 0 auto;
+            max-height: min(82vh, 760px); overflow-y: auto;
+            padding: 12px 14px max(18px, env(safe-area-inset-bottom));
+            background: #303238; border: 3px solid #090a0d;
+            border-bottom: 0; box-shadow: inset 3px 3px 0 #454850, inset -3px 0 0 #202227, 0 -18px 50px rgba(0,0,0,.55);
+            transform: translateY(105%); visibility: hidden;
+            transition: transform .28s cubic-bezier(.2,.8,.2,1), visibility .28s;
+        }
+        .profile-sheet.open { transform: translateY(0); visibility: visible; }
+        .profile-grip { width: 58px; height: 7px; border-radius: 8px; background: #555960; margin: 0 auto 18px; }
+        .profile-user, .profile-wallet, .profile-pass, .profile-chat, .profile-footer button {
+            display: flex; align-items: center; gap: 14px; width: 100%;
+            color: #f2f3f5; text-decoration: none; text-align: left;
+            background: #292b30; border: 3px solid #1b1d21;
+            box-shadow: inset 2px 2px 0 #363940, inset -2px -2px 0 #222429;
+        }
+        .profile-user { padding: 14px; margin-bottom: 14px; }
+        .profile-user img, .profile-pixel-avatar { width: 68px; height: 68px; flex: 0 0 68px; image-rendering: pixelated; }
+        .profile-user strong { display:block; font-size: 19px; }
+        .profile-muted { color:#a5a7ad; font-weight:700; }
+        .profile-chevron { margin-left:auto; color:#d5d8dd; font-size:24px; }
+        .profile-wallet { padding: 14px 18px; margin: 10px 0; min-height: 92px; }
+        .profile-icon { width: 42px; text-align:center; font-size:28px; }
+        .profile-label { display:block; color:#a5a7ad; font-size:13px; font-weight:900; letter-spacing:1px; }
+        .profile-balance { display:block; color:#55c93b; font-size:27px; font-weight:900; }
+        .profile-currencies { display:flex; align-items:center; gap:26px; flex-wrap:wrap; }
+        .profile-currency { font-size:20px; font-weight:900; }
+        .profile-currency small { color:#a5a7ad; font-size:14px; }
+        .profile-pass { padding:16px; margin:14px 0; min-height:105px; }
+        .profile-plus { color:#ffad32; font-size:48px; font-weight:900; text-shadow:3px 3px 0 #744400; }
+        .profile-pass strong { display:block; color:#ffad32; font-size:18px; }
+        .profile-chat { padding:17px; color:#b9bbc1; font-weight:700; margin-bottom:14px; }
+        .profile-footer { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding-top:12px; border-top:2px solid #44474e; }
+        .profile-footer button { justify-content:center; min-height:62px; font-size:24px; cursor:pointer; }
+        .profile-footer button:last-child { color:#ff6b63; }
+        body.profile-open { overflow:hidden; }
+        @media (max-width:480px) {
+            .profile-sheet { max-height: 84vh; padding-left:12px; padding-right:12px; }
+            .profile-user img, .profile-pixel-avatar { width:60px; height:60px; flex-basis:60px; }
+        }
+
         .nav-drawer {
             position: fixed;
             top: 68px;
@@ -653,7 +703,7 @@
                     </svg>
                 </button>
 
-                <a href="hub.html" class="steve-avatar-btn" title="SyperHub — Профиль">
+                <button type="button" class="steve-avatar-btn" title="Открыть профиль" aria-label="Открыть профиль" aria-haspopup="dialog" aria-expanded="false" id="profile-open-btn" onclick="openProfileSheet()">
                     <svg width="38" height="38" viewBox="0 0 8 8" shape-rendering="crispEdges">
                         <rect width="8" height="8" fill="#bd8b67"/>
                         <rect x="0" y="0" width="8" height="2" fill="#3b2618"/>
@@ -667,10 +717,35 @@
                         <rect x="2" y="6" width="4" height="2" fill="#6b4228"/>
                         <rect x="3" y="6" width="2" height="1" fill="#a86454"/>
                     </svg>
-                </a>
+                </button>
             </div>
         </div>
     </header>
+
+    <div class="profile-backdrop" id="profile-backdrop" onclick="closeProfileSheet()"></div>
+    <section class="profile-sheet" id="profile-sheet" role="dialog" aria-modal="true" aria-label="Профиль игрока" aria-hidden="true">
+        <div class="profile-grip"></div>
+        <a href="hub.html" class="profile-user">
+            <svg class="profile-pixel-avatar" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+                <rect width="8" height="8" fill="#e9b88f"/><rect x="0" y="0" width="8" height="2" fill="#d88936"/><rect x="0" y="2" width="1" height="2" fill="#d88936"/><rect x="7" y="2" width="1" height="2" fill="#d88936"/><rect x="1" y="4" width="1" height="1" fill="#fff"/><rect x="2" y="4" width="1" height="1" fill="#397b39"/><rect x="5" y="4" width="1" height="1" fill="#397b39"/><rect x="6" y="4" width="1" height="1" fill="#fff"/><rect x="3" y="6" width="2" height="1" fill="#e9a2a0"/>
+            </svg>
+            <span><strong>Игрок SYPERMINE</strong><span class="profile-muted">@player</span></span>
+            <span class="profile-chevron">›</span>
+        </a>
+        <a href="hub.html" class="profile-wallet">
+            <span class="profile-icon">▣</span><span><span class="profile-label">КОШЕЛЁК</span><span class="profile-balance">0,00 ₽</span></span><span class="profile-chevron">›</span>
+        </a>
+        <div class="profile-wallet">
+            <div class="profile-currencies"><span class="profile-currency">💎 0 <small>рубины</small></span><span class="profile-currency">🔹 0 <small>осколки</small></span></div>
+        </div>
+        <a href="hub.html" class="profile-pass"><span class="profile-plus">✚</span><span><span class="profile-label">PLUS</span><strong>Открой боевой пропуск</strong></span><span class="profile-chevron">›</span></a>
+        <a href="hub.html" class="profile-chat"><span>▣</span> Чаты <span class="profile-chevron">›</span></a>
+        <div class="profile-footer">
+            <button type="button" aria-label="Язык" onclick="showToast('Выбор языка скоро появится')">🇷🇺</button>
+            <button type="button" aria-label="Настройки" onclick="location.href='hub.html'">⚙</button>
+            <button type="button" aria-label="Выйти" onclick="showToast('Сначала подключи аккаунт')">⇥</button>
+        </div>
+    </section>
 
     <aside class="nav-drawer" id="nav-drawer">
         <div class="drawer-head">
@@ -1089,6 +1164,27 @@
             e.preventDefault();
             showToast(msg);
         }
+
+        const profileSheet = document.getElementById('profile-sheet');
+        const profileBackdrop = document.getElementById('profile-backdrop');
+        const profileOpenBtn = document.getElementById('profile-open-btn');
+        function openProfileSheet() {
+            profileSheet.classList.add('open');
+            profileBackdrop.classList.add('open');
+            profileSheet.setAttribute('aria-hidden', 'false');
+            profileOpenBtn.setAttribute('aria-expanded', 'true');
+            document.body.classList.add('profile-open');
+        }
+        function closeProfileSheet() {
+            profileSheet.classList.remove('open');
+            profileBackdrop.classList.remove('open');
+            profileSheet.setAttribute('aria-hidden', 'true');
+            profileOpenBtn.setAttribute('aria-expanded', 'false');
+            document.body.classList.remove('profile-open');
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeProfileSheet();
+        });
 
         const menuBtn = document.getElementById('menu-btn');
         const navDrawer = document.getElementById('nav-drawer');
