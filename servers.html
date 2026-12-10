@@ -174,6 +174,28 @@ button:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.4)}
  .breadcrumb{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Extended control center */
+.workspace-nav{position:sticky;top:66px;z-index:35;display:flex;gap:7px;overflow-x:auto;padding:10px;margin:16px 0;background:#141720;border:2px solid #050609;box-shadow:inset 2px 2px 0 #292e3d;scrollbar-width:thin}
+.workspace-nav a{flex:0 0 auto;padding:10px 13px;background:#202431;border:2px solid #07080b;box-shadow:inset 2px 2px 0 #343b50;color:#cbd5e1;text-decoration:none;font-size:11px;font-weight:950;white-space:nowrap}
+.workspace-nav a:hover,.workspace-nav a.active{background:#571c28;border-color:#a92b3b;color:#fff;box-shadow:inset 2px 2px 0 #873442}
+.workspace-section{scroll-margin-top:135px}
+.workspace-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.workspace-toolbar p{color:#8e9aaf;font-size:11px;line-height:1.5}
+.console-window{min-height:220px;max-height:360px;overflow:auto;padding:14px;background:#090c11;border:2px solid #050609;box-shadow:inset 0 0 22px #000;color:#b8c5d6;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.console-line{overflow-wrap:anywhere;white-space:pre-wrap}.console-line.system{color:#7c899e}.console-line.good{color:#8be86b}.console-line.error{color:#ff737d}.console-line.command{color:#ffcf61}
+.console-input-row{display:flex;gap:8px;margin-top:10px}.console-input-row input,.file-path,.file-editor,.player-search{min-width:0;width:100%;padding:11px 12px;color:#eef2f8;background:#0e1118;border:2px solid #050609;outline:none}
+.console-input-row input:focus,.file-path:focus,.file-editor:focus,.player-search:focus{border-color:#ed4351}
+.console-input-row button{flex:0 0 auto}
+.file-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px}
+.file-list{min-height:220px;max-height:330px;overflow:auto;background:#0e1118;border:2px solid #050609;padding:7px}
+.file-entry{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:10px;background:transparent;border:0;border-bottom:1px solid #242a38;color:#dbe3ee;text-align:left;cursor:pointer;font-size:11px}
+.file-entry:hover{background:#252a39}.file-entry small{color:#78859a}.file-editor{min-height:220px;resize:vertical;font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+.file-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.file-path{margin-bottom:8px;font-size:11px}
+.player-table{width:100%;border-collapse:collapse;font-size:11px}.player-table th,.player-table td{padding:11px 9px;border-bottom:1px solid #2a3040;text-align:left}.player-table th{color:#8f9bb0;font-size:9px;letter-spacing:.8px}.player-table td{color:#dbe3ee}.player-table tr:last-child td{border-bottom:0}.player-actions{display:flex;gap:6px;flex-wrap:wrap}.player-actions button{min-height:30px;padding:5px 8px;font-size:9px}
+.empty-state{padding:22px 12px;color:#7e8ba0;text-align:center;font-size:11px;line-height:1.6}.mini-badge{display:inline-block;padding:4px 7px;background:#172b1b;border:1px solid #315e37;color:#8be86b;font-size:9px;font-weight:950}.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.world-card{padding:14px;background:#11141c;border:2px solid #07080b;box-shadow:inset 2px 2px 0 #272d3d}.world-card strong{display:block;margin:7px 0;color:#fff;font-size:14px}.world-card p{color:#8793a8;font-size:10px;line-height:1.5}.workspace-note{margin-top:11px;padding:11px 13px;background:#271b20;border-left:3px solid #ed4351;color:#b8c1d0;font-size:10px;line-height:1.6}.danger-inline{background:#3a171e!important;color:#ff8b94!important}
+@media(max-width:650px){.workspace-nav{top:59px;margin-left:-12px;margin-right:-12px;padding:8px 10px}.file-layout{grid-template-columns:1fr}.world-grid{grid-template-columns:1fr}.console-input-row{flex-direction:column}.console-input-row button{width:100%}.player-table th:nth-child(2),.player-table td:nth-child(2){display:none}}
+
 </style>
 </head>
 <body>
@@ -240,15 +262,58 @@ button:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.4)}
   <div class="api-note"><span class="api-note-icon">!</span><div><b>Важно:</b> кнопки не имитируют запуск. Они отправляют запросы в backend и покажут реальный ответ API. Без настроенного backend команды будут отклонены — это защищает сервер от ложного статуса и случайных действий.</div></div>
  </section>
 
- <section class="section-card">
-  <div class="section-head"><div><div class="kicker">ACTIVITY LOG</div><h2>Журнал действий</h2></div><div class="section-number">03</div></div>
+
+ <nav class="workspace-nav" aria-label="Разделы панели">
+  <a href="#console-section">⌨ КОНСОЛЬ</a><a href="#files-section">▤ ФАЙЛЫ</a><a href="#players-section">♟ ИГРОКИ</a><a href="#worlds-section">▦ МИРЫ</a><a href="#server-settings-section">⚙ НАСТРОЙКИ</a><a href="#activity-section">◷ ЖУРНАЛ</a>
+ </nav>
+
+ <section class="section-card workspace-section" id="console-section">
+  <div class="section-head"><div><div class="kicker">LIVE SERVER TERMINAL</div><h2>Консоль сервера</h2></div><div class="section-number">03</div></div>
+  <div class="workspace-toolbar"><p>Вывод сервера и отправка команд Minecraft. Доступно после подключения backend.</p><button class="dark-button" id="console-refresh">↻ ОБНОВИТЬ</button></div>
+  <div class="console-window" id="console-output" aria-live="polite"><div class="console-line system">[SYPERMINE] Терминал готов. Ожидание подключения к API...</div><div class="console-line system">Поддерживаемые маршруты: GET /console и POST /console</div></div>
+  <div class="console-input-row"><input id="console-command" type="text" autocomplete="off" placeholder="Введите команду, например: list"><button class="red-button" id="console-send">ОТПРАВИТЬ ↵</button></div>
+  <div class="workspace-note">Команды выполняются с правами backend. Не отправляй команды, если не уверен в их последствиях. Для отправки требуется авторизация администратора.</div>
+ </section>
+
+ <section class="section-card workspace-section" id="files-section">
+  <div class="section-head"><div><div class="kicker">SERVER FILE MANAGER</div><h2>Файлы сервера</h2></div><div class="section-number">04</div></div>
+  <div class="workspace-toolbar"><p>Просмотр папок, чтение и сохранение конфигураций.</p><button class="dark-button" id="files-refresh">↻ ОБНОВИТЬ</button></div>
+  <input class="file-path" id="file-path" value="/" aria-label="Путь к папке" placeholder="/ папка или путь к файлу">
+  <div class="file-layout"><div class="file-list" id="file-list"><div class="empty-state">Файлов пока нет в ответе API.<br>Подключи backend и нажми «Обновить».</div></div><div><textarea class="file-editor" id="file-editor" spellcheck="false" placeholder="Выбери текстовый файл, чтобы посмотреть или изменить его содержимое..."></textarea><div class="file-actions"><button class="green-button" id="file-save">СОХРАНИТЬ ФАЙЛ</button><button class="dark-button" id="file-load">ОТКРЫТЬ ПУТЬ</button></div></div></div>
+  <div class="workspace-note">Backend должен ограничивать доступ корневой папкой сервера, запрещать обход директорий (../) и проверять права перед записью. Не открывай и не редактируй секреты через публичную панель.</div>
+ </section>
+
+ <section class="section-card workspace-section" id="players-section">
+  <div class="section-head"><div><div class="kicker">PLAYER MANAGEMENT</div><h2>Игроки сервера</h2></div><div class="section-number">05</div></div>
+  <div class="workspace-toolbar"><p>Список подключённых игроков и административные действия.</p><button class="dark-button" id="players-refresh">↻ ОБНОВИТЬ СПИСОК</button></div>
+  <input class="player-search" id="player-search" placeholder="Поиск игрока по нику..." aria-label="Поиск игрока">
+  <div style="overflow-x:auto;margin-top:10px"><table class="player-table"><thead><tr><th>ИГРОК</th><th>UUID</th><th>СТАТУС</th><th>ДЕЙСТВИЯ</th></tr></thead><tbody id="players-table"><tr><td colspan="4"><div class="empty-state">Список игроков загрузится после подключения API.</div></td></tr></tbody></table></div>
+  <div class="workspace-note">Кик и бан требуют подтверждения на стороне backend. Бан должен поддерживать причину и срок, а все действия — попадать в аудит-лог.</div>
+ </section>
+
+ <section class="section-card workspace-section" id="worlds-section">
+  <div class="section-head"><div><div class="kicker">WORLD OVERVIEW</div><h2>Миры</h2></div><div class="section-number">06</div></div>
+  <div class="workspace-toolbar"><p>Информация о папках миров, режиме и размере данных.</p><button class="dark-button" id="worlds-refresh">↻ ОБНОВИТЬ</button></div>
+  <div class="world-grid" id="world-list"><div class="world-card"><span class="label">ОСНОВНОЙ МИР</span><strong>world</strong><p>Ожидание данных backend</p></div><div class="world-card"><span class="label">АД</span><strong>world_nether</strong><p>Ожидание данных backend</p></div><div class="world-card"><span class="label">ЭНД</span><strong>world_the_end</strong><p>Ожидание данных backend</p></div></div>
+  <div class="workspace-note">Пока API не подключён, карточки показывают только стандартные имена папок Minecraft, а не подтверждённое состояние миров.</div>
+ </section>
+
+ <section class="section-card workspace-section" id="server-settings-section">
+  <div class="section-head"><div><div class="kicker">SERVER CONFIGURATION</div><h2>Настройки сервера</h2></div><div class="section-number">07</div></div>
+  <div class="settings-grid"><div class="field"><label>ИГРОВОЙ РЕЖИМ</label><select id="setting-gamemode"><option value="survival">Survival</option><option value="creative">Creative</option><option value="adventure">Adventure</option><option value="spectator">Spectator</option></select></div><div class="field"><label>СЛОЖНОСТЬ</label><select id="setting-difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option><option value="peaceful">Peaceful</option></select></div><div class="field"><label>ЛИМИТ ИГРОКОВ</label><input id="setting-maxplayers" type="number" min="1" max="1000" value="100"></div><div class="field"><label>МОТИВ СООБЩЕНИЯ (MOTD)</label><input id="setting-motd" maxlength="120" placeholder="Добро пожаловать на SYPERMINE!"></div></div>
+  <div class="settings-actions"><button class="red-button" id="settings-apply">ПРИМЕНИТЬ НАСТРОЙКИ</button><button class="dark-button" id="settings-load">ЗАГРУЗИТЬ ТЕКУЩИЕ</button></div>
+  <div class="workspace-note">Изменения отправляются на POST /settings. Backend должен проверять допустимые значения и применять конфигурацию безопасно. Изменения здесь не сохраняются на сервере без ответа API.</div>
+ </section>
+
+ <section class="section-card workspace-section" id="activity-section">
+  <div class="section-head"><div><div class="kicker">ACTIVITY LOG</div><h2>Журнал действий</h2></div><div class="section-number">08</div></div>
   <div class="activity-list" id="activity-list">
    <div class="activity-item"><i class="activity-dot warn"></i><span>Панель загружена. Ожидается проверка статуса.</span><time>СЕЙЧАС</time></div>
   </div>
  </section>
 
  <section class="section-card">
-  <div class="section-head"><div><div class="kicker">API CONNECTION</div><h2>Настройка подключения</h2></div><div class="section-number">04</div></div>
+  <div class="section-head"><div><div class="kicker">API CONNECTION</div><h2>Настройка подключения</h2></div><div class="section-number">09</div></div>
   <div class="settings-grid">
    <div class="field"><label for="api-url">BACKEND API URL</label><input id="api-url" type="url" placeholder="https://your-domain.ru/api/server"><div class="field-help">Базовый адрес твоего backend. Например, /api/server.</div></div>
    <div class="field"><label for="api-key">КЛИЕНТСКИЙ КЛЮЧ (ЕСЛИ НУЖЕН)</label><input id="api-key" type="password" autocomplete="off" placeholder="Не вставляй сюда секрет хостинга"><div class="field-help">Не используй здесь токен панели хостинга. Секрет должен храниться на backend.</div></div>
@@ -258,7 +323,7 @@ button:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.4)}
  </section>
 
  <section class="section-card">
-  <div class="section-head"><div><div class="kicker">QUICK GUIDE</div><h2>Как подключиться к игре</h2></div><div class="section-number">05</div></div>
+  <div class="section-head"><div><div class="kicker">QUICK GUIDE</div><h2>Как подключиться к игре</h2></div><div class="section-number">10</div></div>
   <div class="two-columns">
    <div class="info-box"><div class="kicker">STEP 01</div><h3>Открой Minecraft</h3><p>Запусти Minecraft Java Edition и выбери пункт «Сетевая игра» в главном меню.</p></div>
    <div class="info-box"><div class="kicker">STEP 02</div><h3>Добавь сервер</h3><p>Нажми «Добавить сервер», вставь IP-адрес и сохрани настройки.</p><span class="info-ip">mc.sypermine.qd.je</span></div>
@@ -478,6 +543,72 @@ button:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.4)}
   localStorage.removeItem('sypermine_client_key');
   loadSettings(); notify('Настройки API сброшены.');
  });
+
+ async function apiRequest(path, options = {}) {
+  const base = getApiBase();
+  if (!base) throw new Error('Сначала настрой Backend API внизу страницы.');
+  const headers = {'Content-Type':'application/json', ...(options.headers || {})};
+  const key = getClientKey(); if (key) headers['X-Client-Key'] = key;
+  const response = await fetch(base + path, {...options, headers, cache:'no-store'});
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.success === false) throw new Error(data.message || ('HTTP ' + response.status));
+  return data;
+ }
+ function consoleLine(message, type='system') {
+  const line=document.createElement('div'); line.className='console-line '+type; line.textContent=message;
+  $('console-output').append(line); $('console-output').scrollTop=$('console-output').scrollHeight;
+ }
+ async function refreshConsole() {
+  try {
+   const data=await apiRequest('/console');
+   $('console-output').replaceChildren();
+   (data.lines || data.output || []).forEach(item=>consoleLine(typeof item==='string'?item:(item.text||''), item.type||'system'));
+   if (!$('console-output').children.length) consoleLine('Консоль подключена. Новых сообщений нет.','good');
+  } catch(error) { consoleLine('[ОШИБКА] '+error.message,'error'); notify(error.message); }
+ }
+ async function sendConsoleCommand() {
+  const input=$('console-command'), command=input.value.trim(); if(!command) return;
+  consoleLine('> '+command,'command'); input.value='';
+  try { const data=await apiRequest('/console',{method:'POST',body:JSON.stringify({command})}); consoleLine(data.message||'Команда принята backend.','good'); log('Команда отправлена через консоль.','ok'); }
+  catch(error) { consoleLine('[ОШИБКА] '+error.message,'error'); notify(error.message); }
+ }
+ function safeText(value) { return String(value ?? ''); }
+ async function refreshFiles() {
+  try {
+   const path=encodeURIComponent($('file-path').value.trim()||'/');
+   const data=await apiRequest('/files?path='+path); const entries=data.entries||data.files||[]; const list=$('file-list'); list.replaceChildren();
+   if(!entries.length){list.innerHTML='<div class="empty-state">Папка пуста или API не вернул файлы.</div>';return;}
+   entries.forEach(entry=>{const b=document.createElement('button');b.className='file-entry';const name=document.createElement('span');name.textContent=(entry.type==='directory'?'▰ ':'▤ ')+safeText(entry.name);const meta=document.createElement('small');meta.textContent=entry.type==='directory'?'ПАПКА':safeText(entry.size||'ФАЙЛ');b.append(name,meta);b.addEventListener('click',()=>{const next=(($('file-path').value||'/').replace(/\/$/,'')+'/'+entry.name).replace(/^$/,'/');$('file-path').value=next;if(entry.type==='directory')refreshFiles();else loadFile(next);});list.append(b);});
+  } catch(error){$('file-list').innerHTML='<div class="empty-state">'+safeText(error.message)+'</div>';}
+ }
+ async function loadFile(path) {
+  try {const data=await apiRequest('/files/read?path='+encodeURIComponent(path));$('file-path').value=path;$('file-editor').value=data.content??'';notify('Файл загружен.');}
+  catch(error){notify('Не удалось открыть файл: '+error.message);}
+ }
+ async function saveFile() {
+  const path=$('file-path').value.trim(); if(!path||path.endsWith('/')){notify('Укажи путь к файлу, а не папке.');return;}
+  try {const data=await apiRequest('/files/write',{method:'POST',body:JSON.stringify({path,content:$('file-editor').value})});notify(data.message||'Файл сохранён.');log('Файл изменён через файловый менеджер: '+path,'ok');}
+  catch(error){notify('Не удалось сохранить: '+error.message);}
+ }
+ let currentPlayers=[];
+ function renderPlayers() {
+  const q=$('player-search').value.trim().toLowerCase(); const tbody=$('players-table');tbody.replaceChildren();
+  const filtered=currentPlayers.filter(p=>safeText(p.name).toLowerCase().includes(q));
+  if(!filtered.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.innerHTML='<div class="empty-state">'+(currentPlayers.length?'Игроки не найдены.':'Нет данных. Подключи API и обнови список.')+'</div>';tr.append(td);tbody.append(tr);return;}
+  filtered.forEach(player=>{const tr=document.createElement('tr');const name=document.createElement('td');name.textContent=player.name||'Unknown';const uuid=document.createElement('td');uuid.textContent=player.uuid||'—';const status=document.createElement('td');const badge=document.createElement('span');badge.className='mini-badge';badge.textContent=player.status||'ONLINE';status.append(badge);const actions=document.createElement('td');actions.className='player-actions';[['КИК','kick'],['БАН','ban']].forEach(([label,action])=>{const b=document.createElement('button');b.className=action==='ban'?'danger-button':'dark-button';b.textContent=label;b.addEventListener('click',async()=>{if(!confirm(action==='ban'?'Забанить '+player.name+'?':'Кикнуть '+player.name+'?'))return;try{const result=await apiRequest('/players/'+action,{method:'POST',body:JSON.stringify({player:player.name,uuid:player.uuid})});notify(result.message||'Действие выполнено.');log(action.toUpperCase()+': '+player.name,'warn');refreshPlayers();}catch(e){notify('Ошибка: '+e.message);}});actions.append(b);});tr.append(name,uuid,status,actions);tbody.append(tr);});
+ }
+ async function refreshPlayers(){try{const data=await apiRequest('/players');currentPlayers=data.players||[];renderPlayers();}catch(error){currentPlayers=[];renderPlayers();notify(error.message);}}
+ async function refreshWorlds(){try{const data=await apiRequest('/worlds');const worlds=data.worlds||[];const root=$('world-list');root.replaceChildren();if(!worlds.length){root.innerHTML='<div class="empty-state">Backend не вернул список миров.</div>';return;}worlds.forEach(world=>{const card=document.createElement('div');card.className='world-card';const label=document.createElement('span');label.className='label';label.textContent=safeText(world.environment||'WORLD');const title=document.createElement('strong');title.textContent=safeText(world.name);const info=document.createElement('p');info.textContent=[world.size||'',world.players!=null?'Игроков: '+world.players:''].filter(Boolean).join(' · ')||'Данные получены от backend';card.append(label,title,info);root.append(card);});}catch(error){notify(error.message);}}
+ async function loadServerSettings(){try{const d=await apiRequest('/settings');const c=d.settings||d;$('setting-gamemode').value=c.gamemode||'survival';$('setting-difficulty').value=c.difficulty||'normal';$('setting-maxplayers').value=c.maxPlayers||100;$('setting-motd').value=c.motd||'';notify('Настройки загружены.');}catch(error){notify(error.message);}}
+ async function applyServerSettings(){const settings={gamemode:$('setting-gamemode').value,difficulty:$('setting-difficulty').value,maxPlayers:Number($('setting-maxplayers').value),motd:$('setting-motd').value};if(!Number.isInteger(settings.maxPlayers)||settings.maxPlayers<1||settings.maxPlayers>1000){notify('Лимит игроков должен быть от 1 до 1000.');return;}try{const d=await apiRequest('/settings',{method:'POST',body:JSON.stringify(settings)});notify(d.message||'Настройки отправлены.');log('Отправлено изменение настроек сервера.','warn');}catch(error){notify('Не удалось применить: '+error.message);}}
+ $('console-refresh').addEventListener('click',refreshConsole);
+ $('console-send').addEventListener('click',sendConsoleCommand);
+ $('console-command').addEventListener('keydown',e=>{if(e.key==='Enter')sendConsoleCommand();});
+ $('files-refresh').addEventListener('click',refreshFiles);$('file-load').addEventListener('click',()=>loadFile($('file-path').value.trim()));$('file-save').addEventListener('click',saveFile);
+ $('players-refresh').addEventListener('click',refreshPlayers);$('player-search').addEventListener('input',renderPlayers);
+ $('worlds-refresh').addEventListener('click',refreshWorlds);$('settings-load').addEventListener('click',loadServerSettings);$('settings-apply').addEventListener('click',applyServerSettings);
+ document.querySelectorAll('.workspace-nav a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('.workspace-nav a').forEach(a=>a.classList.remove('active'));link.classList.add('active');}));
+
  loadSettings();
  refreshStatus();
  setInterval(refreshStatus, 60000);
@@ -494,6 +625,17 @@ Implement these routes on a trusted server and store provider credentials in ser
 environment variables or a secret manager.
 
 GET /status
+GET /console -> {"success":true,"lines":[{"text":"Server started","type":"good"}]}
+POST /console {"command":"list"} -> {"success":true,"message":"Команда выполнена"}
+GET /files?path=/ -> {"success":true,"entries":[{"name":"server.properties","type":"file","size":"1.2 KB"}]}
+GET /files/read?path=/server.properties -> {"success":true,"content":"..."}
+POST /files/write {"path":"/server.properties","content":"..."}
+GET /players -> {"success":true,"players":[{"name":"Player","uuid":"...","status":"ONLINE"}]}
+POST /players/kick {"player":"Player","uuid":"..."}
+POST /players/ban {"player":"Player","uuid":"..."}
+GET /worlds -> {"success":true,"worlds":[{"name":"world","environment":"OVERWORLD","size":"2 GB"}]}
+GET /settings -> {"success":true,"settings":{"gamemode":"survival","difficulty":"normal","maxPlayers":100,"motd":"Welcome"}}
+POST /settings {"gamemode":"survival","difficulty":"normal","maxPlayers":100,"motd":"Welcome"}
   Example response:
   {"success":true,"status":"running","players":4,"maxPlayers":100,"version":"1.21.1"}
 
