@@ -244,7 +244,93 @@
             font-size: 13px;
             border-top: 1px solid rgba(168, 85, 247, 0.15);
         }
-    </style>
+    
+
+/* ===== SYPERMINE PIXEL / MINECRAFT THEME (visual layer only) ===== */
+:root {
+  --bg:#0f1015 !important; --header-bg:#14161d !important;
+  --card:#181a24 !important; --card-inner:#202431 !important;
+  --text:#fff !important; --muted:#aab3c2 !important;
+  --border:rgba(85,201,59,.30) !important;
+  --green:#55c93b; --green-light:#8be86b; --green-dark:#2d7a1d;
+  --red:#e5484d;
+}
+html { background:#0f1015 !important; color-scheme:dark; }
+body {
+  background:#0f1015 !important; color:#fff !important;
+  font-family:'Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,Roboto,sans-serif !important;
+  line-height:1.55; overflow-x:hidden;
+  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px) !important;
+  background-size:32px 32px !important;
+}
+body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:-1; background:radial-gradient(ellipse at 50% 0%,rgba(85,201,59,.075),transparent 58%); }
+header, .topbar {
+  background:#14161d !important; color:#fff !important;
+  border-bottom:3px solid #08090c !important;
+  box-shadow:0 4px 0 rgba(0,0,0,.24) !important;
+}
+header a, .topbar a { color:#fff !important; }
+.container, main { color:#fff; }
+h1,h2,h3,h4,h5,.page-title,.section-title,.section-heading,.catalog-header,.hero h1,.hero-box h1 {
+  color:#fff !important; text-shadow:2px 2px 0 #08090c;
+}
+p,li,label,small,.hero-desc,.hero-sub,.sub-text,.build-desc,.card-desc,.item-desc,.text-block,.doc-card p,.doc-card li { color:#c5ccda; }
+strong,b { color:#fff; }
+a { -webkit-tap-highlight-color:transparent; }
+button, .btn, .back-btn, .back-link, .ext-link, .build-btn, .card-btn, .btn-gradient, .btn-dark, .filter-btn, .filter-tab, .cat-btn, .tab-btn, .ios-glass-btn, .load-more-btn {
+  border-radius:2px !important; font-weight:800 !important; cursor:pointer;
+  border:2px solid #050608 !important;
+  box-shadow:inset 3px 3px 0 rgba(255,255,255,.18), inset -3px -3px 0 rgba(0,0,0,.22), 3px 3px 0 rgba(0,0,0,.48) !important;
+  transition:transform .14s,filter .14s !important;
+}
+button:hover,.btn:hover,.back-btn:hover,.back-link:hover,.ext-link:hover,.build-btn:hover,.card-btn:hover,.btn-gradient:hover,.btn-dark:hover,.filter-btn:hover,.filter-tab:hover,.cat-btn:hover,.tab-btn:hover,.ios-glass-btn:hover,.load-more-btn:hover { transform:translateY(-2px); filter:brightness(1.08); }
+.back-btn,.back-link,.ext-link,.btn-outline,.filter-btn,.filter-tab,.cat-btn,.tab-btn,.ios-glass-btn {
+  background:#202431 !important; color:#fff !important; border-color:#08090c !important;
+}
+.btn-gradient,.build-btn,.card-btn,.load-more-btn,.btn-neon,.promo-btn {
+  background:#55c93b !important; color:#fff !important; text-shadow:1px 1px 0 #245d18;
+}
+.btn-danger { background:#c9343b !important; color:#fff !important; }
+input,select,textarea {
+  background:#10131b !important; color:#fff !important;
+  border:2px solid #08090c !important; border-radius:2px !important;
+  box-shadow:inset 2px 2px 0 rgba(0,0,0,.35) !important;
+}
+input::placeholder,textarea::placeholder { color:#8993a5 !important; }
+.doc-card,.guide-card,.build-card,.card,.donate-card,.glass-card,.fact-card,.fact-card,.wallet-card,.info-panel,.info-banner,.notice-box,.guide-box,.legal-plain-box,.legal-collapse,.modal-card,.merchant-option,.step-item,.history-item,.stat-box,.fact-card,.skin-panel,.ip-chip,.notice-box {
+  background:#181a24 !important; color:#fff !important;
+  border:2px solid #08090c !important; border-radius:3px !important;
+  box-shadow:inset 3px 3px 0 rgba(255,255,255,.045), inset -3px -3px 0 rgba(0,0,0,.24), 4px 4px 0 rgba(0,0,0,.34) !important;
+  backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+}
+.doc-card:hover,.guide-card:hover,.build-card:hover,.card:hover,.donate-card:hover,.glass-card:hover { border-color:#55c93b !important; }
+.icon-box,.step-num,.guide-icon,.app-icon,.fact-icon,.section-icon,.mod-logo,.build-icon,.brand-cube {
+  border-radius:2px !important; border:2px solid #050608 !important;
+  box-shadow:inset 3px 3px 0 rgba(255,255,255,.2),inset -3px -3px 0 rgba(0,0,0,.25),3px 3px 0 rgba(0,0,0,.4) !important;
+}
+.step-num,.icon-box,.fact-icon,.section-icon { background:#55c93b !important; color:#fff !important; }
+.brand-badge,.logo-badge,.brand-tag,.badge-top,.doc-badge,.top-pill,.badge,.build-pill,.cat-pill,.mod-tag,.tag,.status-badges span {
+  border-radius:2px !important; background:#202431 !important; color:#b9f4a8 !important;
+  border:1px solid rgba(85,201,59,.45) !important;
+}
+.tabs,.tabs-bar,.filter-tabs,.categories-bar,.filters,.controls-bar,.links-row { gap:8px; }
+footer { color:#8d97a8 !important; border-top:3px solid #08090c !important; background:#14161d !important; }
+footer a { color:#75db58 !important; }
+hr { border-color:#303542 !important; }
+.toast { background:#55c93b !important; color:#fff !important; border:2px solid #050608 !important; border-radius:2px !important; }
+.shader-wallpaper { background:radial-gradient(circle at 50% 0%,rgba(85,201,59,.10),transparent 48%),linear-gradient(180deg,#14161d,#0f1015) !important; }
+.minecraft-grid { background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) !important; background-size:32px 32px !important; }
+.god-rays,.ambient-glow { opacity:.12 !important; }
+@media(max-width:640px) {
+  header { padding-left:14px !important; padding-right:14px !important; }
+  .container { padding-left:14px !important; padding-right:14px !important; }
+  .doc-card,.guide-card,.build-card,.card,.donate-card,.glass-card { padding:16px !important; }
+  h1 { font-size:clamp(27px,8vw,40px) !important; }
+  .hero-box,.hero { text-align:left !important; }
+}
+/* ===== end SYPERMINE visual layer ===== */
+
+</style>
 </head>
 <body>
 
