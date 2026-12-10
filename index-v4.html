@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="heleket" content="1a1ff9f3" />
+    <title>SYPERMINE — Единая игровая экосистема</title>
+    <style>
+        :root {
+            --bg: #0f1015;
+            --header-bg: #14161d;
+            --text: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        header {
+            width: 100%;
+            background: var(--header-bg);
+            border-bottom: 3px solid #08090c;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+
+        .header-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .brand-cube {
+            width: 34px;
+            height: 34px;
+            background: #55c93b;
+            border: 2px solid #000;
+            box-shadow: inset 3px 3px 0 #8be86b, inset -3px -3px 0 #2d7a1d;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 18px;
+            color: #fff;
+            text-shadow: 2px 2px 0 #1f5414;
+        }
+
+        .brand-name {
+            font-weight: 900;
+            font-size: 20px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .online-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #1d202b;
+            border: 2px solid #07080b;
+            box-shadow: inset 2px 2px 0 #2e3344, inset -2px -2px 0 #11131a;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #e2e8f0;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background: #55c93b;
+            border: 1px solid #000;
+            box-shadow: 0 0 8px #55c93b;
+        }
+        .status-dot.off {
+            background: #ef4444;
+            box-shadow: none;
+        }
+
+        .mc-icon-btn {
+            width: 42px;
+            height: 42px;
+            background: #232734;
+            border: 2px solid #07080b;
+            box-shadow: inset 2px 2px 0 #383e52, inset -2px -2px 0 #13151d;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: transform 0.08s;
+        }
+
+        .mc-icon-btn:active {
+            transform: translateY(2px);
+            box-shadow: inset 2px 2px 0 #13151d, inset -2px -2px 0 #383e52;
+        }
+
+        .steve-avatar-btn {
+            width: 42px;
+            height: 42px;
+            border: 2px solid #07080b;
+            box-shadow: 0 2px 0 #000;
+            overflow: hidden;
+            cursor: pointer;
+            background: #bd8b67;
+            display: block;
+        }
+
+        .nav-drawer {
+            position: fixed;
+            top: 68px;
+            right: max(16px, calc((100vw - 980px) / 2 + 16px));
+            width: 310px;
+            max-width: calc(100vw - 32px);
+            background: #181a24;
+            border: 3px solid #060709;
+            box-shadow: inset 3px 3px 0 #2b3042, inset -3px -3px 0 #0d0e14, 0 16px 40px rgba(0,0,0,0.85);
+            padding: 14px;
+            z-index: 50;
+            display: none;
+        }
+
+        .nav-drawer.open {
+            display: block;
+        }
+
+        .drawer-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #272b3b;
+            font-size: 12px;
+            font-weight: 800;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        .drawer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .drawer-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            background: #212533;
+            border: 2px solid #090a0f;
+            box-shadow: inset 2px 2px 0 #31374b, inset -2px -2px 0 #13151e;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .drawer-link:hover {
+            background: #2c3144;
+        }
+
+        .drawer-badge {
+            font-size: 11px;
+            padding: 2px 7px;
+            background: #12141c;
+            border: 1px solid #000;
+            color: #68db4b;
+        }
+
+        .drawer-tools {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid #272b3b;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .tool-btn {
+            background: #55c93b;
+            color: #fff;
+            border: 2px solid #000;
+            box-shadow: inset 2px 2px 0 #8be86b, inset -2px -2px 0 #2d7a1d;
+            padding: 9px 6px;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            text-shadow: 1px 1px 0 #1f5414;
+        }
+
+        .tool-btn.secondary {
+            background: #2b3042;
+            box-shadow: inset 2px 2px 0 #414861, inset -2px -2px 0 #171a24;
+            text-shadow: 1px 1px 0 #000;
+        }
+
+        main {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 16px 16px 90px;
+        }
+
+        .ip-banner {
+            background: #181a24;
+            border: 3px solid #060709;
+            box-shadow: inset 3px 3px 0 #2b3042, inset -3px -3px 0 #0d0e14;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .ip-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+
+        .ip-val {
+            font-size: 16px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .ip-copy-btn {
+            background: #55c93b;
+            color: #fff;
+            border: 2px solid #000;
+            box-shadow: inset 3px 3px 0 #8be86b, inset -3px -3px 0 #2d7a1d, 0 3px 0 #000;
+            padding: 9px 16px;
+            font-weight: 900;
+            font-size: 13px;
+            cursor: pointer;
+            text-shadow: 1px 1px 0 #1d5212;
+            white-space: nowrap;
+        }
+
+        .ip-copy-btn:active {
+            transform: translateY(2px);
+            box-shadow: inset 3px 3px 0 #2d7a1d, inset -3px -3px 0 #8be86b;
+        }
+
+        .banners-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .banner-full {
+            grid-column: 1 / -1;
+        }
+
+        .mc-banner {
+            position: relative;
+            min-height: 225px;
+            padding: 24px;
+            text-decoration: none;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            transition: transform 0.16s ease, filter 0.16s ease;
+            clip-path: polygon(
+                0 10px, 5px 10px, 5px 5px, 10px 5px, 10px 0,
+                calc(100% - 10px) 0, calc(100% - 10px) 5px, calc(100% - 5px) 5px, calc(100% - 5px) 10px, 100% 10px,
+                100% calc(100% - 10px), calc(100% - 5px) calc(100% - 10px), calc(100% - 5px) calc(100% - 5px), calc(100% - 10px) calc(100% - 5px), calc(100% - 10px) 100%,
+                10px 100%, 10px calc(100% - 5px), 5px calc(100% - 5px), 5px calc(100% - 10px), 0 calc(100% - 10px)
+            );
+        }
+
+        .mc-banner:hover {
+            transform: translateY(-4px);
+            filter: brightness(1.06);
+        }
+
+        .mc-banner:active {
+            transform: translateY(1px);
+        }
+
+        .mc-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10px;
+            right: 10px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.28);
+            pointer-events: none;
+        }
+
+        .mc-banner::after {
+            content: '';
+            position: absolute;
+            top: 38px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 50px 70px 0 rgba(255,255,255,0.18), -35px 115px 0 rgba(255,255,255,0.15);
+            pointer-events: none;
+        }
+
+        .theme-purple { background: linear-gradient(135deg, #6b38fb 0%, #4b23c9 100%); }
+        .theme-teal   { background: linear-gradient(135deg, #169c88 0%, #0e7365 100%); }
+        .theme-orange { background: linear-gradient(135deg, #e58308 0%, #bd6304 100%); }
+        .theme-pink   { background: linear-gradient(135deg, #db2777 0%, #9d174d 100%); }
+        .theme-blue   { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); }
+        .theme-indigo { background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); }
+        .theme-emerald{ background: linear-gradient(135deg, #059669 0%, #065f46 100%); }
+        .theme-slate  { background: linear-gradient(135deg, #334155 0%, #1e293b 100%); }
+
+        .banner-text-block {
+            position: relative;
+            z-index: 3;
+            max-width: 58%;
+        }
+
+        .banner-title {
+            font-size: clamp(26px, 4.2vw, 34px);
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: 0.3px;
+            margin-bottom: 8px;
+            text-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .banner-sub {
+            font-size: 15px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.94);
+            line-height: 1.35;
+            text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        .green-arrow-btn {
+            position: relative;
+            z-index: 3;
+            width: 48px;
+            height: 48px;
+            background: #58cf3c;
+            border: 2px solid #0b1908;
+            box-shadow: 
+                inset 3px 3px 0px #92f279,
+                inset -3px -3px 0px #2e851c,
+                0 4px 0px rgba(0, 0, 0, 0.35);
+            display: grid;
+            place-items: center;
+            margin-top: 22px;
+            transition: transform 0.1s;
+        }
+
+        .mc-banner:hover .green-arrow-btn {
+            transform: translateX(4px);
+            background: #64df46;
+        }
+
+        /* Объёмные изометрические иллюстрации справа на баннерах */
+        .banner-art {
+            position: absolute;
+            right: 6px;
+            bottom: 4px;
+            width: 195px;
+            height: 195px;
+            z-index: 2;
+            pointer-events: none;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.45));
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .banner-full .banner-art {
+            width: 245px;
+            height: 215px;
+            right: 12px;
+            bottom: 0;
+        }
+
+        .mc-banner:hover .banner-art {
+            transform: translateY(-6px) scale(1.04);
+        }
+
+        @keyframes float3d {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .art-float {
+            animation: float3d 3.8s ease-in-out infinite;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #14161d;
+            border-top: 3px solid #07080b;
+            z-index: 35;
+            display: flex;
+            justify-content: center;
+        }
+
+        .bottom-nav-inner {
+            width: 100%;
+            max-width: 680px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 8px 6px;
+        }
+
+        .b-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            text-decoration: none;
+            color: #8c96ab;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px;
+            transition: color 0.15s;
+        }
+
+        .b-nav-item.active, .b-nav-item:hover {
+            color: #ffffff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 16px 88px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        footer a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .toast {
+            position: fixed;
+            top: 76px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-15px);
+            background: #55c93b;
+            color: #fff;
+            border: 3px solid #000;
+            box-shadow: inset 3px 3px 0 #8be86b, inset -3px -3px 0 #2d7a1d, 0 8px 20px rgba(0,0,0,0.6);
+            padding: 11px 20px;
+            font-size: 14px;
+            font-weight: 900;
+            text-shadow: 1px 1px 0 #1f5414;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s;
+            z-index: 100;
+            white-space: nowrap;
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 720px) {
+            .banners-grid { grid-template-columns: 1fr; }
+            .banner-text-block { max-width: 62%; }
+            .mc-banner { min-height: 205px; padding: 20px; }
+            .banner-art { width: 165px; height: 165px; right: 2px; }
+            .banner-full .banner-art { width: 200px; height: 185px; right: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="snow-canvas"></canvas>
+
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="brand-logo">
+                <div class="brand-cube">S</div>
+                <span class="brand-name">SYPERMINE</span>
+            </a>
+
+            <div class="header-actions">
+                <div class="online-badge">
+                    <span class="status-dot off" id="status-dot"></span>
+                    <span id="status-text">0 / 100</span>
+                </div>
+
+                <button class="mc-icon-btn" id="menu-btn" onclick="toggleDrawer()" aria-label="Меню">
+                    <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <rect x="2" y="2" width="5" height="5" fill="#cbd5e1"/>
+                        <rect x="9" y="2" width="5" height="5" fill="#cbd5e1"/>
+                        <rect x="2" y="9" width="5" height="5" fill="#cbd5e1"/>
+                        <rect x="9" y="9" width="5" height="5" fill="#cbd5e1"/>
+                    </svg>
+                </button>
+
+                <a href="hub.html" class="steve-avatar-btn" title="SyperHub — Профиль">
+                    <svg width="38" height="38" viewBox="0 0 8 8" shape-rendering="crispEdges">
+                        <rect width="8" height="8" fill="#bd8b67"/>
+                        <rect x="0" y="0" width="8" height="2" fill="#3b2618"/>
+                        <rect x="0" y="2" width="1" height="1" fill="#3b2618"/>
+                        <rect x="7" y="2" width="1" height="1" fill="#3b2618"/>
+                        <rect x="1" y="4" width="1" height="1" fill="#ffffff"/>
+                        <rect x="2" y="4" width="1" height="1" fill="#46357a"/>
+                        <rect x="5" y="4" width="1" height="1" fill="#46357a"/>
+                        <rect x="6" y="4" width="1" height="1" fill="#ffffff"/>
+                        <rect x="3" y="5" width="2" height="1" fill="#9c6b4b"/>
+                        <rect x="2" y="6" width="4" height="2" fill="#6b4228"/>
+                        <rect x="3" y="6" width="2" height="1" fill="#a86454"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <aside class="nav-drawer" id="nav-drawer">
+        <div class="drawer-head">
+            <span>Разделы SYPERMINE</span>
+            <span style="color:#58cf3c;">v1.21.1+</span>
+        </div>
+        <div class="drawer-links">
+            <a href="mods.html" class="drawer-link"><span>SyperMods</span><span class="drawer-badge">42+ мода</span></a>
+            <a href="donate.html" class="drawer-link"><span>Sypermine Донат</span><span class="drawer-badge">Сервер</span></a>
+            <a href="syperutilities.html" class="drawer-link"><span>SyperUtilities</span><span class="drawer-badge">iOS/Android</span></a>
+            <a href="syperfaq.html" class="drawer-link"><span>SyperFaq</span><span class="drawer-badge" style="color:#f472b6;">New</span></a>
+            <a href="hub.html" class="drawer-link"><span>SyperHub</span><span class="drawer-badge">Профиль</span></a>
+            <a href="#launcher" class="drawer-link" onclick="soonToast(event, 'SyperLauncher скоро выйдет!')"><span>SyperLauncher</span><span class="drawer-badge" style="color:#94a3b8;">Скоро</span></a>
+            <a href="privacy.html" class="drawer-link"><span>Политика</span><span class="drawer-badge">Инфо</span></a>
+            <a href="offer.html" class="drawer-link"><span>Оферта</span><span class="drawer-badge">Правила</span></a>
+        </div>
+        <div class="drawer-tools">
+            <button class="tool-btn" onclick="copyIP()">Скопировать IP</button>
+            <button class="tool-btn secondary" id="snow-btn" onclick="toggleSnow()">Снег: ВКЛ</button>
+        </div>
+    </aside>
+
+    <main>
+        <div class="ip-banner">
+            <div>
+                <div class="ip-label">IP Сервера 1.21.1+</div>
+                <div class="ip-val">mc.sypermine.qd.je</div>
+            </div>
+            <button class="ip-copy-btn" onclick="copyIP()">Играть / IP</button>
+        </div>
+
+        <div class="banners-grid">
+
+            <!-- 1. SyperMods — Объёмное окно клиента + 3D-персонаж с крыльями и кубом -->
+            <a href="mods.html" class="mc-banner theme-purple banner-full">
+                <div class="banner-text-block">
+                    <div class="banner-title">SyperMods</div>
+                    <div class="banner-sub">Готовые сборки, 42+ мода, Sodium и буст FPS</div>
+                </div>
+                <div class="green-arrow-btn">
+                    <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path d="M3 7h8v2H3V7zm6-3h2v2H9V4zm2 2h2v4h-2V6zm-2 4h2v2H9v-2z" fill="#0d2907"/>
+                    </svg>
+                </div>
+                <div class="banner-art art-float">
+                    <svg viewBox="0 0 160 140" width="240" height="210">
+                        <!-- Объёмное 3D-окно клиента в перспективе -->
+                        <g transform="skewY(-5)">
+                            <!-- Тень и толщина окна -->
+                            <rect x="14" y="22" width="136" height="106" rx="4" fill="#130e24"/>
+                            <rect x="10" y="18" width="136" height="106" rx="4" fill="#231c3d" stroke="#0d0a1a" stroke-width="3"/>
+                            <!-- Шапка окна -->
+                            <rect x="10" y="18" width="136" height="16" fill="#322854"/>
+                            <circle cx="20" cy="26" r="3" fill="#ef4444"/>
+                            <circle cx="29" cy="26" r="3" fill="#facc15"/>
+                            <circle cx="38" cy="26" r="3" fill="#22c55e"/>
+                            <!-- Левая панель модов -->
+                            <rect x="16" y="40" width="66" height="20" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+                            <rect x="21" y="45" width="10" height="10" fill="#a78bfa"/>
+                            <rect x="35" y="46" width="38" height="4" fill="#ede9fe"/>
+                            <rect x="35" y="52" width="24" height="3" fill="#c4b5fd"/>
+
+                            <rect x="16" y="65" width="66" height="20" fill="#059669" stroke="#064e3b" stroke-width="2"/>
+                            <rect x="21" y="70" width="10" height="10" fill="#6ee7b7"/>
+                            <rect x="35" y="71" width="36" height="4" fill="#ecfdf5"/>
+                            <rect x="35" y="77" width="28" height="3" fill="#a7f3d0"/>
+
+                            <!-- Кнопка ИГРАТЬ в окне -->
+                            <rect x="16" y="93" width="66" height="22" fill="#58cf3c" stroke="#14532d" stroke-width="2"/>
+                            <rect x="34" y="101" width="30" height="5" fill="#ffffff"/>
+                        </g>
+
+                        <!-- 3D Крылья за персонажем -->
+                        <polygon points="104,52 76,34 72,56 88,68 78,76 96,80" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                        <polygon points="122,52 150,34 154,56 138,68 148,76 130,80" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+
+                        <!-- Объёмный 3D-персонаж в перспективе -->
+                        <!-- Ноги -->
+                        <polygon points="103,94 113,94 113,122 103,122" fill="#312e81"/>
+                        <polygon points="113,94 123,94 123,122 113,122" fill="#1e1b4b"/>
+                        <!-- Торс -->
+                        <polygon points="101,62 113,64 113,94 101,92" fill="#ec4899"/>
+                        <polygon points="113,64 125,62 125,92 113,94" fill="#be185d"/>
+                        <!-- Руки -->
+                        <polygon points="93,64 101,62 101,88 93,90" fill="#d9a077"/>
+                        <polygon points="125,62 133,64 133,90 125,88" fill="#b87e56"/>
+                        <!-- Голова (3D куб) -->
+                        <polygon points="113,34 127,40 113,46 99,40" fill="#4a2e1b"/>
+                        <polygon points="99,40 113,46 113,63 99,57" fill="#e0aa84"/>
+                        <polygon points="127,40 113,46 113,63 127,57" fill="#b87e56"/>
+                        <!-- Волосы и глаза -->
+                        <polygon points="99,40 113,46 113,50 99,44" fill="#3b2314"/>
+                        <polygon points="127,40 113,46 113,50 127,44" fill="#29170c"/>
+                        <rect x="103" y="50" width="3" height="3" fill="#ffffff"/>
+                        <rect x="105" y="50" width="2" height="3" fill="#4f46e5"/>
+                        <rect x="117" y="50" width="3" height="3" fill="#ffffff"/>
+                        <rect x="117" y="50" width="2" height="3" fill="#4f46e5"/>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- 2. Sypermine — Объёмный изометрический 3D-глобус / куб мира как «Хостинг» на картинке -->
+            <a href="donate.html" class="mc-banner theme-teal">
+                <div class="banner-text-block">
+                    <div class="banner-title">Sypermine</div>
+                    <div class="banner-sub">Гриферский сервер 1.21.1+, донат и кейсы</div>
+                </div>
+                <div class="green-arrow-btn">
+                    <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path d="M3 7h8v2H3V7zm6-3h2v2H9V4zm2 2h2v4h-2V6zm-2 4h2v2H9v-2z" fill="#0d2907"/>
+                    </svg>
+                </div>
+                <div class="banner-art art-float">
+                    <svg viewBox="0 0 140 140" width="185" height="185">
+                        <!-- Верхняя грань куба (океан + материк) -->
+                        <polygon points="70,18 124,46 70,74 16,46" fill="#38bdf8"/>
+                        <!-- Зелёный материк сверху -->
+                        <polygon points="70,24 106,42 84,54 66,46 48,54 32,44" fill="#84cc16"/>
+                        <polygon points="70,28 96,42 74,52 46,42" fill="#a3e635"/>
+                        <!-- Левая грань куба (объёмный океан + берег + белое облако/лёд) -->
+                        <polygon points="16,46 70,74 70,130 16,102" fill="#0284c7"/>
+                        <polygon points="16,46 48,62 48,74 34,68 34,82 16,72" fill="#65a30d"/>
+                        <polygon points="16,86 42,99 42,115 70,130 16,102" fill="#e2e8f0"/>
+                        <!-- Правая грань куба (теневая сторона + континент + айсберг) -->
+                        <polygon points="124,46 70,74 70,130 124,102" fill="#0369a1"/>
+                        <polygon points="88,64 124,46 124,76 104,86 104,72 88,80" fill="#4d7c0f"/>
+                        <polygon points="94,94 124,78 124,102 70,130 70,114 94,102" fill="#cbd5e1"/>
+                        <!-- Парящий спутник-блок рядом -->
+                        <polygon points="118,22 132,29 118,36 104,29" fill="#fde047"/>
+                        <polygon points="104,29 118,36 118,50 104,43" fill="#eab308"/>
+                        <polygon points="132,29 118,36 118,50 132,43" fill="#ca8a04"/>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- 3. SyperUtilities — Объёмный 3D-сундук с сокровищами / инструмент как «Магазин» -->
+            <a href="syperutilities.html" class="mc-banner theme-orange">
+                <div class="banner-text-block">
+                    <div class="banner-title">SyperUtilities</div>
+                    <div class="banner-sub">Лаунчеры iOS и Android: Zalith, Amethyst, SideStore</div>
+                </div>
+                <div class="green-arrow-btn">
+                    <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path d="M3 7h8v2H3V7zm6-3h2v2H9V4zm2 2h2v4h-2V6zm-2 4h2v2H9v-2z" fill="#0d2907"/>
+                    </svg>
+                </div>
+                <div class="banner-art art-float">
+                    <svg viewBox="0 0 140 140" width="185" height="185">
+                        <!-- Объёмный изометрический Сундук Minecraft -->
+                        <!-- Крышка верх -->
+                        <polygon points="70,26 122,52 70,78 18,52" fill="#d97706"/>
+                        <!-- Крышка левая -->
+                        <polygon points="18,52 70,78 70,92 18,66" fill="#b45309"/>
+                        <!-- Крышка правая -->
+                        <polygon points="122,52 70,78 70,92 122,66" fill="#92400e"/>
+                        <!-- Основание левая -->
+                        <polygon points="20,67 70,92 70,126 20,101" fill="#92400e"/>
+                        <!-- Основание правая -->
+                        <polygon points="120,67 70,92 70,126 120,101" fill="#78350f"/>
+                        <!-- Тёмная обводка граней -->
+                        <polygon points="70,26 122,52 122,66 120,67 120,101 70,126 20,101 20,67 18,66 18,52" fill="none" stroke="#271204" stroke-width="3"/>
+                        <!-- Серебряный 3D-замок спереди -->
+                        <polygon points="40,72 48,76 48,90 40,86" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+                        <polygon points="48,76 53,73 53,87 48,90" fill="#94a3b8"/>
+                        <!-- Парящий изумруд над сундуком -->
+                        <polygon points="70,6 82,16 70,26 58,16" fill="#4ade80" stroke="#064e3b" stroke-width="2"/>
+                        <polygon points="70,10 77,16 70,22 63,16" fill="#bbf7d0"/>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- 4. SyperFaq — Объёмная 3D-чародейская книга на подставке -->
+            <a href="syperfaq.html" class="mc-banner theme-pink">
+                <div class="banner-text-block">
+                    <div class="banner-title">SyperFaq</div>
+                    <div class="banner-sub">Гайды по iOS, IPA, JIT, SideStore и StikDebug</div>
+                </div>
+                <div class="green-arrow-btn">
+                    <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path d="M3 7h8v2H3V7zm6-3h2v2H9V4zm2 2h2v4h-2V6zm-2 4h2v2H9v-2z" fill="#0d2907"/>
+                    </svg>
+                </div>
+                <div class="banner-art art-float">
+                    <svg viewBox="0 0 140 140" width="185" height="185">
+                        <!-- Обсидиановый столик снизу -->
+                        <polygon points="70,74 122,98 70,122 18,98" fill="#311042"/>
+                        <polygon points="18,98 70,122 70,134 18,110" fill="#1e0929"/>
+                        <polygon points="122,98 70,122 70,134 122,110" fill="#12051a"/>
+                        <!-- Красный ковёр на столе -->
+                        <polygon points="70,78 112,97 70,116 28,97" fill="#e11d48"/>
+                        <!-- Парящая раскрытая 3D-книга -->
+                        <!-- Обложка снизу -->
+                        <polygon points="70,46 116,66 70,88 24,66" fill="#581c87" stroke="#2e1065" stroke-width="2.5"/>
+                        <!-- Левая страница -->
+                        <polygon points="70,42 28,60 28,74 70,56" fill="#fef3c7"/>
+                        <polygon points="70,40 26,58 70,78" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+                        <!-- Правая страница -->
+                        <polygon points="70,40 114,58 70,78" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                        <!-- Магические руны на страницах -->
+                        <line x1="44" y1="56" x2="62" y2="64" stroke="#a855f7" stroke-width="3"/>
+                        <line x1="40" y1="62" x2="56" y2="69" stroke="#ec4899" stroke-width="3"/>
+                        <line x1="78" y1="64" x2="96" y2="56" stroke="#a855f7" stroke-width="3"/>
+                        <line x1="84" y1="69" x2="100" y2="62" stroke="#ec4899" stroke-width="3"/>
+                        <!-- Светящиеся глифы сверху -->
+                        <rect x="44" y="24" width="6" height="6" fill="#fde047"/>
+                        <rect x="92" y="20" width="7" height="7" fill="#67e8f9"/>
+                        <rect x="68" y="14" width="5" height="5" fill="#f9a8d4"/>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- 5. SyperHub — Объёмная 3D-корона и золотой кубок лидера -->
+            <a href="hub.html" class="mc-banner theme-blue">
+                <div class="banner-text-block">
+                    <div class="banner-title">SyperHub</div>
+                    <div class="banner-sub">Кабинет игрока, уровень, статистика и топ</div>
+                </div>
+                <div class="green-arrow-btn">
+                    <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path d="M3 7h8v2H3V7zm6-3h2v2H9V4zm2 2h2v4h-2V6zm-2 4h2v2H9v-2z" fill="#0d2907"/>
+                    </svg>
+                </div>
+                <div class="banner-art art-float">
+                    <svg viewBox="0 0 140 140" width="185" height="185">
+                        <!-- Постамент из кварца -->
+                        <polygon points="70,84 114,104 70,124 26,104" fill="#f8fafc"/>
+                        <polygon points="26,104 70,124 70,136 26,116" fill="#cbd5e1"/>
+                        <polygon points="114,104 70,124 70,136 114,116" fill="#94a3b8"/>
+                        <!-- Объёмная 3D-Корона -->
+                        <!-- Задняя стенка короны -->
+                        <polygon points="40,56 70,40 100,56 94,84 46,84" fill="#b45309"/>
+                        <!-- Передние зубцы короны -->
+                        <polygon points="34,46 48,66 60,44 70,66 80,44 92,66 106,46 100,90 40,90" fill="#facc15" stroke="#78350f" stroke-width="2.5"/>
+                        <!-- Нижний обод короны -->
+                        <polygon points="40,80 100,80 100,92 40,92" fill="#eab308" stroke="#78350f" stroke-width="2"/>
+                        <!-- Драгоценные камни -->
+                        <rect x="66" y="72" width="8" height="8" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+                        <rect x="47" y="75" width="6" height="6" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.5"/>
+                        <rect x="87" y="75" width="6" height="6" fill="#4ade80" stroke="#14532d" stroke-width="1.5"/>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- 6. SyperLauncher — Объёмный парящий 3D-Эндер Кристалл -->
+            <a href="#launcher" class="mc-banner theme-indigo" onclick="soonToast(event, 'Фирменный лаунчер скоро выйдет!')">
+                <div class="banner-text-block">
+                    <div class="banner-title">SyperLauncher</div>
+                    <div class="banner-sub">Автоустановка сборок и вход в 1 клик (Скоро)</div>
+                </div>
+                <div class="green-arrow-btn">
+                    <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path d="M3 7h8v2H3V7zm6-3h2v2H9V4zm2 2h2v4h-2V6zm-2 4h2v2H9v-2z" fill="#0d2907"/>
+                    </svg>
+                </div>
+                <div class="banner-art art-float">
+                    <svg viewBox="0 0 140 140" width="185" height="185">
+                        <!-- Основание из бедрока -->
+                        <polygon points="70,96 112,114 70,132 28,114" fill="#475569"/>
+                        <polygon points="28,114 70,132 70,140 28,122" fill="#1e293b"/>
+                        <polygon points="112,114 70,132 70,140 112,122" fill="#0f172a"/>
+                        <!-- Внешняя стеклянная рамка кристалла -->
+                        <polygon points="70,16 106,54 70,92 34,54" fill="rgba(232, 121, 249, 0.25)" stroke="#f0abfc" stroke-width="3"/>
+                        <!-- Внутренний куб кристалла -->
+                        <polygon points="70,28 94,54 70,80 46,54" fill="#d946ef" stroke="#ffffff" stroke-width="2"/>
+                        <polygon points="70,28 94,54 70,54" fill="#f5d0fe"/>
+                        <polygon points="70,80 94,54 70,54" fill="#86198f"/>
+                        <!-- Ядро энергии -->
+                        <rect x="63" y="47" width="14" height="14" fill="#ffffff"/>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- 7. Политика — Объёмный 3D-щит защиты с золотой окантовкой -->
+            <a href="privacy.html" class="mc-banner theme-emerald">
+                <div class="banner-text-block">
+                    <div class="banner-title">Политика</div>
+                    <div class="banner-sub">Защита данных и правила сервисов проекта</div>
+                </div>
+                <div class="green-arrow-btn">
+                    <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path d="M3 7h8v2H3V7zm6-3h2v2H9V4zm2 2h2v4h-2V6zm-2 4h2v2H9v-2z" fill="#0d2907"/>
+                    </svg>
+                </div>
+                <div class="banner-art art-float">
+                    <svg viewBox="0 0 140 140" width="185" height="185">
+                        <!-- Боковая толщина 3D-щита -->
+                        <path d="M42,24 L106,24 L106,76 C106,104 76,124 76,124 L68,124 C68,124 42,104 42,76 Z" fill="#1e293b"/>
+                        <!-- Лицевая сторона щита -->
+                        <path d="M36,20 L98,20 L98,74 C98,102 67,122 67,122 C67,122 36,102 36,74 Z" fill="#38bdf8" stroke="#facc15" stroke-width="5"/>
+                        <!-- Внутренний узор крипера/креста на щите -->
+                        <polygon points="67,34 84,52 67,98 50,52" fill="#0284c7"/>
+                        <rect x="61" y="48" width="12" height="28" fill="#fde047"/>
+                        <rect x="53" y="56" width="28" height="10" fill="#fde047"/>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- 8. Оферта — Красивый объёмный 3D-свиток бумаги с золотыми валиками и сургучной печатью -->
+            <a href="offer.html" class="mc-banner theme-slate">
+                <div class="banner-text-block">
+                    <div class="banner-title">Оферта</div>
+                    <div class="banner-sub">Условия покупки доната, привилегий и возврата</div>
+                </div>
+                <div class="green-arrow-btn">
+                    <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <path d="M3 7h8v2H3V7zm6-3h2v2H9V4zm2 2h2v4h-2V6zm-2 4h2v2H9v-2z" fill="#0d2907"/>
+                    </svg>
+                </div>
+                <div class="banner-art art-float">
+                    <svg viewBox="0 0 140 140" width="190" height="190">
+                        <!-- Тень свитка -->
+                        <path d="M38,34 L106,24 L112,104 L44,116 Z" fill="#0f172a" opacity="0.55"/>
+                        <!-- Основное полотно пергамента с объёмным изгибом -->
+                        <path d="M32,30 L102,20 L108,100 L38,112 Z" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+                        <!-- Внутренняя тень сгиба бумаги -->
+                        <polygon points="32,30 102,20 103,32 33,42" fill="#fde68a"/>
+                        <polygon points="37,98 107,88 108,100 38,112" fill="#f59e0b"/>
+                        <!-- Верхний 3D-валик свитка с золотыми наконечниками -->
+                        <rect x="24" y="21" width="86" height="12" rx="4" transform="rotate(-8 67 27)" fill="#fde68a" stroke="#92400e" stroke-width="2.5"/>
+                        <rect x="20" y="23" width="8" height="10" rx="2" transform="rotate(-8 24 28)" fill="#facc15" stroke="#78350f" stroke-width="2"/>
+                        <rect x="106" y="12" width="8" height="10" rx="2" transform="rotate(-8 110 17)" fill="#facc15" stroke="#78350f" stroke-width="2"/>
+                        <!-- Нижний 3D-валик свитка -->
+                        <rect x="30" y="102" width="86" height="13" rx="4" transform="rotate(-8 73 108)" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+                        <rect x="26" y="104" width="8" height="10" rx="2" transform="rotate(-8 30 109)" fill="#facc15" stroke="#78350f" stroke-width="2"/>
+                        <rect x="112" y="93" width="8" height="10" rx="2" transform="rotate(-8 116 98)" fill="#facc15" stroke="#78350f" stroke-width="2"/>
+                        <!-- Строчки текста на бумаге -->
+                        <line x1="46" y1="48" x2="88" y2="42" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="48" y1="60" x2="92" y2="54" stroke="#b45309" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="50" y1="72" x2="80" y2="68" stroke="#b45309" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- Объёмная красная сургучная печать с лентой -->
+                        <polygon points="82,84 76,102 84,98 90,104 92,84" fill="#be123c"/>
+                        <circle cx="87" cy="82" r="12" fill="#e11d48" stroke="#881337" stroke-width="2.5"/>
+                        <circle cx="87" cy="82" r="7" fill="none" stroke="#fda4af" stroke-width="1.5"/>
+                    </svg>
+                </div>
+            </a>
+
+        </div>
+
+        <footer>
+            <p>© 2026 SYPERMINE NETWORK. Не связано с Mojang AB.</p>
+            <p style="margin-top: 6px;">Поддержка: <a href="mailto:support@sypermine.ru">support@sypermine.ru</a> | <a href="offer.html">Оферта</a> | <a href="privacy.html">Политика</a></p>
+        </footer>
+    </main>
+
+    <nav class="bottom-nav">
+        <div class="bottom-nav-inner">
+            <a href="index.html" class="b-nav-item active">
+                <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <path d="M7 2h2v2h2v2h2v2h-2v6H9v-4H7v4H5V8H3V6h2V4h2V2z" fill="currentColor"/>
+                </svg>
+                <span>Главная</span>
+            </a>
+            <a href="donate.html" class="b-nav-item">
+                <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <path d="M6 2h4v2h2v10H4V4h2V2zm1 2v1h2V4H7zm0 4v2h2V8H7z" fill="currentColor"/>
+                </svg>
+                <span>Донат</span>
+            </a>
+            <a href="mods.html" class="b-nav-item">
+                <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <path d="M2 3h12v10H2V3zm2 2v3h3V5H4zm5 0v3h3V5H9zm-5 5v1h8v-1H4z" fill="currentColor"/>
+                </svg>
+                <span>Моды</span>
+            </a>
+            <a href="hub.html" class="b-nav-item">
+                <svg width="22" height="22" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <path d="M6 2h4v4H6V2zm-2 6h8v2h2v4H2v-4h2V8z" fill="currentColor"/>
+                </svg>
+                <span>Профиль</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="toast" id="toast">IP mc.sypermine.qd.je скопирован!</div>
+
+    <script>
+        const serverIP = "mc.sypermine.qd.je";
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function copyIP() {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(serverIP);
+            } else {
+                const inp = document.createElement('input');
+                inp.value = serverIP;
+                document.body.appendChild(inp);
+                inp.select();
+                document.execCommand('copy');
+                document.body.removeChild(inp);
+            }
+            showToast("IP mc.sypermine.qd.je скопирован!");
+        }
+
+        function soonToast(e, msg) {
+            e.preventDefault();
+            showToast(msg);
+        }
+
+        const menuBtn = document.getElementById('menu-btn');
+        const navDrawer = document.getElementById('nav-drawer');
+
+        function toggleDrawer() {
+            navDrawer.classList.toggle('open');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!navDrawer.contains(e.target) && !menuBtn.contains(e.target)) {
+                navDrawer.classList.remove('open');
+            }
+        });
+
+        function updateOnline() {
+            const dot = document.getElementById('status-dot');
+            const txt = document.getElementById('status-text');
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', 'https://api.mcsrvstat.us/3/' + serverIP, true);
+            xhr.onload = function() {
+                if (xhr.status === 200) {
+                    try {
+                        const data = JSON.parse(xhr.responseText);
+                        if (data.online) {
+                            dot.classList.remove('off');
+                            txt.textContent = data.players.online + ' / ' + data.players.max;
+                        } else {
+                            dot.classList.add('off');
+                            txt.textContent = '0 / 100';
+                        }
+                    } catch (e) {
+                        dot.classList.add('off');
+                        txt.textContent = '0 / 100';
+                    }
+                }
+            };
+            xhr.onerror = function() {
+                dot.classList.add('off');
+                txt.textContent = '0 / 100';
+            };
+            xhr.send();
+        }
+        updateOnline();
+
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let w, h, snowOn = true;
+        let flakes = [];
+
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        for (let i = 0; i < 45; i++) {
+            flakes.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                size: Math.floor(Math.random() * 3) + 3,
+                vy: Math.random() * 1.1 + 0.5,
+                vx: (Math.random() - 0.5) * 0.4
+            });
+        }
+
+        function toggleSnow() {
+            snowOn = !snowOn;
+            document.getElementById('snow-btn').textContent = snowOn ? 'Снег: ВКЛ' : 'Снег: ВЫКЛ';
+            if (!snowOn) ctx.clearRect(0, 0, w, h);
+        }
+
+        function animateSnow() {
+            if (snowOn) {
+                ctx.clearRect(0, 0, w, h);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+                for (let f of flakes) {
+                    f.y += f.vy;
+                    f.x += f.vx;
+                    if (f.y > h) { f.y = -6; f.x = Math.random() * w; }
+                    if (f.x > w) f.x = 0;
+                    if (f.x < 0) f.x = w;
+                    ctx.fillRect(Math.floor(f.x), Math.floor(f.y), f.size, f.size);
+                }
+            }
+            requestAnimationFrame(animateSnow);
+        }
+        animateSnow();
+    </script>
+</body>
+</html>
